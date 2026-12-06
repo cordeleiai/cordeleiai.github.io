@@ -50,6 +50,7 @@ ferramentas/publicar_edicao.py   publica um folheto APROVADO (pacote + PDF do e-
 ferramentas/corpus.py            gera o JSONL do corpus a partir da página aprovada, valida e monta o catálogo
 ferramentas/corpus-esquema.json  esquema (JSON Schema) de cada registro do corpus
 contato.json, assets/contato.js  formulário de contato (chave pública do serviço; nenhum e-mail no site)
+ferramentas/ativar_contato.py    grava a chave do Web3Forms em contato.json e regera o site
 obrigado/                        página de confirmação do formulário (GERADA)
 ```
 
