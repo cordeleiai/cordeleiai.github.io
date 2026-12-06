@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="pt-BR">
+  <title>Cordel Ei-Ai</title>
+  <subtitle>Revista diária de pesquisa em inteligência artificial</subtitle>
+  <link href="https://cordeleiai.github.io/"/>
+  <link rel="self" href="https://cordeleiai.github.io/feed.xml"/>
+  <id>https://cordeleiai.github.io/</id>
+  <updated>2026-12-06T14:58:20Z</updated>
+  <author><name>Bruno Menezes</name></author>
+  <icon>https://cordeleiai.github.io/marca/favicon-32.png</icon>
+
+</feed>

@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Cordel Ei-Ai · cartão</title>
+<style>
+@font-face{font-family:"Tomorrow";font-weight:900;src:url("/fonts/tomorrow-latin-900-normal.woff2")}
+@font-face{font-family:"Tomorrow";font-weight:700;src:url("/fonts/tomorrow-latin-700-normal.woff2")}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;src:url("/fonts/newsreader-latin-opsz-italic.woff2")}
+html,body{margin:0}
+.c{width:1200px;height:630px;background:#E4572E;color:#FBF7EE;position:relative;overflow:hidden;font-family:"Tomorrow"}
+.cord{position:absolute;top:0;left:0;right:0;height:150px}
+.cord svg{width:100%;height:100%}
+.m{position:absolute;left:60px;top:196px;text-transform:uppercase;font-weight:900;line-height:.8;display:flex;flex-direction:column}
+.m1{font-size:158px;letter-spacing:-.035em}
+.m2{align-self:flex-end;font-size:88px;color:#F5B700;text-shadow:5px 5px 0 #17130F;margin-top:-4px}
+.s{position:absolute;left:66px;right:66px;bottom:46px;border-top:3px solid #FBF7EE;padding-top:14px;display:flex;justify-content:space-between;font-weight:700;font-size:21px;letter-spacing:.16em;text-transform:uppercase}
+.f{position:absolute;right:56px;top:150px;width:300px}
+.f2{font-family:"Newsreader";font-style:italic;font-size:30px;position:absolute;left:66px;bottom:104px;letter-spacing:0;text-transform:none}
+</style></head><body><div class="c">
+<div class="cord" id="cord"></div>
+<div class="m"><span class="m1">Cordel</span><span class="m2">Ei-Ai</span></div>
+<div class="f" id="simb"></div>
+<div class="f2">Revista diária de pesquisa em inteligência artificial</div>
+<div class="s"><span>Cada número com referência</span><span>cordeleiai.github.io</span></div>
+</div>
+<script>
+fetch('/index.html').then(r=>r.text()).then(t=>{const m=t.match(/<div class="capa-cordel">(<svg[\s\S]*?<\/svg>)<\/div>/);document.getElementById('cord').innerHTML=m[1];});
+fetch('/marca/simbolo.svg').then(r=>r.text()).then(t=>{document.getElementById('simb').innerHTML=t.replace(/width="512" height="512"/,'width="300" height="300"');});
+</script></body></html>
