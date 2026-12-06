@@ -149,6 +149,25 @@ def svg_arte_vazia():
 
 
 # ------------------------------------------------------------------ dados
+MESES_ABNT = ["jan.", "fev.", "mar.", "abr.", "maio", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."]
+
+
+def volume(d):
+    """Um volume por ano civil: v. 1 = 2026 (ano do nº 1). A numeração dos números é contínua."""
+    return d.year - DATA_ZERO.year + 1
+
+
+def designacao(data, numero):
+    """Designação numérica e cronológica do número (padrão ISSN/ABNT): v. 1, n. 1, 6 dez. 2026."""
+    d = data if isinstance(data, dt.date) else dt.date.fromisoformat(data)
+    return f"v. {volume(d)}, n. {numero}, {d.day} {MESES_ABNT[d.month-1]} {d.year}"
+
+
+def expediente_cfg():
+    p = RAIZ / "expediente.json"
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
 def carregar():
     p = RAIZ / "edicoes" / "edicoes.json"
     eds = json.loads(p.read_text()) if p.exists() else []
@@ -162,7 +181,8 @@ def info(e):
             "acento": CORES["urucum"] if cor == "ipe" else CORES["ipe"],
             "extenso": f"{DIAS[d.weekday()].capitalize()}, {d.day} de {MESES[d.month-1]} de {d.year}",
             "curta": f"{d.day} {MESES[d.month-1][:3]} {d.year}",
-            "tipo_rotulo": "Edição de fim de semana" if "semana" in e.get("tipo", "") else "Edição diária",
+            "tipo_rotulo": "Número de fim de semana" if "semana" in e.get("tipo", "") else "Número diário",
+            "desig": designacao(d, e["numero"]),
             "url": f"edicoes/{e['data']}/"}
 
 
@@ -194,6 +214,7 @@ def cartao(e):
         <span class="prendedor" aria-hidden="true"></span>
         <span class="folheto-topo"><span class="folheto-num">Nº {e["numero"]}</span><span class="folheto-data">{E(e["curta"])}</span></span>
         <span class="folheto-capa"><img src="{e["url"]}capa.png" alt="" loading="lazy" width="420" height="594"></span>
+        <span class="folheto-desig">{E(e["desig"])}</span>
         <span class="folheto-chamada">{E(e.get("chamada",""))}</span>
         <span class="folheto-titulo">{E(e["titulo"])}</span>
         <ul class="folheto-lista">{chamadas}</ul>
@@ -211,7 +232,7 @@ def pagina(eds):
       <div class="vitrine">
         <a class="cartaz" href="{ult["url"]}"><img src="{ult["url"]}capa.png" alt="Capa do Folheto nº {ult["numero"]}: {E(ult["titulo"])}" width="840" height="1188"></a>
         <div class="vitrine-texto">
-          <div class="capa-linha"><span>Folheto nº {ult["numero"]}</span><span>{E(ult["extenso"])}</span><span>{ult["tipo_rotulo"]}</span></div>
+          <div class="capa-linha"><span>Folheto nº {ult["numero"]}</span><span>{E(ult["desig"])}</span><span>{E(ult["extenso"])}</span></div>
           <div class="capa-chamada">{E(ult.get("chamada",""))}</div>
           <h2 class="capa-titulo"><a href="{ult["url"]}">{E(ult["titulo"])}</a></h2>
           <p class="capa-fina">{E(ult.get("linha_fina",""))}</p>
@@ -233,15 +254,16 @@ def pagina(eds):
         </div>
       </div>'''
     arquivo = ""
-    if len(eds) > 1:
+    if eds:
         arquivo = f'''
   <section class="secao" id="folhetos" style="--sec: var(--arara);">
-    <header class="sec-cabeca"><div class="sec-faixa"><span class="sec-rotulo">Folhetos anteriores</span><span class="sec-sub">{len(eds)-1} no cordão</span></div><div class="serra"></div></header>
-    <ul class="cordao-arquivo">{"".join(cartao(e) for e in eds[1:])}</ul>
+    <header class="sec-cabeca"><div class="sec-faixa"><span class="sec-rotulo">Todos os folhetos</span><span class="sec-sub">{len(eds)} no cordão · do mais novo ao primeiro</span></div><div class="serra"></div></header>
+    <ul class="cordao-arquivo">{"".join(cartao(e) for e in eds)}</ul>
   </section>'''
     semana = "".join(f'<li style="--c:{CORES[c]};--t:{TINTA if c == "ipe" else PAPEL}"><span class="tinta"></span><b>{NOME_COR[c]}</b><span>{DIAS[i].split("-")[0]}</span></li>'
                      for i, c in enumerate(COR_DO_DIA))
     hoje = dt.date.today().isoformat()
+    X = expediente_cfg()
     return f'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -276,13 +298,13 @@ def pagina(eds):
   <div class="capa-corpo">
     <div class="capa-sobre">Revista diária de pesquisa em inteligência artificial</div>
     <h1 class="masthead" aria-label="Cordel Ei-Ai"><span class="m1">Cordel</span><span class="m2">Ei-Ai</span></h1>
-    <nav class="capa-nav" aria-label="Seções"><a href="#conteudo">Folheto do dia</a>{'<a href="#folhetos">Folhetos anteriores</a>' if len(eds) > 1 else ""}<a href="#sobre">Sobre</a><a href="#corpus">Corpus</a><a href="#contato">Contato</a><a href="/feed.xml">Feed</a></nav>
+    <nav class="capa-nav" aria-label="Seções"><a href="#sobre">Apresentação</a><a href="#conteudo">Edição atual</a><a href="#folhetos">Edições anteriores</a><a href="#expediente">Expediente</a><a href="#corpus">Corpus</a><a href="#contato">Contato</a></nav>
   </div>
 </header>
 
 <main id="conteudo">
   <section class="secao" id="do-dia" style="--sec: var(--urucum);">
-    <header class="sec-cabeca"><div class="sec-faixa"><span class="sec-rotulo">Folheto do dia</span><span class="sec-sub">{E(ult["curta"]) if ult else "Primeira edição a caminho"}</span></div><div class="serra"></div></header>
+    <header class="sec-cabeca"><div class="sec-faixa"><span class="sec-rotulo">Edição atual</span><span class="sec-sub">{E(ult["desig"]) if ult else "Primeiro número a caminho"}</span></div><div class="serra"></div></header>
     {vitrine}
   </section>
 {arquivo}
@@ -310,10 +332,14 @@ def pagina(eds):
 {secao_contato()}
 </main>
 
-<footer class="expediente">
+<footer class="expediente" id="expediente">
   <div class="exp-marca"><span class="m1">Cordel</span><span class="m2">Ei-Ai</span></div>
   <div class="exp-texto">
-    <p><b>Produção e revisão</b> <a class="autor" href="{EDITOR_URL}" target="_blank" rel="noopener noreferrer" title="Conheça Bruno Menezes (abre em outra aba)">{EDITOR}<span class="sr"> (abre em outra aba)</span></a>.</p>
+    <h2 class="exp-titulo">Expediente</h2>
+    <p><b>Título</b> Cordel Ei-Ai: revista diária de pesquisa em inteligência artificial.{f" <b>ISSN</b> {E(X['issn'])} (online)." if X.get("issn") else ""}</p>
+    <p><b>Periodicidade</b> {E(X.get("periodicidade", "Diária"))}. Primeiro número: {E(X.get("inicio", "v. 1, n. 1, 6 dez. 2026"))}. Numeração: um volume por ano civil e números em sequência contínua.</p>
+    <p><b>Corpo editorial</b> {E(X.get("funcao_editor", "Editor responsável"))}: <a class="autor" href="{EDITOR_URL}" target="_blank" rel="noopener noreferrer" title="Conheça Bruno Menezes (abre em outra aba)">{EDITOR}<span class="sr"> (abre em outra aba)</span></a>.</p>
+    <p><b>Editora</b> {E(X.get("editora", EDITOR))}.{f" {E(X['endereco'])}." if X.get("endereco") else ""} {E(X.get("local", "Brasil"))}. Contato pelo <a href="#contato">formulário da revista</a>.</p>
     <p><b>Natureza</b> {NATUREZA}</p>
     <p><b>Tipografia</b> Tomorrow, de Tony de Marco e Monica Rizzolli (Just in Type); Fraunces, da Undercase Type; Newsreader, da Production Type; IBM Plex Mono, da IBM. Todas sob a SIL Open Font License. Arte do cordão de folhetos e símbolo: originais da Cordel Ei-Ai.</p>
     <p class="atualizado">Atualizado em {hoje} · <a href="/feed.xml">Feed Atom</a></p>

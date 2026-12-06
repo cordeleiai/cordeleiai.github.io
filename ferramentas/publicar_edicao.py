@@ -82,6 +82,13 @@ def acabamento(h, reg):
     h = re.sub(r'(<div class="barra-web so-web"><span>)Cordel Ei-Ai',
                r'\1<a href="/" title="Todos os folhetos da Cordel Ei-Ai" style="background:none;color:inherit;padding:0">Cordel Ei-Ai</a>',
                h, count=1)
+    # designação numérica (v., n., ano) e ISSN, como pede o Centro Brasileiro do ISSN
+    desig = S.designacao(reg["data"], reg["numero"])
+    issn = S.expediente_cfg().get("issn", "")
+    n = reg["numero"]
+    h = re.sub(rf'(<div class="barra-web so-web"><span>(?:(?!</span>).)*?Folheto nº {n}) · [^<]*',
+               lambda m: f'{m.group(1)} · {desig}' + (f' · ISSN {issn}' if issn else ''), h, count=1, flags=re.S)
+    h = h.replace(f"Folheto nº {n}, ", f"{desig} (Folheto nº {n}){', ISSN ' + issn + ' (online)' if issn else ''}. ", 1)
     antes = f"<b>Produção e revisão</b> {S.EDITOR}"
     depois = (f'<b>Produção e revisão</b> <a href="{S.EDITOR_URL}" target="_blank" rel="noopener noreferrer" '
               f'title="Conheça {S.EDITOR} (abre em outra aba)" style="text-decoration:underline;text-underline-offset:3px">'
