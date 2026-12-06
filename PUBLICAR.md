@@ -1,36 +1,40 @@
-# Como publicar um folheto no site
+# Como um folheto chega ao site
 
-Este roteiro é para a produção diária da Cordel Ei-Ai. Ele vale depois que o kit da revista gerou a edição com
-**"REVISÃO JURÍDICA: aprovada"**.
+Só a **versão pública** vai para o site, e só **depois que o editor aprova**: ele lê o PDF e envia o rascunho
+público que a produção deixou no Gmail. Nada é publicado sem esse envio.
+
+## 1. Na produção do dia (depois da revisão jurídica aprovada e do rascunho público criado)
+
+```bash
+python3 ferramentas/preparar_pacote.py <pwd>/cordel/AAAA-MM-DD
+```
+
+Gera `<pwd>/cordel/AAAA-MM-DD/pacote-site/`: a página pública (figuras em `figs/`, fontes do site), `capa.png`,
+`registro.json` (metadados e sha256 do PDF público) e `manifesto.json`. O pacote é guardado num artefato privado
+"Cordel Ei-Ai · versão pública aguardando aprovação · Folheto nº N" até a aprovação. **Nada vai para o site nesta etapa.**
+
+## 2. Depois da aprovação (na rodada seguinte da produção)
+
+A aprovação é um e-mail **enviado** pelo editor (`in:sent`) com assunto `Cordel Ei-Ai · Folheto nº N: ...` e o anexo
+`Cordel-Ei-Ai-nNNN-AAAA-MM-DD.pdf`. Para cada folheto aprovado que ainda não está em `edicoes/edicoes.json`:
+
+1. baixe os arquivos do artefato do pacote para uma pasta;
+2. baixe o PDF anexado ao e-mail enviado;
+3. publique:
+
+```bash
+python3 ferramentas/publicar_edicao.py /tmp/pacote-nNNN --restaurar-de PASTA_BAIXADA --pdf PDF_DO_EMAIL --enviar
+```
+
+O script recusa se o PDF do e-mail não for idêntico ao guardado, se o HTML tiver marcas da versão pessoal ou se
+ainda tiver conteúdo embutido. Com `--enviar`, faz o commit como **Bruno Menezes `<professor.menezesbruno@gmail.com>`**
+e o push na **`main`**. O folheto aparece em `https://cordeleiai.github.io/edicoes/AAAA-MM-DD/` e a página inicial passa
+a mostrar a capa nova, na cor do dia.
 
 ## Regras
 
-1. **Só a versão pública vai para o site.** São os arquivos de `saida/publica/`: o HTML num arquivo só, o PDF e a
-   `capa.png`. A versão pessoal (`saida/web/`, `-pessoal.pdf`) nunca entra. O script recusa edição sem revisão
-   jurídica aprovada e HTML com marcas da versão pessoal.
-2. **Commits sempre como Bruno Menezes**, com o e-mail `professor.menezesbruno@gmail.com`, e **sempre na branch `main`**.
-3. Não edite `index.html`, `feed.xml` nem `sitemap.xml` à mão: são gerados.
-4. Não mude o projeto gráfico (`assets/site.css`, `marca/`, `fonts/`).
-
-## Passo a passo
-
-Com o repositório clonado em `<pwd>/cordeleiai.github.io` e a edição em `<pwd>/cordel/AAAA-MM-DD`:
-
-```bash
-cd <pwd>/cordeleiai.github.io
-git pull origin main
-python3 ferramentas/publicar_edicao.py <pwd>/cordel/AAAA-MM-DD --enviar
-```
-
-O script:
-
-- confere a revisão jurídica e os arquivos de `saida/publica/`;
-- copia o folheto para `edicoes/AAAA-MM-DD/` (`index.html`, PDF e `capa.png`);
-- atualiza `edicoes/edicoes.json` e regrava a página inicial, o feed e o sitemap;
-- com `--enviar`, faz o commit como Bruno Menezes e o push na `main`.
-
-Depois de 1 a 2 minutos, o folheto aparece em `https://cordeleiai.github.io/edicoes/AAAA-MM-DD/`, e a página inicial
-mostra a capa nova, na cor do dia.
-
-Se o push falhar, a edição continua valendo: registre a falha na resposta final e no fim do e-mail pessoal. O próximo
-folheto publica normalmente, porque cada folheto fica na sua própria pasta.
+- Commits só pelo script (autor Bruno Menezes, sem linhas de coautoria), sempre na `main`.
+- Não edite `index.html`, `feed.xml` nem `sitemap.xml` à mão: são gerados.
+- Não mude o projeto gráfico (`assets/site.css`, `marca/`, `fonts/`) nem o conteúdo da página do folheto: o script só
+  acrescenta a moldura do site (ícone, link para a página inicial, link do editor).
+- Rascunho não enviado = folheto não publicado. Rascunho apagado = nunca publicado.

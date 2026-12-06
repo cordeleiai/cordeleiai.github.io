@@ -1,35 +1,86 @@
 #!/usr/bin/env python3
-"""Publica um folheto da Cordel Ei-Ai no site, a partir da VERSÃO PÚBLICA gerada pelo kit da revista.
+"""Publica no site um folheto APROVADO da Cordel Ei-Ai.
+
+A aprovação é do editor: ele lê o PDF e envia o rascunho da versão pública que a produção deixou no Gmail.
+Este script só publica quando recebe o pacote do site (feito por preparar_pacote.py) e o PDF baixado
+desse e-mail enviado, e o PDF tem de ser idêntico (sha256) ao que foi para o rascunho.
 
 Uso, da raiz do repositório:
-  python3 ferramentas/publicar_edicao.py /caminho/cordel/AAAA-MM-DD            copia e regrava o site
-  python3 ferramentas/publicar_edicao.py /caminho/cordel/AAAA-MM-DD --enviar   idem, e faz commit e push na main
+  python3 ferramentas/publicar_edicao.py PACOTE --pdf PDF_DO_EMAIL_ENVIADO [--enviar]
+  python3 ferramentas/publicar_edicao.py PACOTE --restaurar-de DIR --pdf PDF [--enviar]
 
-A pasta da edição precisa ter conteudo.json (com a revisão jurídica aprovada) e saida/publica/ com:
-  Cordel-Ei-Ai-nNNN-AAAA-MM-DD.html   (página num arquivo só)
-  Cordel-Ei-Ai-nNNN-AAAA-MM-DD.pdf
-  capa.png
-Só a versão pública vai para o site: a pessoal (com linha de leitor e expediente de produção) é recusada.
+  --restaurar-de DIR  monta PACOTE a partir de arquivos baixados do artefato (procura em DIR, recursivamente,
+                      cada arquivo do manifesto.json pelo sha256)
+  --enviar            commit como Bruno Menezes <professor.menezesbruno@gmail.com> e push na main
 """
-import argparse, datetime as dt, json, pathlib, re, shutil, subprocess, sys
+import argparse, hashlib, json, pathlib, re, shutil, subprocess, sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "ferramentas"))
 import cordel_site as S  # noqa: E402
 
 AUTOR_NOME, AUTOR_EMAIL = "Bruno Menezes", "professor.menezesbruno@gmail.com"
-MARCAS_PESSOAL = ("<b>Leitor</b>", "<b>Produção</b> pesquisada", "gerada por código", "PDF completo no seu e-mail")
-VEREDITOS_OK = ("aprovada", "aprovada com ajustes")
+MARCAS_PESSOAL = ("<b>Leitor</b>", "<b>Produção</b> pesquisada", "gerada por código", "PDF completo no seu e-mail",
+                  "revisão de conformidade automatizada")
 
 
-def limpo(s):
-    s = re.sub(r"\s*\[\d+(?:\s*,\s*\d+)*\]", "", s or "")
-    s = re.sub(r"\*\*(.+?)\*\*|\*(.+?)\*|`(.+?)`", lambda m: next(g for g in m.groups() if g), s)
-    return s.strip()
+def sha(p):
+    return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
 
 
-def link_editor(h):
-    """Põe o link do site pessoal do editor (abre em outra aba) no expediente do folheto."""
+def falha(msg):
+    sys.exit(f"ERRO: {msg}")
+
+
+def restaurar(pacote, origem):
+    """Remonta o pacote a partir de arquivos baixados (nomes podem ter mudado): casa cada um pelo sha256."""
+    candidatos = [p for p in pathlib.Path(origem).rglob("*") if p.is_file() and p.stat().st_size < 20_000_000]
+    man = next((p for p in candidatos if p.name == "manifesto.json"), None)
+    if not man:
+        for p in candidatos:
+            try:
+                j = json.loads(p.read_text())
+                if isinstance(j, dict) and any(str(v) == "registro.json" for v in j.values()):
+                    man = p
+                    break
+            except Exception:
+                continue
+    if not man:
+        falha(f"manifesto.json não encontrado em {origem}")
+    quer = json.loads(man.read_text())
+    por_hash = {}
+    for p in candidatos:
+        h = sha(p)
+        if h in quer:
+            por_hash[h] = p
+    faltam = [c for h, c in quer.items() if h not in por_hash]
+    if faltam:
+        falha(f"pacote incompleto; faltam: {faltam}")
+    if pacote.exists():
+        shutil.rmtree(pacote)
+    for h, c in quer.items():
+        alvo = pacote / c
+        alvo.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(por_hash[h], alvo)
+    shutil.copy(man, pacote / "manifesto.json")
+    print(f"pacote restaurado: {len(quer)} arquivos")
+
+
+def acabamento(h, reg):
+    """Moldura do site na página do folheto, sem mexer no projeto gráfico da revista."""
+    icones = ('<link rel="icon" href="/marca/favicon.svg" type="image/svg+xml">'
+              '<link rel="icon" href="/marca/favicon-32.png" sizes="32x32" type="image/png">'
+              '<link rel="apple-touch-icon" href="/marca/apple-touch-icon.png">'
+              f'<meta property="og:title" content="Cordel Ei-Ai · Folheto nº {reg["numero"]}: {S.E(reg["titulo"])}">'
+              f'<meta property="og:description" content="{S.E(reg.get("linha_fina", ""))}">'
+              f'<meta property="og:image" content="{S.URL}/edicoes/{reg["data"]}/capa.png">'
+              f'<meta property="og:url" content="{S.URL}/edicoes/{reg["data"]}/">'
+              '<meta name="twitter:card" content="summary_large_image">')
+    if "/marca/favicon.svg" not in h:
+        h = h.replace("</head>", icones + "\n</head>", 1)
+    h = re.sub(r'(<div class="barra-web so-web"><span>)Cordel Ei-Ai',
+               r'\1<a href="/" title="Todos os folhetos da Cordel Ei-Ai" style="background:none;color:inherit;padding:0">Cordel Ei-Ai</a>',
+               h, count=1)
     antes = f"<b>Produção e revisão</b> {S.EDITOR}"
     depois = (f'<b>Produção e revisão</b> <a href="{S.EDITOR_URL}" target="_blank" rel="noopener noreferrer" '
               f'title="Conheça {S.EDITOR} (abre em outra aba)" style="text-decoration:underline;text-underline-offset:3px">'
@@ -37,61 +88,50 @@ def link_editor(h):
     return h.replace(antes, depois)
 
 
-def falha(msg):
-    sys.exit(f"ERRO: {msg}")
-
-
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("edicao", help="pasta da edição (onde estão conteudo.json e saida/)")
-    ap.add_argument("--enviar", action="store_true", help="commit e push na main como Bruno Menezes")
+    ap.add_argument("pacote")
+    ap.add_argument("--pdf", required=True, help="PDF anexado ao e-mail que o editor ENVIOU (a aprovação)")
+    ap.add_argument("--restaurar-de")
+    ap.add_argument("--enviar", action="store_true")
     a = ap.parse_args()
 
-    pasta = pathlib.Path(a.edicao).resolve()
-    c = json.loads((pasta / "conteudo.json").read_text())
-    rj = c.get("revisao_juridica", {})
-    if rj.get("veredito") not in VEREDITOS_OK:
-        falha(f"revisão jurídica não aprovada (veredito: {rj.get('veredito')!r}); nada foi publicado")
-
-    e = c["edicao"]
-    d = dt.date.fromisoformat(e["data"])
-    num = e.get("numero") or (d - S.DATA_ZERO).days + 1
-    base = f"Cordel-Ei-Ai-n{num:03d}-{d.isoformat()}"
-    pub = pasta / "saida" / "publica"
-    html_pub, pdf_pub, capa = pub / f"{base}.html", pub / f"{base}.pdf", pub / "capa.png"
-    for f in (html_pub, pdf_pub, capa):
-        if not f.exists():
-            falha(f"falta {f}; o site só recebe a versão pública gerada pelo kit")
-    texto = html_pub.read_text(errors="ignore")
-    achadas = [m for m in MARCAS_PESSOAL if m in texto]
+    pacote = pathlib.Path(a.pacote).resolve()
+    if a.restaurar_de:
+        restaurar(pacote, a.restaurar_de)
+    reg = json.loads((pacote / "registro.json").read_text())
+    pdf = pathlib.Path(a.pdf)
+    if sha(pdf) != reg["pdf_sha256"]:
+        falha("o PDF do e-mail enviado não é idêntico ao da versão pública guardada; nada foi publicado")
+    h = (pacote / "index.html").read_text()
+    achadas = [m for m in MARCAS_PESSOAL if m in h]
     if achadas:
-        falha(f"o HTML tem marcas da versão pessoal ({', '.join(achadas)}); publique só a versão pública")
+        falha(f"o HTML tem marcas da versão pessoal ({', '.join(achadas)}); nada foi publicado")
+    if "base64," in h:
+        falha("o HTML ainda tem conteúdo embutido; gere o pacote com preparar_pacote.py")
 
-    destino = RAIZ / "edicoes" / d.isoformat()
+    destino = RAIZ / "edicoes" / reg["data"]
     if destino.exists():
         shutil.rmtree(destino)
     destino.mkdir(parents=True)
-    (destino / "index.html").write_text(link_editor(texto))
-    shutil.copy(pdf_pub, destino / pdf_pub.name)
-    shutil.copy(capa, destino / "capa.png")
+    (destino / "index.html").write_text(acabamento(h, reg))
+    if (pacote / "figs").exists():
+        shutil.copytree(pacote / "figs", destino / "figs")
+    shutil.copy(pdf, destino / reg["pdf"])
+    if (pacote / "capa.png").exists():
+        shutil.copy(pacote / "capa.png", destino / "capa.png")
+    else:
+        subprocess.run(["pdftoppm", "-png", "-r", "115", "-f", "1", "-l", "1", "-singlefile", str(pdf),
+                        str(destino / "capa")], check=True)
 
-    capa_c = c.get("capa", {})
-    registro = {
-        "numero": num, "data": d.isoformat(), "tipo": e.get("tipo", "diária"),
-        "cor": e.get("cor") or S.COR_DO_DIA[d.weekday()],
-        "chamada": limpo(capa_c.get("chamada")), "titulo": limpo(capa_c.get("titulo")),
-        "linha_fina": limpo(capa_c.get("linha_fina")),
-        "chamadas": [limpo(x.get("texto")) for x in capa_c.get("chamadas", [])],
-        "destaque": limpo(c.get("destaque", {}).get("titulo")),
-        "pdf": pdf_pub.name,
-    }
+    registro = {k: v for k, v in reg.items() if k not in ("pdf_sha256", "assunto_aprovacao")}
     idx = RAIZ / "edicoes" / "edicoes.json"
     eds = json.loads(idx.read_text()) if idx.exists() else []
     eds = [x for x in eds if x["data"] != registro["data"]] + [registro]
     eds.sort(key=lambda x: x["data"], reverse=True)
     idx.write_text(json.dumps(eds, ensure_ascii=False, indent=2) + "\n")
     S.main()
-    print(f"folheto nº {num} ({d.isoformat()}) publicado em edicoes/{d.isoformat()}/")
+    print(f"folheto nº {reg['numero']} ({reg['data']}) publicado em edicoes/{reg['data']}/")
 
     if a.enviar:
         git = ["git", "-C", str(RAIZ), "-c", f"user.name={AUTOR_NOME}", "-c", f"user.email={AUTOR_EMAIL}"]
@@ -99,12 +139,13 @@ def main():
         if subprocess.run(git + ["diff", "--cached", "--quiet"]).returncode == 0:
             print("nada mudou; sem commit")
             return
-        subprocess.run(git + ["commit", "-m", f"Folheto nº {num} · {registro['titulo']} ({d.isoformat()})"], check=True)
-        for tentativa in range(4):
+        subprocess.run(git + ["commit", "-m", f"Folheto nº {reg['numero']} · {reg['titulo']} ({reg['data']})"], check=True)
+        for t in range(4):
             if subprocess.run(git + ["push", "origin", "HEAD:main"]).returncode == 0:
-                print("enviado para a main")
+                print(f"enviado para a main: {S.URL}/edicoes/{reg['data']}/")
                 return
-            subprocess.run(["sleep", str(2 ** (tentativa + 1))])
+            subprocess.run(git + ["pull", "--rebase", "origin", "main"])
+            subprocess.run(["sleep", str(2 ** (t + 1))])
         falha("push para a main falhou depois de 4 tentativas")
 
 

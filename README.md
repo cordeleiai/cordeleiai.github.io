@@ -45,7 +45,8 @@ marca/                     símbolo, favicon, avatar, cordão, cores e cartão d
 edicoes/edicoes.json       lista de folhetos publicados
 edicoes/AAAA-MM-DD/        cada folheto: index.html (versão pública), PDF e capa.png
 ferramentas/cordel_site.py       regrava index.html, feed e sitemap a partir de edicoes.json
-ferramentas/publicar_edicao.py   publica um folheto a partir da pasta gerada pelo kit
+ferramentas/preparar_pacote.py   guarda a versão pública do dia (pacote) até a aprovação
+ferramentas/publicar_edicao.py   publica um folheto APROVADO (pacote + PDF do e-mail enviado)
 ```
 
 ## Publicar um folheto
