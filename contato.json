@@ -1,6 +1,6 @@
 {
   "servico": "Web3Forms",
   "endpoint": "https://api.web3forms.com/submit",
-  "chave": "",
+  "chave": "1c083454-df27-4736-ae65-a4cdb319d8e6",
   "nota": "chave de acesso pública do Web3Forms (não é o e-mail). O e-mail de destino fica só na conta do serviço, nunca no site."
 }
