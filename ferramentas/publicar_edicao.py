@@ -11,15 +11,16 @@ Uso, da raiz do repositório:
 
   --restaurar-de DIR  monta PACOTE a partir de arquivos baixados do artefato (procura em DIR, recursivamente,
                       cada arquivo do manifesto.json pelo sha256)
-  --enviar            commit como Bruno Menezes <professor.menezesbruno@gmail.com> e push na main
+  --enviar            commit como Bruno Menezes (e-mail na variável CORDEL_AUTOR_EMAIL) e push na main
 """
-import argparse, hashlib, json, pathlib, re, shutil, subprocess, sys
+import argparse, hashlib, json, os, pathlib, re, shutil, subprocess, sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "ferramentas"))
 import cordel_site as S  # noqa: E402
 
-AUTOR_NOME, AUTOR_EMAIL = "Bruno Menezes", "professor.menezesbruno@gmail.com"
+AUTOR_NOME = "Bruno Menezes"
+AUTOR_EMAIL = os.environ.get("CORDEL_AUTOR_EMAIL", "")  # fica fora do repositório público
 MARCAS_PESSOAL = ("<b>Leitor</b>", "<b>Produção</b> pesquisada", "gerada por código", "PDF completo no seu e-mail",
                   "revisão de conformidade automatizada")
 
@@ -134,6 +135,8 @@ def main():
     print(f"folheto nº {reg['numero']} ({reg['data']}) publicado em edicoes/{reg['data']}/")
 
     if a.enviar:
+        if "@" not in AUTOR_EMAIL:
+            falha("defina CORDEL_AUTOR_EMAIL com o e-mail de commit do editor antes de usar --enviar")
         git = ["git", "-C", str(RAIZ), "-c", f"user.name={AUTOR_NOME}", "-c", f"user.email={AUTOR_EMAIL}"]
         subprocess.run(git + ["add", "-A"], check=True)
         if subprocess.run(git + ["diff", "--cached", "--quiet"]).returncode == 0:

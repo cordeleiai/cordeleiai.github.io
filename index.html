@@ -41,6 +41,7 @@
 @font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:swap;font-weight:500;src:url("/fonts/ibm-plex-mono-latin-ext-500-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
 </style>
 <link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/contato.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -50,7 +51,7 @@
   <div class="capa-corpo">
     <div class="capa-sobre">Revista diária de pesquisa em inteligência artificial</div>
     <h1 class="masthead" aria-label="Cordel Ei-Ai"><span class="m1">Cordel</span><span class="m2">Ei-Ai</span></h1>
-    <nav class="capa-nav" aria-label="Seções"><a href="#conteudo">Folheto do dia</a><a href="#sobre">Sobre</a><a href="/feed.xml">Feed</a></nav>
+    <nav class="capa-nav" aria-label="Seções"><a href="#conteudo">Folheto do dia</a><a href="#sobre">Sobre</a><a href="#corpus">Corpus</a><a href="#contato">Contato</a><a href="/feed.xml">Feed</a></nav>
   </div>
 </header>
 
@@ -86,6 +87,55 @@
         <p>A capa de cada folheto ganha a cor de um pigmento brasileiro, conforme o dia da semana.</p>
         <ul><li style="--c:#F5B700;--t:#17130F"><span class="tinta"></span><b>Ipê</b><span>segunda</span></li><li style="--c:#0F7B5C;--t:#FBF7EE"><span class="tinta"></span><b>Mata</b><span>terça</span></li><li style="--c:#0E6FBF;--t:#FBF7EE"><span class="tinta"></span><b>Arara</b><span>quarta</span></li><li style="--c:#E23E6B;--t:#FBF7EE"><span class="tinta"></span><b>Pitanga</b><span>quinta</span></li><li style="--c:#5A2A72;--t:#FBF7EE"><span class="tinta"></span><b>Açaí</b><span>sexta</span></li><li style="--c:#1D2B53;--t:#FBF7EE"><span class="tinta"></span><b>Jenipapo</b><span>sábado</span></li><li style="--c:#E4572E;--t:#FBF7EE"><span class="tinta"></span><b>Urucum</b><span>domingo</span></li></ul>
       </aside>
+    </div>
+  </section>
+
+  <section class="secao" id="corpus" style="--sec: var(--acai);">
+    <header class="sec-cabeca"><div class="sec-faixa"><span class="sec-rotulo">Corpus Cordel <span style="white-space:nowrap">Ei-Ai</span></span><span class="sec-sub">Texto aberto para treinar modelos de linguagem</span></div><div class="serra"></div></header>
+    <div class="sobre-grade">
+      <div class="sobre-texto">
+        <p class="olho" style="border-color: var(--acai);">Cada folheto vira também um conjunto de dados em português, organizado para treinar modelos de linguagem desde o início.</p>
+        <p>O corpus reúne o texto de todas as edições publicadas, com metadados e referências, sob licença <b>CC0 1.0</b>: domínio público, sem restrição de uso, inclusive comercial e para treino de modelos. A ideia é contribuir com texto técnico de qualidade, revisado e com fonte, num idioma que ainda tem pouco material aberto desse tipo.</p>
+        <h3 class="sub-h">Como o corpus é construído</h3>
+        <ol class="passos"><li><b>Só edição aprovada.</b> Um folheto entra no corpus no dia em que o editor aprova a versão pública, depois da revisão jurídica e de conformidade. Nada de rascunho.</li><li><b>Texto da página publicada.</b> O texto sai da mesma página que vai ao ar, sem HTML e sem figuras, com as citações resolvidas para a referência completa.</li><li><b>Uma linha por unidade de texto.</b> Capa, editorial, números do dia, destaque, cada nota do Radar, cada resumo de artigo, cada verbete do ABC, mirante, sextilha e nota de transparência viram registros separados, na ordem de leitura.</li><li><b>Metadados em tudo.</b> Cada registro traz identificador estável, edição, seção, título, texto limpo e texto com as marcas de citação, referências citadas, endereço da página, contagens e sha256 para deduplicação.</li><li><b>Conferido antes de guardar.</b> Cada arquivo passa por um esquema JSON e por checagens de integridade (ids únicos, hashes, ausência de marcação e de dados pessoais) e entra num catálogo com o sha256 do arquivo.</li></ol>
+      </div>
+      <aside class="semana ficha" aria-label="Ficha técnica do corpus">
+        <h3>Ficha técnica</h3>
+        <dl><div><dt>Idioma</dt><dd>português do Brasil</dd></div><div><dt>Formato</dt><dd>JSON Lines, UTF-8, um arquivo por edição</dd></div><div><dt>Esquema</dt><dd>JSON Schema, versão 1.0</dd></div><div><dt>Catálogo</dt><dd>JSON e CSV, com contagens e sha256</dd></div><div><dt>Licença</dt><dd>CC0 1.0, domínio público</dd></div><div><dt>Atualização</dt><dd>a cada folheto aprovado</dd></div></dl>
+        <p class="ficha-acesso"><b>Acesso.</b> Por enquanto o corpus não é distribuído diretamente. Para pedir acesso, escreva pelo <a href="#contato">formulário de contato</a> contando quem você é e como pretende usar os dados.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="secao" id="contato" style="--sec: var(--arara);">
+    <header class="sec-cabeca"><div class="sec-faixa"><span class="sec-rotulo">Fale com a revista</span><span class="sec-sub">Pedidos de acesso ao corpus, correções e sugestões</span></div><div class="serra"></div></header>
+    <div class="sobre-grade">
+      <div class="sobre-texto">
+        <p class="olho" style="border-color: var(--arara);">Achou um erro, tem uma pauta ou quer usar o corpus? Mande um recado.</p>
+        <p>As mensagens chegam direto à redação. Correções factuais entram em errata na edição seguinte. Pedidos de acesso ao corpus são respondidos por e-mail, com as instruções.</p>
+        <p class="form-privacidade">Usamos seu nome e e-mail só para responder a esta mensagem; nada é publicado nem compartilhado. O envio passa pelo serviço de formulários Web3Forms.</p>
+      </div>
+      <form class="contato" id="form-contato" action="https://api.web3forms.com/submit" method="POST" data-ativo="0">
+        <input type="hidden" name="access_key" value="">
+        <input type="hidden" name="subject" value="Cordel Ei-Ai · mensagem pelo site">
+        <input type="hidden" name="from_name" value="Site Cordel Ei-Ai">
+        <input type="hidden" name="redirect" value="https://cordeleiai.github.io/obrigado/">
+        <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>Nome<input name="nome" required maxlength="120" autocomplete="name"></label>
+        <label>E-mail para resposta<input type="email" name="email" required maxlength="200" autocomplete="email"></label>
+        <label><span>Instituição <span class="opc">(opcional)</span></span><input name="instituicao" maxlength="200" autocomplete="organization"></label>
+        <label>Assunto<select name="assunto" required>
+          <option value="Acesso ao corpus">Pedido de acesso ao corpus</option>
+          <option value="Correção">Correção de uma edição</option>
+          <option value="Sugestão de pauta">Sugestão de pauta</option>
+          <option value="Outro">Outro assunto</option>
+        </select></label>
+        <label>Mensagem<textarea name="mensagem" required rows="6" maxlength="5000" placeholder="Para pedir o corpus, conte quem você é e como pretende usar os dados."></textarea></label>
+        <label class="consente"><input type="checkbox" name="consentimento" value="sim" required> Concordo que meus dados sejam usados só para responder a esta mensagem.</label>
+        <p class="form-aviso" role="status">O formulário está sendo ativado e começa a receber mensagens em breve.</p>
+        <button class="botao" type="submit" disabled>Enviar mensagem</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 </main>

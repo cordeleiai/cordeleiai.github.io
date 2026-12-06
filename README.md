@@ -47,11 +47,23 @@ edicoes/AAAA-MM-DD/        cada folheto: index.html (versão pública), PDF e ca
 ferramentas/cordel_site.py       regrava index.html, feed e sitemap a partir de edicoes.json
 ferramentas/preparar_pacote.py   guarda a versão pública do dia (pacote) até a aprovação
 ferramentas/publicar_edicao.py   publica um folheto APROVADO (pacote + PDF do e-mail enviado)
+ferramentas/corpus.py            gera o JSONL do corpus a partir da página aprovada, valida e monta o catálogo
+ferramentas/corpus-esquema.json  esquema (JSON Schema) de cada registro do corpus
+contato.json, assets/contato.js  formulário de contato (chave pública do serviço; nenhum e-mail no site)
+obrigado/                        página de confirmação do formulário (GERADA)
 ```
+
+## Corpus Cordel Ei-Ai
+
+Cada folheto aprovado vira também um arquivo JSON Lines para treinar modelos de linguagem: um registro por unidade de
+texto (capa, editorial, destaque, cada nota do Radar, cada resumo de artigo, ABC, mirante, sextilha, transparência),
+com metadados da edição, referências resolvidas, contagens e sha256, validado contra
+`ferramentas/corpus-esquema.json`. Licença **CC0 1.0**. Os arquivos não ficam neste repositório nem no site: por
+enquanto o acesso é por pedido, pelo formulário de contato do site.
 
 ## Publicar um folheto
 
-Veja [PUBLICAR.md](PUBLICAR.md). Commits sempre como Bruno Menezes (`professor.menezesbruno@gmail.com`), na `main`.
+Veja [PUBLICAR.md](PUBLICAR.md). Commits sempre como Bruno Menezes, na `main`.
 
 ---
 

@@ -27,9 +27,21 @@ python3 ferramentas/publicar_edicao.py /tmp/pacote-nNNN --restaurar-de PASTA_BAI
 ```
 
 O script recusa se o PDF do e-mail não for idêntico ao guardado, se o HTML tiver marcas da versão pessoal ou se
-ainda tiver conteúdo embutido. Com `--enviar`, faz o commit como **Bruno Menezes `<professor.menezesbruno@gmail.com>`**
+ainda tiver conteúdo embutido. Com `--enviar`, faz o commit como **Bruno Menezes** (e-mail de commit na variável `CORDEL_AUTOR_EMAIL`, que fica só na tarefa agendada)
 e o push na **`main`**. O folheto aparece em `https://cordeleiai.github.io/edicoes/AAAA-MM-DD/` e a página inicial passa
 a mostrar a capa nova, na cor do dia.
+
+## Corpus (JSONL)
+
+Na mesma passagem, depois de publicar, a tarefa gera o JSONL da edição a partir da página aprovada e o guarda na
+pasta do corpus no Google Drive (não no site nem neste repositório):
+
+```bash
+python3 ferramentas/corpus.py jsonl /tmp/pacote-nNNN -o cordel-ei-ai-nNNN-AAAA-MM-DD.jsonl
+python3 ferramentas/corpus.py catalogo --atual catalogo-antigo.json --jsonl cordel-ei-ai-nNNN-AAAA-MM-DD.jsonl --drive-id ID -o catalogo.json
+```
+
+O arquivo vai para `edicoes/AAAA/MM/` na pasta do corpus; `catalogo.json` e `catalogo.csv` são regravados na raiz.
 
 ## Regras
 

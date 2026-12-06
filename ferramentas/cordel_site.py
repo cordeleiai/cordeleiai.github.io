@@ -266,6 +266,7 @@ def pagina(eds):
 {fontes_css()}
 </style>
 <link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/contato.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -275,7 +276,7 @@ def pagina(eds):
   <div class="capa-corpo">
     <div class="capa-sobre">Revista diária de pesquisa em inteligência artificial</div>
     <h1 class="masthead" aria-label="Cordel Ei-Ai"><span class="m1">Cordel</span><span class="m2">Ei-Ai</span></h1>
-    <nav class="capa-nav" aria-label="Seções"><a href="#conteudo">Folheto do dia</a>{'<a href="#folhetos">Folhetos anteriores</a>' if len(eds) > 1 else ""}<a href="#sobre">Sobre</a><a href="/feed.xml">Feed</a></nav>
+    <nav class="capa-nav" aria-label="Seções"><a href="#conteudo">Folheto do dia</a>{'<a href="#folhetos">Folhetos anteriores</a>' if len(eds) > 1 else ""}<a href="#sobre">Sobre</a><a href="#corpus">Corpus</a><a href="#contato">Contato</a><a href="/feed.xml">Feed</a></nav>
   </div>
 </header>
 
@@ -305,6 +306,8 @@ def pagina(eds):
       </aside>
     </div>
   </section>
+{secao_corpus()}
+{secao_contato()}
 </main>
 
 <footer class="expediente">
@@ -316,6 +319,110 @@ def pagina(eds):
     <p class="atualizado">Atualizado em {hoje} · <a href="/feed.xml">Feed Atom</a></p>
   </div>
 </footer>
+</body>
+</html>
+'''
+
+
+# ------------------------------------------------------------------ corpus e contato
+def contato_cfg():
+    p = RAIZ / "contato.json"
+    return json.loads(p.read_text()) if p.exists() else {"endpoint": "", "chave": ""}
+
+
+def secao_corpus():
+    passos = [
+        ("Só edição aprovada", "Um folheto entra no corpus no dia em que o editor aprova a versão pública, depois da revisão jurídica e de conformidade. Nada de rascunho."),
+        ("Texto da página publicada", "O texto sai da mesma página que vai ao ar, sem HTML e sem figuras, com as citações resolvidas para a referência completa."),
+        ("Uma linha por unidade de texto", "Capa, editorial, números do dia, destaque, cada nota do Radar, cada resumo de artigo, cada verbete do ABC, mirante, sextilha e nota de transparência viram registros separados, na ordem de leitura."),
+        ("Metadados em tudo", "Cada registro traz identificador estável, edição, seção, título, texto limpo e texto com as marcas de citação, referências citadas, endereço da página, contagens e sha256 para deduplicação."),
+        ("Conferido antes de guardar", "Cada arquivo passa por um esquema JSON e por checagens de integridade (ids únicos, hashes, ausência de marcação e de dados pessoais) e entra num catálogo com o sha256 do arquivo."),
+    ]
+    itens = "".join(f"<li><b>{E(t)}.</b> {E(d)}</li>" for t, d in passos)
+    ficha = [("Idioma", "português do Brasil"), ("Formato", "JSON Lines, UTF-8, um arquivo por edição"),
+             ("Esquema", "JSON Schema, versão 1.0"), ("Catálogo", "JSON e CSV, com contagens e sha256"),
+             ("Licença", "CC0 1.0, domínio público"), ("Atualização", "a cada folheto aprovado")]
+    linhas = "".join(f"<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>" for k, v in ficha)
+    return f'''
+  <section class="secao" id="corpus" style="--sec: var(--acai);">
+    <header class="sec-cabeca"><div class="sec-faixa"><span class="sec-rotulo">Corpus Cordel <span style="white-space:nowrap">Ei-Ai</span></span><span class="sec-sub">Texto aberto para treinar modelos de linguagem</span></div><div class="serra"></div></header>
+    <div class="sobre-grade">
+      <div class="sobre-texto">
+        <p class="olho" style="border-color: var(--acai);">Cada folheto vira também um conjunto de dados em português, organizado para treinar modelos de linguagem desde o início.</p>
+        <p>O corpus reúne o texto de todas as edições publicadas, com metadados e referências, sob licença <b>CC0 1.0</b>: domínio público, sem restrição de uso, inclusive comercial e para treino de modelos. A ideia é contribuir com texto técnico de qualidade, revisado e com fonte, num idioma que ainda tem pouco material aberto desse tipo.</p>
+        <h3 class="sub-h">Como o corpus é construído</h3>
+        <ol class="passos">{itens}</ol>
+      </div>
+      <aside class="semana ficha" aria-label="Ficha técnica do corpus">
+        <h3>Ficha técnica</h3>
+        <dl>{linhas}</dl>
+        <p class="ficha-acesso"><b>Acesso.</b> Por enquanto o corpus não é distribuído diretamente. Para pedir acesso, escreva pelo <a href="#contato">formulário de contato</a> contando quem você é e como pretende usar os dados.</p>
+      </aside>
+    </div>
+  </section>'''
+
+
+def secao_contato():
+    c = contato_cfg()
+    ativo = bool(c.get("chave"))
+    aviso = "" if ativo else '<p class="form-aviso" role="status">O formulário está sendo ativado e começa a receber mensagens em breve.</p>'
+    dis = "" if ativo else " disabled"
+    return f'''
+  <section class="secao" id="contato" style="--sec: var(--arara);">
+    <header class="sec-cabeca"><div class="sec-faixa"><span class="sec-rotulo">Fale com a revista</span><span class="sec-sub">Pedidos de acesso ao corpus, correções e sugestões</span></div><div class="serra"></div></header>
+    <div class="sobre-grade">
+      <div class="sobre-texto">
+        <p class="olho" style="border-color: var(--arara);">Achou um erro, tem uma pauta ou quer usar o corpus? Mande um recado.</p>
+        <p>As mensagens chegam direto à redação. Correções factuais entram em errata na edição seguinte. Pedidos de acesso ao corpus são respondidos por e-mail, com as instruções.</p>
+        <p class="form-privacidade">Usamos seu nome e e-mail só para responder a esta mensagem; nada é publicado nem compartilhado. O envio passa pelo serviço de formulários {E(c.get("servico", "Web3Forms"))}.</p>
+      </div>
+      <form class="contato" id="form-contato" action="{E(c.get("endpoint", ""))}" method="POST" data-ativo="{"1" if ativo else "0"}">
+        <input type="hidden" name="access_key" value="{E(c.get("chave", ""))}">
+        <input type="hidden" name="subject" value="Cordel Ei-Ai · mensagem pelo site">
+        <input type="hidden" name="from_name" value="Site Cordel Ei-Ai">
+        <input type="hidden" name="redirect" value="{URL}/obrigado/">
+        <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>Nome<input name="nome" required maxlength="120" autocomplete="name"></label>
+        <label>E-mail para resposta<input type="email" name="email" required maxlength="200" autocomplete="email"></label>
+        <label><span>Instituição <span class="opc">(opcional)</span></span><input name="instituicao" maxlength="200" autocomplete="organization"></label>
+        <label>Assunto<select name="assunto" required>
+          <option value="Acesso ao corpus">Pedido de acesso ao corpus</option>
+          <option value="Correção">Correção de uma edição</option>
+          <option value="Sugestão de pauta">Sugestão de pauta</option>
+          <option value="Outro">Outro assunto</option>
+        </select></label>
+        <label>Mensagem<textarea name="mensagem" required rows="6" maxlength="5000" placeholder="Para pedir o corpus, conte quem você é e como pretende usar os dados."></textarea></label>
+        <label class="consente"><input type="checkbox" name="consentimento" value="sim" required> Concordo que meus dados sejam usados só para responder a esta mensagem.</label>
+        {aviso}
+        <button class="botao" type="submit"{dis}>Enviar mensagem</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>'''
+
+
+def pagina_obrigado():
+    return f'''<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mensagem enviada · Cordel Ei-Ai</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/marca/favicon.svg" type="image/svg+xml">
+<style>
+{fontes_css()}
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<main>
+  <section class="secao" style="--sec: var(--arara); margin-top: 40px;">
+    <header class="sec-cabeca"><div class="sec-faixa"><span class="sec-rotulo">Recado recebido</span><span class="sec-sub">Cordel Ei-Ai</span></div><div class="serra"></div></header>
+    <p class="olho" style="border-color: var(--arara);">Obrigado. Sua mensagem chegou à redação e será respondida por e-mail.</p>
+    <div class="botoes"><a class="botao" href="/">Voltar aos folhetos</a></div>
+  </section>
+</main>
 </body>
 </html>
 '''
@@ -358,6 +465,8 @@ def main():
     (RAIZ / "index.html").write_text(pagina(eds))
     (RAIZ / "feed.xml").write_text(feed(eds))
     (RAIZ / "sitemap.xml").write_text(sitemap(eds))
+    (RAIZ / "obrigado").mkdir(exist_ok=True)
+    (RAIZ / "obrigado" / "index.html").write_text(pagina_obrigado())
     (RAIZ / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n")
     m = RAIZ / "marca"; m.mkdir(exist_ok=True)
     (m / "simbolo.svg").write_text(svg_simbolo())

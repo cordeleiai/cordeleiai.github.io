@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cordeleiai.github.io/corpus/esquema-1.0.json",
+  "title": "Corpus Cordel Ei-Ai · registro JSONL (esquema 1.0)",
+  "description": "Uma unidade de texto de uma edição pública aprovada da revista Cordel Ei-Ai. Um objeto por linha, UTF-8 (NFC), fim de linha LF.",
+  "type": "object",
+  "required": ["id", "versao_esquema", "corpus", "idioma", "edicao", "secao", "rotulo", "ordem", "titulo", "texto",
+               "texto_com_citacoes", "referencias", "url", "licenca", "estatisticas", "sha256_texto"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^cordel-ei-ai/n[0-9]{3,}/[a-z0-9-]+$",
+           "description": "Identificador estável: cordel-ei-ai/nNNN/<unidade>, por exemplo cordel-ei-ai/n001/radar-03."},
+    "versao_esquema": {"const": "1.0"},
+    "corpus": {"const": "Corpus Cordel Ei-Ai"},
+    "idioma": {"const": "pt-BR"},
+    "edicao": {
+      "type": "object",
+      "required": ["numero", "data", "tipo", "titulo", "url"],
+      "properties": {
+        "numero": {"type": "integer", "minimum": 1, "description": "Número do folheto (nº 1 = 6 dez 2026)."},
+        "data": {"type": "string", "format": "date"},
+        "tipo": {"type": "string", "description": "diária, fim de semana ou especial."},
+        "rotulo_tipo": {"type": "string"},
+        "dia_da_semana": {"type": "string"},
+        "janela": {"type": "string", "description": "Período coberto pela edição."},
+        "cor": {"type": "string", "description": "Cor da edição na identidade visual (urucum, ipe, mata, arara, pitanga, acai, jenipapo)."},
+        "titulo": {"type": "string"},
+        "url": {"type": "string", "format": "uri"}
+      }
+    },
+    "secao": {"enum": ["capa", "editorial", "numeros", "destaque", "radar", "papers", "abc", "mirante", "sextilha", "transparencia"]},
+    "rotulo": {"type": "string", "description": "Nome da unidade como aparece na revista (ex.: Radar 03)."},
+    "ordem": {"type": "integer", "minimum": 1, "description": "Ordem de leitura dentro da edição."},
+    "titulo": {"type": "string"},
+    "subtitulo": {"type": "string", "description": "Cartola, chamada ou linha de seção, quando houver."},
+    "texto": {"type": "string", "minLength": 1,
+              "description": "Texto limpo para treino: sem HTML e sem marcas de citação. Parágrafos separados por linha em branco; intertítulos começam com '## ' e boxes com '### '; versos da sextilha separados por quebra simples."},
+    "texto_com_citacoes": {"type": "string", "description": "Mesmo texto, com as marcas [n] da revista."},
+    "referencias": {
+      "type": "array",
+      "description": "Referências citadas na unidade (as marcas [n] de texto_com_citacoes).",
+      "items": {"type": "object", "required": ["n", "url"],
+                "properties": {"n": {"type": "integer"}, "autoria": {"type": "string"}, "titulo": {"type": "string"},
+                               "referencia_abnt": {"type": "string"}, "url": {"type": "string"}}}
+    },
+    "url": {"type": "string", "format": "uri", "description": "Endereço da unidade na edição publicada."},
+    "licenca": {"const": "CC0-1.0"},
+    "licenca_url": {"type": "string", "format": "uri"},
+    "estatisticas": {"type": "object", "required": ["caracteres", "palavras"],
+                     "properties": {"caracteres": {"type": "integer"}, "palavras": {"type": "integer"},
+                                    "paragrafos": {"type": "integer"}}},
+    "sha256_texto": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "sha256 do campo texto em UTF-8, para deduplicação."},
+    "artigo": {"type": "object", "description": "Só em 'papers': dados do artigo resumido (o resumo é da revista; título e autores são do artigo).",
+               "properties": {"titulo_original": {"type": "string"}, "autores": {"type": "string"},
+                              "identificador": {"type": "string"}, "licenca_do_artigo": {"type": "string"},
+                              "url": {"type": "string"}}},
+    "forma": {"type": "string", "description": "Só em 'sextilha'."},
+    "versos": {"type": "integer", "description": "Só em 'sextilha'."}
+  },
+  "additionalProperties": false
+}
