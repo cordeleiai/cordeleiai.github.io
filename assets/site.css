@@ -171,6 +171,10 @@ a.cartaz:hover { transform: translate(-3px, -3px); box-shadow: 12px 12px 0 var(-
 .exp-marca .m2 { align-self: flex-end; font-size: 30px; color: var(--ipe); text-shadow: 2px 2px 0 var(--urucum); }
 .exp-texto p { font-size: 15px; line-height: 1.45; color: #E8DCC6; }
 .exp-texto b { font-family: var(--f-marca); font-weight: 700; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ipe); margin-right: 6px; }
+.autor { color: var(--papel); text-decoration: underline; text-decoration-color: var(--ipe); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.autor::after { content: "\2197"; font-family: var(--f-marca); font-size: .8em; margin-left: 3px; color: var(--ipe); }
+.autor:hover { color: var(--ipe); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .atualizado { font-family: var(--f-mono); font-size: 12px !important; opacity: .75; }
 
 /* ------------------------------------------------ escuro e telas pequenas */

@@ -20,6 +20,7 @@ NOME_COR = {"urucum": "Urucum", "ipe": "Ipê", "mata": "Mata", "arara": "Arara",
 COR_DO_DIA = ["ipe", "mata", "arara", "pitanga", "acai", "jenipapo", "urucum"]  # seg..dom
 TINTA, PAPEL, BRANCO, PRENDEDOR = "#17130F", "#FBF7EE", "#FFFDF8", "#C9A16B"
 EDITOR = "Bruno Menezes"
+EDITOR_URL = "https://brunoleomenezes.github.io/"
 NATUREZA = ("Publicação gratuita, educacional e não comercial; conteúdo informativo, que não é recomendação de "
             "investimento nem orientação médica, jurídica ou profissional. Erros factuais são corrigidos em errata "
             "na edição seguinte.")
@@ -309,7 +310,7 @@ def pagina(eds):
 <footer class="expediente">
   <div class="exp-marca"><span class="m1">Cordel</span><span class="m2">Ei-Ai</span></div>
   <div class="exp-texto">
-    <p><b>Produção e revisão</b> {EDITOR}.</p>
+    <p><b>Produção e revisão</b> <a class="autor" href="{EDITOR_URL}" target="_blank" rel="noopener noreferrer" title="Conheça Bruno Menezes (abre em outra aba)">{EDITOR}<span class="sr"> (abre em outra aba)</span></a>.</p>
     <p><b>Natureza</b> {NATUREZA}</p>
     <p><b>Tipografia</b> Tomorrow, de Tony de Marco e Monica Rizzolli (Just in Type); Fraunces, da Undercase Type; Newsreader, da Production Type; IBM Plex Mono, da IBM. Todas sob a SIL Open Font License. Arte do cordão de folhetos e símbolo: originais da Cordel Ei-Ai.</p>
     <p class="atualizado">Atualizado em {hoje} · <a href="/feed.xml">Feed Atom</a></p>
@@ -339,7 +340,7 @@ def feed(eds):
   <link rel="self" href="{URL}/feed.xml"/>
   <id>{URL}/</id>
   <updated>{agora}</updated>
-  <author><name>{EDITOR}</name></author>
+  <author><name>{EDITOR}</name><uri>{EDITOR_URL}</uri></author>
   <icon>{URL}/marca/favicon-32.png</icon>
 {chr(10).join(itens)}
 </feed>

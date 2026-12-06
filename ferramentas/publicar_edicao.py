@@ -28,6 +28,15 @@ def limpo(s):
     return s.strip()
 
 
+def link_editor(h):
+    """Põe o link do site pessoal do editor (abre em outra aba) no expediente do folheto."""
+    antes = f"<b>Produção e revisão</b> {S.EDITOR}"
+    depois = (f'<b>Produção e revisão</b> <a href="{S.EDITOR_URL}" target="_blank" rel="noopener noreferrer" '
+              f'title="Conheça {S.EDITOR} (abre em outra aba)" style="text-decoration:underline;text-underline-offset:3px">'
+              f'{S.EDITOR}</a>')
+    return h.replace(antes, depois)
+
+
 def falha(msg):
     sys.exit(f"ERRO: {msg}")
 
@@ -62,7 +71,7 @@ def main():
     if destino.exists():
         shutil.rmtree(destino)
     destino.mkdir(parents=True)
-    shutil.copy(html_pub, destino / "index.html")
+    (destino / "index.html").write_text(link_editor(texto))
     shutil.copy(pdf_pub, destino / pdf_pub.name)
     shutil.copy(capa, destino / "capa.png")
 
