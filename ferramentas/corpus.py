@@ -24,7 +24,7 @@ LICENCA = "CC0-1.0"
 LICENCA_URL = "https://creativecommons.org/publicdomain/zero/1.0/"
 URL_SITE = "https://cordeleiai.github.io"
 VAZIOS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
-CAMPOS_CATALOGO = ["numero", "data", "tipo", "titulo", "arquivo", "caminho", "registros", "palavras", "caracteres",
+CAMPOS_CATALOGO = ["numero", "data", "tipo", "titulo", "doi", "arquivo", "caminho", "registros", "palavras", "caracteres",
                    "bytes", "sha256", "drive_id", "versao_esquema", "licenca", "gerado_em"]
 
 
@@ -150,6 +150,7 @@ def edicao_de(raiz, reg):
         "rotulo_tipo": linha[2] if len(linha) > 2 else "", "dia_da_semana": linha[1].split(",")[0] if len(linha) > 1 else "",
         "janela": janela.group(1).strip() if janela else "", "cor": reg.get("cor", ""),
         "titulo": reg.get("titulo", ""), "url": f"{URL_SITE}/edicoes/{d.isoformat()}/",
+        **({"doi": doi_de(reg["data"])} if doi_de(reg["data"]) else {}),
     }
 
 
@@ -302,6 +303,12 @@ def referencias(raiz):
     return out
 
 
+def doi_de(data):
+    """DOI do folheto (Zenodo), registrado no site em edicoes/dois.json."""
+    p = pathlib.Path(__file__).resolve().parent.parent / "edicoes" / "dois.json"
+    return (json.loads(p.read_text()) if p.exists() else {}).get(data, "")
+
+
 def sha(b):
     return hashlib.sha256(b if isinstance(b, bytes) else b.encode()).hexdigest()
 
@@ -408,6 +415,7 @@ def resumo_arquivo(caminho, drive_id=""):
     ed = regs[0]["edicao"]
     d = dt.date.fromisoformat(ed["data"])
     return {"numero": ed["numero"], "data": ed["data"], "tipo": ed["tipo"], "titulo": ed["titulo"],
+            "doi": ed.get("doi") or doi_de(ed["data"]),
             "arquivo": pathlib.Path(caminho).name, "caminho": f"edicoes/{d:%Y}/{d:%m}/{pathlib.Path(caminho).name}",
             "registros": len(regs), "palavras": sum(r["estatisticas"]["palavras"] for r in regs),
             "caracteres": sum(r["estatisticas"]["caracteres"] for r in regs), "bytes": len(dados),
@@ -418,6 +426,8 @@ def resumo_arquivo(caminho, drive_id=""):
 def catalogo(atual, novo):
     cat = json.loads(pathlib.Path(atual).read_text()) if atual and pathlib.Path(atual).exists() else {}
     eds = [e for e in cat.get("edicoes", []) if e["data"] != novo["data"]] + [novo]
+    for e in eds:  # DOIs registrados depois que a edição entrou no corpus
+        e["doi"] = e.get("doi") or doi_de(e["data"])
     eds.sort(key=lambda e: e["data"])
     return {
         "corpus": CORPUS, "descricao": "Textos da revista Cordel Ei-Ai, um registro JSON por unidade de texto, "
@@ -477,6 +487,7 @@ def main():
             sys.exit("ERRO: o JSONL não passa na validação:\n" + "\n".join(erros))
         cat = catalogo(a.atual, resumo_arquivo(a.jsonl, a.drive_id))
         s = pathlib.Path(a.saida)
+        s.parent.mkdir(parents=True, exist_ok=True)
         s.write_text(json.dumps(cat, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         s.with_suffix(".csv").write_text(catalogo_csv(cat), encoding="utf-8")
         print(f"catálogo: {cat['totais']['edicoes']} edições, {cat['totais']['registros']} registros → {s}")

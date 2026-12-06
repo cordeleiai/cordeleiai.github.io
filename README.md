@@ -51,6 +51,8 @@ ferramentas/corpus.py            gera o JSONL do corpus a partir da página apro
 ferramentas/corpus-esquema.json  esquema (JSON Schema) de cada registro do corpus
 contato.json, assets/contato.js  formulário de contato (chave pública do serviço; nenhum e-mail no site)
 ferramentas/ativar_contato.py    grava a chave do Web3Forms em contato.json e regera o site
+ferramentas/registrar_doi.py     registra o DOI (Zenodo) de um folheto: edicoes/dois.json, página e metadados de citação
+expediente.json                  ISSN, periodicidade, editor e endereço do expediente
 obrigado/                        página de confirmação do formulário (GERADA)
 ```
 

@@ -168,6 +168,12 @@ def expediente_cfg():
     return json.loads(p.read_text()) if p.exists() else {}
 
 
+def dois():
+    """DOIs dos folhetos (Zenodo), por data: edicoes/dois.json."""
+    p = RAIZ / "edicoes" / "dois.json"
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
 def carregar():
     p = RAIZ / "edicoes" / "edicoes.json"
     eds = json.loads(p.read_text()) if p.exists() else []
@@ -183,6 +189,7 @@ def info(e):
             "curta": f"{d.day} {MESES[d.month-1][:3]} {d.year}",
             "tipo_rotulo": "Número de fim de semana" if "semana" in e.get("tipo", "") else "Número diário",
             "desig": designacao(d, e["numero"]),
+            "doi": e.get("doi") or dois().get(e["data"], ""),
             "url": f"edicoes/{e['data']}/"}
 
 
@@ -214,7 +221,7 @@ def cartao(e):
         <span class="prendedor" aria-hidden="true"></span>
         <span class="folheto-topo"><span class="folheto-num">Nº {e["numero"]}</span><span class="folheto-data">{E(e["curta"])}</span></span>
         <span class="folheto-capa"><img src="{e["url"]}capa.png" alt="" loading="lazy" width="420" height="594"></span>
-        <span class="folheto-desig">{E(e["desig"])}</span>
+        <span class="folheto-desig">{E(e["desig"])}{f"<br>DOI {E(e['doi'])}" if e.get("doi") else ""}</span>
         <span class="folheto-chamada">{E(e.get("chamada",""))}</span>
         <span class="folheto-titulo">{E(e["titulo"])}</span>
         <ul class="folheto-lista">{chamadas}</ul>
@@ -233,6 +240,7 @@ def pagina(eds):
         <a class="cartaz" href="{ult["url"]}"><img src="{ult["url"]}capa.png" alt="Capa do Folheto nº {ult["numero"]}: {E(ult["titulo"])}" width="840" height="1188"></a>
         <div class="vitrine-texto">
           <div class="capa-linha"><span>Folheto nº {ult["numero"]}</span><span>{E(ult["desig"])}</span><span>{E(ult["extenso"])}</span></div>
+          {f'<p class="doi">DOI <a href="https://doi.org/{E(ult["doi"])}">{E(ult["doi"])}</a></p>' if ult.get("doi") else ""}
           <div class="capa-chamada">{E(ult.get("chamada",""))}</div>
           <h2 class="capa-titulo"><a href="{ult["url"]}">{E(ult["titulo"])}</a></h2>
           <p class="capa-fina">{E(ult.get("linha_fina",""))}</p>

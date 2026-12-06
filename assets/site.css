@@ -137,6 +137,8 @@ a.cartaz:hover { transform: translate(-3px, -3px); box-shadow: 12px 12px 0 var(-
 .folheto-data { font-weight: 700; font-size: 11px; letter-spacing: .14em; }
 .folheto-capa { display: block; margin: 12px 0; border: 2.4px solid var(--tinta); background: var(--branco); }
 .folheto-capa img { width: 100%; height: auto; aspect-ratio: 210 / 297; object-fit: cover; }
+.doi { font-family: var(--f-mono); font-size: 14px; margin: 10px 0 0; }
+.doi a { text-decoration-color: var(--urucum); text-underline-offset: 3px; }
 .folheto-desig { font-family: var(--f-mono); font-size: 11px; letter-spacing: .02em; opacity: .9; margin-bottom: 4px; }
 .folheto-chamada { font-family: var(--f-marca); font-weight: 800; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .9; }
 .folheto-titulo { font-family: var(--f-titulo); font-weight: 720; font-size: 23px; line-height: 1.02; margin-top: 4px; font-variation-settings: "SOFT" 60, "opsz" 72; }

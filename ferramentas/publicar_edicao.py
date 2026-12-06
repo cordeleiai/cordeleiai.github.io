@@ -93,7 +93,37 @@ def acabamento(h, reg):
     depois = (f'<b>Produção e revisão</b> <a href="{S.EDITOR_URL}" target="_blank" rel="noopener noreferrer" '
               f'title="Conheça {S.EDITOR} (abre em outra aba)" style="text-decoration:underline;text-underline-offset:3px">'
               f'{S.EDITOR}</a>')
-    return h.replace(antes, depois)
+    return moldura_doi(h.replace(antes, depois), reg)
+
+
+def moldura_doi(h, reg):
+    """DOI e metadados de citação (Google Acadêmico/Zotero) na página do folheto. Idempotente: refaz o bloco
+    entre os marcadores sempre que chamado, para acrescentar um DOI ou o ISSN depois da publicação."""
+    doi = S.dois().get(reg["data"], "")
+    issn = S.expediente_cfg().get("issn", "")
+    d = S.dt.date.fromisoformat(reg["data"])
+    url = f"{S.URL}/edicoes/{reg['data']}/"
+    metas = [("citation_title", f"Cordel Ei-Ai, v. {S.volume(d)}, n. {reg['numero']}: {reg['titulo']}"),
+             ("citation_author", "Menezes, Bruno"), ("citation_publication_date", d.strftime("%Y/%m/%d")),
+             ("citation_journal_title", "Cordel Ei-Ai"), ("citation_volume", str(S.volume(d))),
+             ("citation_issue", str(reg["numero"])), ("citation_language", "pt"),
+             ("citation_pdf_url", url + reg["pdf"]), ("citation_abstract_html_url", url),
+             ("dc.rights", "https://creativecommons.org/licenses/by/4.0/")]
+    if doi:
+        metas += [("citation_doi", doi), ("dc.identifier", f"doi:{doi}")]
+    if issn:
+        metas.append(("citation_issn", issn))
+    bloco = ("<!--cordel-citacao-->" + "".join(f'<meta name="{k}" content="{S.E(v)}">' for k, v in metas)
+             + (f'<link rel="cite-as" href="https://doi.org/{doi}">' if doi else "") + "<!--/cordel-citacao-->")
+    h = re.sub(r"<!--cordel-citacao-->.*?<!--/cordel-citacao-->", "", h, flags=re.S)
+    h = h.replace("</head>", bloco + "\n</head>", 1)
+    h = re.sub(r'<span class="cordel-doi">.*?</span>', "", h, flags=re.S)
+    if doi:
+        selo = (f'<span class="cordel-doi"> · DOI <a href="https://doi.org/{doi}" style="background:none;color:inherit;'
+                f'padding:0;text-decoration:underline">{doi}</a></span>')
+        h = re.sub(r'(<div class="barra-web so-web"><span>(?:(?!</span>).)*?)(</span>)', lambda m: m.group(1) + selo + m.group(2),
+                   h, count=1, flags=re.S)
+    return h
 
 
 def main():

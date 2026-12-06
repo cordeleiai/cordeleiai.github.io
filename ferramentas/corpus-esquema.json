@@ -24,7 +24,8 @@
         "janela": {"type": "string", "description": "Período coberto pela edição."},
         "cor": {"type": "string", "description": "Cor da edição na identidade visual (urucum, ipe, mata, arara, pitanga, acai, jenipapo)."},
         "titulo": {"type": "string"},
-        "url": {"type": "string", "format": "uri"}
+        "url": {"type": "string", "format": "uri"},
+        "doi": {"type": "string", "pattern": "^10\\.[0-9]{4,9}/\\S+$", "description": "DOI do folheto (Zenodo), quando houver."}
       }
     },
     "secao": {"enum": ["capa", "editorial", "numeros", "destaque", "radar", "papers", "abc", "mirante", "sextilha", "transparencia"]},
