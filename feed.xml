@@ -5,8 +5,14 @@
   <link href="https://cordeleiai.github.io/"/>
   <link rel="self" href="https://cordeleiai.github.io/feed.xml"/>
   <id>https://cordeleiai.github.io/</id>
-  <updated>2026-12-06T16:46:28Z</updated>
+  <updated>2026-12-06T16:48:37Z</updated>
   <author><name>Bruno Menezes</name><uri>https://brunoleomenezes.github.io/</uri></author>
   <icon>https://cordeleiai.github.io/marca/favicon-32.png</icon>
-
+  <entry>
+    <title>Folheto nº 1: Pensar em laço</title>
+    <link href="https://cordeleiai.github.io/edicoes/2026-12-06/"/>
+    <id>https://cordeleiai.github.io/edicoes/2026-12-06/</id>
+    <updated>2026-12-06T09:00:00Z</updated>
+    <summary>Um modelo industrial que roda as mesmas camadas duas vezes e dois artigos da semana mostram quando vale dar mais uma volta e quando compensa abrir um atalho.</summary>
+  </entry>
 </feed>

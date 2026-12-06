@@ -1,1 +1,19 @@
-[]
+[
+  {
+    "numero": 1,
+    "data": "2026-12-06",
+    "tipo": "fim de semana",
+    "cor": "urucum",
+    "chamada": "Arquitetura",
+    "titulo": "Pensar em laço",
+    "linha_fina": "Um modelo industrial que roda as mesmas camadas duas vezes e dois artigos da semana mostram quando vale dar mais uma volta e quando compensa abrir um atalho.",
+    "chamadas": [
+      "Qwen4 chega aberto, com contexto de um milhão de tokens",
+      "Consertar o exame eleva mais as notas dos modelos abertos",
+      "Num expediente inteiro, 13 de 18 modelos ficam abaixo de 20%",
+      "Para ler na rede: memória de trabalho, dedução sintética e provas longas"
+    ],
+    "destaque": "Dar a volta em vez de subir: os modelos que reaproveitam as próprias camadas",
+    "pdf": "Cordel-Ei-Ai-n001-2026-12-06.pdf"
+  }
+]
