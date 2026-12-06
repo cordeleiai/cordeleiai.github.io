@@ -109,7 +109,8 @@ def main():
         restaurar(pacote, a.restaurar_de)
     reg = json.loads((pacote / "registro.json").read_text())
     pdf = pathlib.Path(a.pdf)
-    if sha(pdf) != reg["pdf_sha256"]:
+    # pdf_sha256_aceitos: PDFs aprovados do mesmo número (por exemplo, uma correção do expediente reenviada pelo editor)
+    if sha(pdf) not in set([reg["pdf_sha256"]] + reg.get("pdf_sha256_aceitos", [])):
         falha("o PDF do e-mail enviado não é idêntico ao da versão pública guardada; nada foi publicado")
     h = (pacote / "index.html").read_text()
     achadas = [m for m in MARCAS_PESSOAL if m in h]
@@ -132,7 +133,7 @@ def main():
         subprocess.run(["pdftoppm", "-png", "-r", "115", "-f", "1", "-l", "1", "-singlefile", str(pdf),
                         str(destino / "capa")], check=True)
 
-    registro = {k: v for k, v in reg.items() if k not in ("pdf_sha256", "assunto_aprovacao")}
+    registro = {k: v for k, v in reg.items() if k not in ("pdf_sha256", "pdf_sha256_aceitos", "assunto_aprovacao")}
     idx = RAIZ / "edicoes" / "edicoes.json"
     eds = json.loads(idx.read_text()) if idx.exists() else []
     eds = [x for x in eds if x["data"] != registro["data"]] + [registro]
