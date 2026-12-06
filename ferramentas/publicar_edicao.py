@@ -18,7 +18,7 @@ sys.path.insert(0, str(RAIZ / "ferramentas"))
 import cordel_site as S  # noqa: E402
 
 AUTOR_NOME, AUTOR_EMAIL = "Bruno Menezes", "professor.menezesbruno@gmail.com"
-MARCAS_PESSOAL = ("<b>Leitor</b>", "automaticamente por Claude", "gerada por código", "PDF completo no seu e-mail")
+MARCAS_PESSOAL = ("<b>Leitor</b>", "<b>Produção</b> pesquisada", "gerada por código", "PDF completo no seu e-mail")
 VEREDITOS_OK = ("aprovada", "aprovada com ajustes")
 
 

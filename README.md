@@ -1,8 +1,38 @@
-# Cordel Ei-Ai · cordeleiai.github.io
+<p align="center">
+  <a href="https://cordeleiai.github.io/"><img src="marca/cartao-social.png" alt="Cordel Ei-Ai: revista diária de pesquisa em inteligência artificial" width="100%"></a>
+</p>
 
-Site da **Cordel Ei-Ai**, revista diária de pesquisa em inteligência artificial: https://cordeleiai.github.io/
+<p align="center">
+  <a href="https://cordeleiai.github.io/"><b>cordeleiai.github.io</b></a> ·
+  <a href="https://cordeleiai.github.io/feed.xml">Feed</a> ·
+  <a href="PUBLICAR.md">Como publicar um folheto</a>
+</p>
 
-O site segue o projeto gráfico da revista: cores de pigmentos brasileiros (urucum, ipê, mata, arara, pitanga, açaí, jenipapo; uma por dia da semana), papel `#FBF7EE` e tinta `#17130F`, tipografia Tomorrow, Fraunces, Newsreader e IBM Plex Mono (SIL OFL, em `fonts/`) e o cordão de folhetos.
+Site da **Cordel Ei-Ai**, revista diária de pesquisa em inteligência artificial, em português do Brasil. Cada número com referência, cada imagem com licença.
+
+## Identidade visual
+
+O site segue o projeto gráfico da revista e não deve ser alterado no dia a dia.
+
+<p align="center"><img src="marca/cores.svg" alt="Cores dos dias: Ipê, Mata, Arara, Pitanga, Açaí, Jenipapo e Urucum" width="100%"></p>
+
+| Elemento | Valor |
+|---|---|
+| Papel e tinta | `#FBF7EE` e `#17130F` |
+| Cores dos dias | Ipê `#F5B700` (seg) · Mata `#0F7B5C` (ter) · Arara `#0E6FBF` (qua) · Pitanga `#E23E6B` (qui) · Açaí `#5A2A72` (sex) · Jenipapo `#1D2B53` (sáb) · Urucum `#E4572E` (dom) |
+| Marca | CORDEL em Tomorrow 900; EI-AI logo abaixo, à direita, em amarelo ipê com sombra de tinta |
+| Títulos | Fraunces |
+| Texto | Newsreader |
+| Rótulos | Tomorrow |
+| Códigos e IDs | IBM Plex Mono |
+| Motivo | Cordão de folhetos pendurados (`marca/cordao.svg`) |
+
+<table><tr>
+<td width="160" align="center"><img src="marca/avatar.png" width="140" alt="Símbolo da Cordel Ei-Ai"></td>
+<td><b>Símbolo.</b> Um folheto de cordel pendurado no cordão, com a gravura do sol. Arquivos em <code>marca/</code>: <code>simbolo.svg</code> (vetorial, fundo transparente), <code>avatar.png</code> (fundo urucum, para avatar), <code>favicon.svg</code>, <code>favicon-32.png</code>, <code>apple-touch-icon.png</code> e <code>cartao-social.png</code> (1200×630, para compartilhamento).</td>
+</tr></table>
+
+As fontes ficam em `fonts/`, com as licenças SIL Open Font License.
 
 ## Estrutura
 
@@ -11,7 +41,7 @@ index.html                 página inicial (GERADA, não edite à mão)
 feed.xml, sitemap.xml      gerados
 assets/site.css            estilo do site
 fonts/                     fontes da revista + licenças OFL
-marca/                     símbolo (simbolo.svg), favicon, avatar e cartão de compartilhamento
+marca/                     símbolo, favicon, avatar, cordão, cores e cartão de compartilhamento
 edicoes/edicoes.json       lista de folhetos publicados
 edicoes/AAAA-MM-DD/        cada folheto: index.html (versão pública), PDF e capa.png
 ferramentas/cordel_site.py       regrava index.html, feed e sitemap a partir de edicoes.json
@@ -20,8 +50,8 @@ ferramentas/publicar_edicao.py   publica um folheto a partir da pasta gerada pel
 
 ## Publicar um folheto
 
-Veja [PUBLICAR.md](PUBLICAR.md).
+Veja [PUBLICAR.md](PUBLICAR.md). Commits sempre como Bruno Menezes (`professor.menezesbruno@gmail.com`), na `main`.
 
-## Símbolo
+---
 
-`marca/simbolo.svg`: um folheto de cordel pendurado no cordão, com a gravura do sol. `marca/avatar.png` é a versão quadrada (fundo urucum) para o avatar da organização no GitHub.
+<sub><b>Produção e revisão</b> <a href="https://brunoleomenezes.github.io/">Bruno Menezes</a></sub>
