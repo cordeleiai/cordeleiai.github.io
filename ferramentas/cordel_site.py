@@ -297,6 +297,7 @@ def pagina(eds):
 </style>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/contato.js" defer></script>
+<script src="/assets/leitores.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -306,7 +307,7 @@ def pagina(eds):
   <div class="capa-corpo">
     <div class="capa-sobre">Revista diária de pesquisa em inteligência artificial</div>
     <h1 class="masthead" aria-label="Cordel Ei-Ai"><span class="m1">Cordel</span><span class="m2">Ei-Ai</span></h1>
-    <nav class="capa-nav" aria-label="Seções"><a href="#sobre">Apresentação</a><a href="#conteudo">Edição atual</a><a href="#folhetos">Edições anteriores</a><a href="#expediente">Expediente</a><a href="#corpus">Corpus</a><a href="#contato">Contato</a></nav>
+    <nav class="capa-nav" aria-label="Seções"><a href="#receber" class="nav-destaque">Receber por e-mail</a><a href="#sobre">Apresentação</a><a href="#conteudo">Edição atual</a><a href="#folhetos">Edições anteriores</a><a href="#expediente">Expediente</a><a href="#corpus">Corpus</a><a href="#contato">Contato</a></nav>
   </div>
 </header>
 
@@ -315,6 +316,7 @@ def pagina(eds):
     <header class="sec-cabeca"><div class="sec-faixa"><span class="sec-rotulo">Edição atual</span><span class="sec-sub">{E(ult["desig"]) if ult else "Primeiro número a caminho"}</span></div><div class="serra"></div></header>
     {vitrine}
   </section>
+{secao_receber()}
 {arquivo}
   <section class="secao" id="sobre" style="--sec: var(--mata);">
     <header class="sec-cabeca"><div class="sec-faixa"><span class="sec-rotulo">Sobre a revista</span><span class="sec-sub">Com fonte em tudo</span></div><div class="serra"></div></header>
@@ -385,7 +387,7 @@ def secao_corpus():
         <p class="olho" style="border-color: var(--acai);">Cada folheto vira também um conjunto de dados em português, organizado para treinar modelos de linguagem desde o início.</p>
         <p>O corpus reúne o texto de todas as edições publicadas, com metadados e referências, sob licença <b>CC0 1.0</b>: domínio público, sem restrição de uso, inclusive comercial e para treino de modelos. A ideia é contribuir com texto técnico de qualidade, revisado e com fonte, num idioma que ainda tem pouco material aberto desse tipo.</p>
         <h3 class="sub-h">Como o corpus é construído</h3>
-        <ol class="passos">{itens}</ol>
+        <ol class="etapas">{itens}</ol>
       </div>
       <aside class="semana ficha" aria-label="Ficha técnica do corpus">
         <h3>Ficha técnica</h3>
@@ -433,6 +435,162 @@ def secao_contato():
       </form>
     </div>
   </section>'''
+
+
+# ------------------------------------------------------------------ leitores: inscrição por e-mail
+def _ico(corpo, vb="0 0 120 96"):
+    return f'<svg viewBox="{vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="etapa-arte">{corpo}</svg>'
+
+
+def ilustracoes_passos():
+    t, b = TINTA, BRANCO
+    inscrever = _ico(
+        f'<rect x="8" y="22" width="104" height="30" fill="{b}" stroke="{t}" stroke-width="4"/>'
+        f'<text x="18" y="44" font-family="Tomorrow,Arial,sans-serif" font-weight="800" font-size="17" fill="{t}">voce@</text>'
+        f'<line x1="80" y1="28" x2="80" y2="46" stroke="{CORES["urucum"]}" stroke-width="4"/>'
+        f'<rect x="30" y="60" width="72" height="24" fill="{CORES["ipe"]}" stroke="{t}" stroke-width="4"/>'
+        f'<rect x="36" y="66" width="60" height="4" fill="{t}"/><rect x="36" y="74" width="40" height="4" fill="{t}"/>'
+        f'<path d="M96 70 l16 8 -7 3 5 9 -5 2 -4 -9 -6 5z" fill="{b}" stroke="{t}" stroke-width="3" stroke-linejoin="round"/>')
+    prazo = _ico(
+        f'<rect x="6" y="24" width="78" height="56" fill="{b}" stroke="{t}" stroke-width="4"/>'
+        f'<path d="M6 24 L45 56 L84 24" fill="none" stroke="{t}" stroke-width="4" stroke-linejoin="round"/>'
+        f'<circle cx="90" cy="30" r="26" fill="{CORES["urucum"]}" stroke="{t}" stroke-width="4"/>'
+        f'<text x="90" y="36" text-anchor="middle" font-family="Tomorrow,Arial,sans-serif" font-weight="900" font-size="17" fill="{PAPEL}">24h</text>')
+    confirmar = _ico(
+        f'<rect x="28" y="4" width="64" height="88" rx="8" fill="{b}" stroke="{t}" stroke-width="4"/>'
+        f'<rect x="36" y="16" width="48" height="5" fill="{t}"/><rect x="36" y="26" width="36" height="5" fill="{t}"/>'
+        f'<rect x="36" y="44" width="48" height="22" fill="{CORES["mata"]}" stroke="{t}" stroke-width="3.5"/>'
+        f'<path d="M50 55 l6 6 12 -12" fill="none" stroke="{PAPEL}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>'
+        f'<path d="M70 60 l20 10 -9 4 6 11 -6 3 -5 -11 -8 6z" fill="{b}" stroke="{t}" stroke-width="3" stroke-linejoin="round"/>')
+    pronto = _ico(
+        f'<path d="M0 14 Q60 34 120 14" fill="none" stroke="{t}" stroke-width="4"/>'
+        f'<g transform="translate(60,24) scale(.4)">{folheto(118, 150, CORES["arara"], 0, 8)}</g>')
+    return inscrever, prazo, confirmar, pronto
+
+
+AVISO_24H = ('<div class="prazo-24h" role="note">'
+             '<span class="prazo-selo" aria-hidden="true">24h</span>'
+             '<div><p class="prazo-titulo">Atenção ao prazo: em até 24 horas</p>'
+             '<p>Depois de se inscrever, fique de olho no seu e-mail. <b>Em até 24 horas</b> chega a mensagem '
+             '<b>“Confirme sua inscrição na Cordel Ei-Ai”</b>. Sem confirmar, você não entra na lista.</p>'
+             '<p class="prazo-spam"><b>Não achou?</b> Procure na pasta <b>Spam</b> (ou Lixo eletrônico) e na aba '
+             '<b>Promoções</b>. Se estiver lá, marque como “Não é spam” para receber as próximas edições na caixa de entrada.</p>'
+             '</div></div>')
+
+
+def secao_receber():
+    c = contato_cfg()
+    ativo = bool(c.get("chave"))
+    dis = "" if ativo else " disabled"
+    aviso = "" if ativo else '<p class="form-aviso" role="status">A inscrição por e-mail começa a funcionar em breve.</p>'
+    a1, a2, a3, a4 = ilustracoes_passos()
+    passos = [
+        ("ipe", a1, "Inscreva-se", "Digite seu e-mail no formulário desta seção e toque em <b>Quero receber</b>."),
+        ("urucum", a2, "Em até 24 horas", "Chega no seu e-mail a mensagem <b>“Confirme sua inscrição na Cordel Ei-Ai”</b>. "
+                                          "Não achou? Olhe no <b>spam</b> e na aba <b>Promoções</b>."),
+        ("mata", a3, "Confirme", "Abra a mensagem e toque em <b>Confirmar inscrição</b>. Na página da revista que abrir, "
+                                 "toque no botão <b>Confirmar minha inscrição</b>."),
+        ("arara", a4, "Pronto", "A partir da madrugada seguinte, cada edição nova chega no seu e-mail, com o link para ler "
+                                "no site e baixar o PDF."),
+    ]
+    itens = "".join(
+        f'<li class="etapa" style="--p:{CORES[cor]};--pt:{TINTA if cor == "ipe" else PAPEL}">'
+        f'<span class="etapa-num">{k}</span><div class="etapa-quadro">{arte}</div>'
+        f'<h4>{tit}</h4><p>{txt}</p></li>' for k, (cor, arte, tit, txt) in enumerate(passos, 1))
+    return f'''
+  <section class="secao" id="receber" style="--sec: var(--ipe);">
+    <header class="sec-cabeca"><div class="sec-faixa"><span class="sec-rotulo">Receba por e-mail</span><span class="sec-sub">De graça · cada edição nova, toda madrugada</span></div><div class="serra"></div></header>
+    <div class="receber-grade">
+      <div class="sobre-texto">
+        <p class="olho" style="border-color: var(--ipe);">Acorde com o folheto do dia no seu e-mail.</p>
+        <p>Inscreva-se e receba cada edição nova da <b>Cordel Ei-Ai</b> assim que ela entra no site: o destaque, o radar, os artigos para ler na rede e o mote do folheto, com o link para a edição completa em PDF.</p>
+        {AVISO_24H}
+      </div>
+      <form class="contato inscricao" id="form-inscricao" action="{E(c.get("endpoint", ""))}" method="POST" data-ativo="{"1" if ativo else "0"}" data-acao="inscrever">
+        <input type="hidden" name="access_key" value="{E(c.get("chave", ""))}">
+        <input type="hidden" name="subject" value="Cordel Ei-Ai · leitores · inscrever">
+        <input type="hidden" name="from_name" value="Site Cordel Ei-Ai · leitores">
+        <input type="hidden" name="acao" value="inscrever">
+        <input type="hidden" name="redirect" value="{URL}/inscricao/">
+        <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>Seu e-mail<input type="email" name="email" required maxlength="200" autocomplete="email" placeholder="voce@exemplo.com"></label>
+        <label class="consente"><input type="checkbox" name="consentimento" value="sim" required> Quero receber a Cordel Ei-Ai por e-mail e concordo que meu endereço seja usado só para isso.</label>
+        {aviso}
+        <button class="botao" type="submit"{dis}>Quero receber</button>
+        <div class="form-status" role="status" aria-live="polite"></div>
+        <p class="form-privacidade">Seu e-mail não é publicado nem compartilhado. Você sai da lista quando quiser, pelo link no fim de cada e-mail ou na página <a href="/sair/">Sair da lista</a>. O pedido passa pelo serviço de formulários {E(c.get("servico", "Web3Forms"))}.</p>
+      </form>
+    </div>
+    <h3 class="etapas-titulo">Como funciona, passo a passo</h3>
+    <ol class="etapas">{itens}</ol>
+  </section>'''
+
+
+def pagina_leitores(tipo):
+    """Páginas /inscricao/ (pedido recebido, sem JavaScript), /confirmar/ e /sair/."""
+    c = contato_cfg()
+    ativo = bool(c.get("chave"))
+    dis = "" if ativo else " disabled"
+    comum = (f'<input type="hidden" name="access_key" value="{E(c.get("chave", ""))}">'
+             '<input type="hidden" name="from_name" value="Site Cordel Ei-Ai · leitores">'
+             '<input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">')
+    if tipo == "inscricao":
+        titulo, rotulo, cor = "Inscrição recebida", "Inscrição recebida", "ipe"
+        corpo = ('<p class="olho" style="border-color: var(--ipe);">Obrigado! Agora falta você confirmar.</p>' + AVISO_24H +
+                 '<div class="botoes"><a class="botao" href="/#receber">Ver o passo a passo</a>'
+                 '<a class="botao vazado" href="/">Voltar aos folhetos</a></div>')
+    elif tipo == "confirmar":
+        titulo, rotulo, cor = "Confirme sua inscrição", "Confirmar inscrição", "mata"
+        corpo = (f'<p class="olho" style="border-color: var(--mata);">Último passo: toque no botão para entrar na lista de leitores.</p>'
+                 f'<form class="contato confirmacao" id="form-confirmar" action="{E(c.get("endpoint", ""))}" method="POST" data-ativo="{"1" if ativo else "0"}" data-acao="confirmar">'
+                 f'{comum}<input type="hidden" name="subject" value="Cordel Ei-Ai · leitores · confirmar">'
+                 '<input type="hidden" name="acao" value="confirmar"><input type="hidden" name="token" value="">'
+                 f'<input type="hidden" name="redirect" value="{URL}/confirmar/?ok=1">'
+                 f'<button class="botao grande" type="submit"{dis}>Confirmar minha inscrição</button>'
+                 '<div class="form-status" role="status" aria-live="polite"></div></form>'
+                 '<div class="confirmado" hidden><p class="olho" style="border-color: var(--mata);">Inscrição confirmada. Bem-vindo à Cordel Ei-Ai!</p>'
+                 '<p>A partir da <b>próxima madrugada</b>, cada edição nova chega no seu e-mail. Para ela não cair no spam, '
+                 'adicione o remetente da revista aos seus contatos.</p>'
+                 '<div class="botoes"><a class="botao" href="/">Ler os folhetos</a></div></div>'
+                 '<p class="link-invalido" hidden>Este link de confirmação está incompleto. Abra de novo o e-mail '
+                 '<b>“Confirme sua inscrição na Cordel Ei-Ai”</b> e toque no botão <b>Confirmar inscrição</b>. '
+                 'Se não achar o e-mail, olhe no spam ou <a href="/#receber">inscreva-se de novo</a>.</p>')
+    else:
+        titulo, rotulo, cor = "Sair da lista", "Sair da lista", "acai"
+        corpo = (f'<p class="olho" style="border-color: var(--acai);">Quer parar de receber a Cordel Ei-Ai por e-mail?</p>'
+                 '<p>Informe o e-mail inscrito. <b>Em até 24 horas</b> ele sai da lista e você não recebe mais nenhuma edição. '
+                 'Os folhetos continuam no site, para ler quando quiser.</p>'
+                 f'<form class="contato" id="form-sair" action="{E(c.get("endpoint", ""))}" method="POST" data-ativo="{"1" if ativo else "0"}" data-acao="sair">'
+                 f'{comum}<input type="hidden" name="subject" value="Cordel Ei-Ai · leitores · sair">'
+                 '<input type="hidden" name="acao" value="sair">'
+                 f'<input type="hidden" name="redirect" value="{URL}/sair/?ok=1">'
+                 '<label>E-mail inscrito<input type="email" name="email" required maxlength="200" autocomplete="email"></label>'
+                 f'<button class="botao" type="submit"{dis}>Sair da lista</button>'
+                 '<div class="form-status" role="status" aria-live="polite"></div></form>')
+    return f'''<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titulo} · Cordel Ei-Ai</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/marca/favicon.svg" type="image/svg+xml">
+<style>
+{fontes_css()}
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/leitores.js" defer></script>
+</head>
+<body>
+<main class="pagina-leitores">
+  <section class="secao" style="--sec: var(--{cor}); margin-top: 40px;">
+    <header class="sec-cabeca"><div class="sec-faixa"><span class="sec-rotulo">{rotulo}</span><span class="sec-sub"><a href="/">Cordel Ei-Ai</a></span></div><div class="serra"></div></header>
+    {corpo}
+  </section>
+</main>
+</body>
+</html>
+'''
 
 
 def pagina_obrigado():
@@ -501,6 +659,9 @@ def main():
     (RAIZ / "sitemap.xml").write_text(sitemap(eds))
     (RAIZ / "obrigado").mkdir(exist_ok=True)
     (RAIZ / "obrigado" / "index.html").write_text(pagina_obrigado())
+    for tipo in ("inscricao", "confirmar", "sair"):
+        (RAIZ / tipo).mkdir(exist_ok=True)
+        (RAIZ / tipo / "index.html").write_text(pagina_leitores(tipo))
     (RAIZ / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n")
     m = RAIZ / "marca"; m.mkdir(exist_ok=True)
     (m / "simbolo.svg").write_text(svg_simbolo())

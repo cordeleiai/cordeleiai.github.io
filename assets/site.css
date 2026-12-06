@@ -240,3 +240,49 @@ a.cartaz:hover { transform: translate(-3px, -3px); box-shadow: 12px 12px 0 var(-
   .folheto-titulo { font-size: 19px; }
   .folheto-lista { display: none; }
 }
+
+/* ------------------------------------------------ receber por e-mail (lista de leitores) */
+.capa-nav a.nav-destaque { background: var(--capa-acento); color: var(--tinta); padding: 2px 8px; border: 2px solid var(--tinta); text-decoration: none; }
+.receber-grade { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 44px; }
+.inscricao .botao { font-size: 15px; }
+.prazo-24h {
+  display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; margin: 22px 0 0;
+  background: var(--ipe); color: var(--tinta); border: 3px solid var(--tinta); box-shadow: 6px 6px 0 var(--tinta); padding: 16px 18px;
+}
+.prazo-24h p { font-size: 17px !important; margin: 0 0 .5em; }
+.prazo-24h p:last-child { margin: 0; }
+.prazo-selo {
+  font-family: var(--f-marca); font-weight: 900; font-size: 24px; line-height: 1; color: var(--papel); letter-spacing: -.02em;
+  background: var(--urucum); border: 3px solid var(--tinta); border-radius: 50%; width: 78px; height: 78px;
+  display: grid; place-items: center; box-shadow: 3px 3px 0 var(--tinta); transform: rotate(-8deg);
+}
+.prazo-titulo { font-family: var(--f-marca); font-weight: 900; text-transform: uppercase; letter-spacing: .04em; font-size: 20px !important; line-height: 1.1; }
+.prazo-spam { background: var(--branco); border: 2px dashed var(--tinta); padding: 8px 10px; }
+.etapas-titulo { font-family: var(--f-marca); font-weight: 900; text-transform: uppercase; font-size: 20px; letter-spacing: .03em; margin: 40px 0 16px; }
+.etapas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; counter-reset: p; }
+.etapa { position: relative; background: var(--branco); border: 2.4px solid var(--tinta); box-shadow: 5px 5px 0 var(--tinta); padding: 0 14px 14px; }
+.etapa-num {
+  position: absolute; top: -16px; left: -12px; width: 38px; height: 38px; display: grid; place-items: center;
+  font-family: var(--f-marca); font-weight: 900; font-size: 20px; background: var(--p); color: var(--pt); border: 2.4px solid var(--tinta);
+}
+.etapa-quadro { background: var(--p); margin: 0 -14px 12px; padding: 16px 18px 12px; border-bottom: 2.4px solid var(--tinta); }
+.etapa-arte { width: 100%; height: 92px; }
+.etapa h4 { font-family: var(--f-marca); font-weight: 900; text-transform: uppercase; font-size: 16px; letter-spacing: .05em; margin: 0 0 6px; }
+.etapa p { font-size: 15.5px; line-height: 1.38; margin: 0; }
+.etapa + .etapa::after { content: "\2192"; position: absolute; left: -21px; top: 64px; font-family: var(--f-marca); font-weight: 900; font-size: 20px; }
+.form-status.ok-grande { color: var(--tinta); }
+.aviso-enviado { background: var(--mata); color: var(--papel); border: 3px solid var(--tinta); box-shadow: 5px 5px 0 var(--tinta); padding: 14px 16px; outline: none; }
+.aviso-enviado p { margin: 0 0 .5em; font-size: 16px; }
+.aviso-enviado p:last-child { margin: 0; }
+.aviso-enviado-titulo { font-family: var(--f-marca); font-weight: 900; text-transform: uppercase; letter-spacing: .04em; }
+.aviso-24h { background: var(--ipe); color: var(--tinta); font-family: var(--f-marca); font-weight: 900; text-transform: uppercase; padding: 1px 6px; border: 2px solid var(--tinta); }
+.pagina-leitores { max-width: 760px; margin: 0 auto; }
+.pagina-leitores .sec-sub a { text-decoration: none; }
+.pagina-leitores .contato { max-width: 520px; margin-top: 10px; }
+.pagina-leitores .prazo-24h { margin-bottom: 26px; }
+.botao.grande { font-size: 17px; padding: 16px 22px 15px; }
+.confirmacao { background: none; border: 0; box-shadow: none; padding: 0; }
+.link-invalido { background: var(--areia); border: 2.4px solid var(--tinta); padding: 12px 14px; }
+@media (max-width: 920px) { .etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 22px; } .etapa:nth-child(odd)::after { display: none; } }
+@media (max-width: 820px) { .receber-grade { grid-template-columns: 1fr; gap: 26px; } }
+@media (max-width: 520px) { .etapas { grid-template-columns: 1fr; } .etapa::after { display: none; } .prazo-24h { grid-template-columns: 1fr; } }

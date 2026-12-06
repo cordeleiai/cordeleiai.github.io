@@ -42,6 +42,7 @@
 </style>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/contato.js" defer></script>
+<script src="/assets/leitores.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -51,7 +52,7 @@
   <div class="capa-corpo">
     <div class="capa-sobre">Revista diária de pesquisa em inteligência artificial</div>
     <h1 class="masthead" aria-label="Cordel Ei-Ai"><span class="m1">Cordel</span><span class="m2">Ei-Ai</span></h1>
-    <nav class="capa-nav" aria-label="Seções"><a href="#sobre">Apresentação</a><a href="#conteudo">Edição atual</a><a href="#folhetos">Edições anteriores</a><a href="#expediente">Expediente</a><a href="#corpus">Corpus</a><a href="#contato">Contato</a></nav>
+    <nav class="capa-nav" aria-label="Seções"><a href="#receber" class="nav-destaque">Receber por e-mail</a><a href="#sobre">Apresentação</a><a href="#conteudo">Edição atual</a><a href="#folhetos">Edições anteriores</a><a href="#expediente">Expediente</a><a href="#corpus">Corpus</a><a href="#contato">Contato</a></nav>
   </div>
 </header>
 
@@ -74,6 +75,33 @@
           </div>
         </div>
       </div>
+  </section>
+
+  <section class="secao" id="receber" style="--sec: var(--ipe);">
+    <header class="sec-cabeca"><div class="sec-faixa"><span class="sec-rotulo">Receba por e-mail</span><span class="sec-sub">De graça · cada edição nova, toda madrugada</span></div><div class="serra"></div></header>
+    <div class="receber-grade">
+      <div class="sobre-texto">
+        <p class="olho" style="border-color: var(--ipe);">Acorde com o folheto do dia no seu e-mail.</p>
+        <p>Inscreva-se e receba cada edição nova da <b>Cordel Ei-Ai</b> assim que ela entra no site: o destaque, o radar, os artigos para ler na rede e o mote do folheto, com o link para a edição completa em PDF.</p>
+        <div class="prazo-24h" role="note"><span class="prazo-selo" aria-hidden="true">24h</span><div><p class="prazo-titulo">Atenção ao prazo: em até 24 horas</p><p>Depois de se inscrever, fique de olho no seu e-mail. <b>Em até 24 horas</b> chega a mensagem <b>“Confirme sua inscrição na Cordel Ei-Ai”</b>. Sem confirmar, você não entra na lista.</p><p class="prazo-spam"><b>Não achou?</b> Procure na pasta <b>Spam</b> (ou Lixo eletrônico) e na aba <b>Promoções</b>. Se estiver lá, marque como “Não é spam” para receber as próximas edições na caixa de entrada.</p></div></div>
+      </div>
+      <form class="contato inscricao" id="form-inscricao" action="https://api.web3forms.com/submit" method="POST" data-ativo="1" data-acao="inscrever">
+        <input type="hidden" name="access_key" value="1c083454-df27-4736-ae65-a4cdb319d8e6">
+        <input type="hidden" name="subject" value="Cordel Ei-Ai · leitores · inscrever">
+        <input type="hidden" name="from_name" value="Site Cordel Ei-Ai · leitores">
+        <input type="hidden" name="acao" value="inscrever">
+        <input type="hidden" name="redirect" value="https://cordeleiai.github.io/inscricao/">
+        <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>Seu e-mail<input type="email" name="email" required maxlength="200" autocomplete="email" placeholder="voce@exemplo.com"></label>
+        <label class="consente"><input type="checkbox" name="consentimento" value="sim" required> Quero receber a Cordel Ei-Ai por e-mail e concordo que meu endereço seja usado só para isso.</label>
+        
+        <button class="botao" type="submit">Quero receber</button>
+        <div class="form-status" role="status" aria-live="polite"></div>
+        <p class="form-privacidade">Seu e-mail não é publicado nem compartilhado. Você sai da lista quando quiser, pelo link no fim de cada e-mail ou na página <a href="/sair/">Sair da lista</a>. O pedido passa pelo serviço de formulários Web3Forms.</p>
+      </form>
+    </div>
+    <h3 class="etapas-titulo">Como funciona, passo a passo</h3>
+    <ol class="etapas"><li class="etapa" style="--p:#F5B700;--pt:#17130F"><span class="etapa-num">1</span><div class="etapa-quadro"><svg viewBox="0 0 120 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="etapa-arte"><rect x="8" y="22" width="104" height="30" fill="#FFFDF8" stroke="#17130F" stroke-width="4"/><text x="18" y="44" font-family="Tomorrow,Arial,sans-serif" font-weight="800" font-size="17" fill="#17130F">voce@</text><line x1="80" y1="28" x2="80" y2="46" stroke="#E4572E" stroke-width="4"/><rect x="30" y="60" width="72" height="24" fill="#F5B700" stroke="#17130F" stroke-width="4"/><rect x="36" y="66" width="60" height="4" fill="#17130F"/><rect x="36" y="74" width="40" height="4" fill="#17130F"/><path d="M96 70 l16 8 -7 3 5 9 -5 2 -4 -9 -6 5z" fill="#FFFDF8" stroke="#17130F" stroke-width="3" stroke-linejoin="round"/></svg></div><h4>Inscreva-se</h4><p>Digite seu e-mail no formulário desta seção e toque em <b>Quero receber</b>.</p></li><li class="etapa" style="--p:#E4572E;--pt:#FBF7EE"><span class="etapa-num">2</span><div class="etapa-quadro"><svg viewBox="0 0 120 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="etapa-arte"><rect x="6" y="24" width="78" height="56" fill="#FFFDF8" stroke="#17130F" stroke-width="4"/><path d="M6 24 L45 56 L84 24" fill="none" stroke="#17130F" stroke-width="4" stroke-linejoin="round"/><circle cx="90" cy="30" r="26" fill="#E4572E" stroke="#17130F" stroke-width="4"/><text x="90" y="36" text-anchor="middle" font-family="Tomorrow,Arial,sans-serif" font-weight="900" font-size="17" fill="#FBF7EE">24h</text></svg></div><h4>Em até 24 horas</h4><p>Chega no seu e-mail a mensagem <b>“Confirme sua inscrição na Cordel Ei-Ai”</b>. Não achou? Olhe no <b>spam</b> e na aba <b>Promoções</b>.</p></li><li class="etapa" style="--p:#0F7B5C;--pt:#FBF7EE"><span class="etapa-num">3</span><div class="etapa-quadro"><svg viewBox="0 0 120 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="etapa-arte"><rect x="28" y="4" width="64" height="88" rx="8" fill="#FFFDF8" stroke="#17130F" stroke-width="4"/><rect x="36" y="16" width="48" height="5" fill="#17130F"/><rect x="36" y="26" width="36" height="5" fill="#17130F"/><rect x="36" y="44" width="48" height="22" fill="#0F7B5C" stroke="#17130F" stroke-width="3.5"/><path d="M50 55 l6 6 12 -12" fill="none" stroke="#FBF7EE" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 60 l20 10 -9 4 6 11 -6 3 -5 -11 -8 6z" fill="#FFFDF8" stroke="#17130F" stroke-width="3" stroke-linejoin="round"/></svg></div><h4>Confirme</h4><p>Abra a mensagem e toque em <b>Confirmar inscrição</b>. Na página da revista que abrir, toque no botão <b>Confirmar minha inscrição</b>.</p></li><li class="etapa" style="--p:#0E6FBF;--pt:#FBF7EE"><span class="etapa-num">4</span><div class="etapa-quadro"><svg viewBox="0 0 120 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="etapa-arte"><path d="M0 14 Q60 34 120 14" fill="none" stroke="#17130F" stroke-width="4"/><g transform="translate(60,24) scale(.4)"><rect x="-59" y="14" width="118" height="150" fill="#0E6FBF" stroke="#17130F" stroke-width="8"/><rect x="-45" y="30" width="90" height="69" fill="#FFFDF8" stroke="#17130F" stroke-width="7"/><circle cx="0" cy="64" r="20" fill="#17130F"/><line x1="24" y1="64" x2="34" y2="64" stroke="#17130F" stroke-width="8"/><line x1="20" y1="79" x2="28" y2="85" stroke="#17130F" stroke-width="8"/><line x1="8" y1="88" x2="11" y2="97" stroke="#17130F" stroke-width="8"/><line x1="-8" y1="88" x2="-11" y2="97" stroke="#17130F" stroke-width="8"/><line x1="-20" y1="79" x2="-28" y2="85" stroke="#17130F" stroke-width="8"/><line x1="-24" y1="64" x2="-34" y2="64" stroke="#17130F" stroke-width="8"/><line x1="-20" y1="50" x2="-28" y2="44" stroke="#17130F" stroke-width="8"/><line x1="-8" y1="41" x2="-11" y2="32" stroke="#17130F" stroke-width="8"/><line x1="8" y1="41" x2="11" y2="32" stroke="#17130F" stroke-width="8"/><line x1="20" y1="50" x2="28" y2="44" stroke="#17130F" stroke-width="8"/><rect x="-45" y="115" width="90" height="6" fill="#17130F"/><rect x="-45" y="130" width="90" height="6" fill="#17130F"/><rect x="-45" y="145" width="54" height="6" fill="#17130F"/><rect x="-9" y="-6" width="18" height="34" rx="3" fill="#C9A16B" stroke="#17130F" stroke-width="3"/></g></svg></div><h4>Pronto</h4><p>A partir da madrugada seguinte, cada edição nova chega no seu e-mail, com o link para ler no site e baixar o PDF.</p></li></ol>
   </section>
 
   <section class="secao" id="folhetos" style="--sec: var(--arara);">
@@ -119,7 +147,7 @@
         <p class="olho" style="border-color: var(--acai);">Cada folheto vira também um conjunto de dados em português, organizado para treinar modelos de linguagem desde o início.</p>
         <p>O corpus reúne o texto de todas as edições publicadas, com metadados e referências, sob licença <b>CC0 1.0</b>: domínio público, sem restrição de uso, inclusive comercial e para treino de modelos. A ideia é contribuir com texto técnico de qualidade, revisado e com fonte, num idioma que ainda tem pouco material aberto desse tipo.</p>
         <h3 class="sub-h">Como o corpus é construído</h3>
-        <ol class="passos"><li><b>Só edição aprovada.</b> Um folheto entra no corpus no dia em que o editor aprova a versão pública, depois da revisão jurídica e de conformidade. Nada de rascunho.</li><li><b>Texto da página publicada.</b> O texto sai da mesma página que vai ao ar, sem HTML e sem figuras, com as citações resolvidas para a referência completa.</li><li><b>Uma linha por unidade de texto.</b> Capa, editorial, números do dia, destaque, cada nota do Radar, cada resumo de artigo, cada verbete do ABC, mirante, sextilha e nota de transparência viram registros separados, na ordem de leitura.</li><li><b>Metadados em tudo.</b> Cada registro traz identificador estável, edição, seção, título, texto limpo e texto com as marcas de citação, referências citadas, endereço da página, contagens e sha256 para deduplicação.</li><li><b>Conferido antes de guardar.</b> Cada arquivo passa por um esquema JSON e por checagens de integridade (ids únicos, hashes, ausência de marcação e de dados pessoais) e entra num catálogo com o sha256 do arquivo.</li></ol>
+        <ol class="etapas"><li><b>Só edição aprovada.</b> Um folheto entra no corpus no dia em que o editor aprova a versão pública, depois da revisão jurídica e de conformidade. Nada de rascunho.</li><li><b>Texto da página publicada.</b> O texto sai da mesma página que vai ao ar, sem HTML e sem figuras, com as citações resolvidas para a referência completa.</li><li><b>Uma linha por unidade de texto.</b> Capa, editorial, números do dia, destaque, cada nota do Radar, cada resumo de artigo, cada verbete do ABC, mirante, sextilha e nota de transparência viram registros separados, na ordem de leitura.</li><li><b>Metadados em tudo.</b> Cada registro traz identificador estável, edição, seção, título, texto limpo e texto com as marcas de citação, referências citadas, endereço da página, contagens e sha256 para deduplicação.</li><li><b>Conferido antes de guardar.</b> Cada arquivo passa por um esquema JSON e por checagens de integridade (ids únicos, hashes, ausência de marcação e de dados pessoais) e entra num catálogo com o sha256 do arquivo.</li></ol>
       </div>
       <aside class="semana ficha" aria-label="Ficha técnica do corpus">
         <h3>Ficha técnica</h3>

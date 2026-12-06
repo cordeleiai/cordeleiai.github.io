@@ -50,3 +50,13 @@ O arquivo vai para `edicoes/AAAA/MM/` na pasta do corpus; `catalogo.json` e `cat
 - Não mude o projeto gráfico (`assets/site.css`, `marca/`, `fonts/`) nem o conteúdo da página do folheto: o script só
   acrescenta a moldura do site (ícone, link para a página inicial, link do editor).
 - Rascunho não enviado = folheto não publicado. Rascunho apagado = nunca publicado.
+
+## Lista de leitores por e-mail
+
+A seção "Receba por e-mail" da página inicial, mais as páginas /inscricao/, /confirmar/ e /sair/, recebem os
+pedidos pelo mesmo serviço de formulários do contato (assuntos "Cordel Ei-Ai · leitores · inscrever",
+"· confirmar" e "· sair"). A lista em si NUNCA fica neste repositório: mora no Google Drive da redação, na pasta
+"Cordel Ei-Ai · Leitores" (leitores.csv, eventos.csv, envios.csv). Na rodada da madrugada, a produção trata os
+pedidos com `ferramentas/leitores.py processar`, envia os convites de confirmação e, para cada folheto que acabou
+de entrar no site, envia aos leitores ativos o e-mail do leitor (pasta email/ do pacote, gerada por
+preparar_pacote.py a partir do e-mail público aprovado), em cópia oculta, sem o PDF anexado.

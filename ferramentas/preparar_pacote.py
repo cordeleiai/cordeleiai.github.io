@@ -13,6 +13,8 @@ Gera /caminho/cordel/AAAA-MM-DD/pacote-site/ com:
   figs/           figuras da edição
   capa.png        capa (a mesma do e-mail público)
   registro.json   metadados para a página inicial + sha256 do PDF público que foi para o rascunho
+  email/          e-mail dos leitores inscritos (leitores.html, leitores.txt, assunto.txt): o e-mail público
+                  aprovado, sem o PDF anexado e com o link para sair da lista; não vai para a página do site
   manifesto.json  sha256 -> caminho de cada arquivo, para restaurar o pacote depois de baixado
 O PDF não entra no pacote: na publicação ele vem do próprio e-mail que o editor enviou, e o sha256 confere.
 """
@@ -21,6 +23,7 @@ import base64, datetime as dt, hashlib, json, mimetypes, pathlib, re, shutil, sy
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "ferramentas"))
 import cordel_site as S  # noqa: E402
+import leitores as LT  # noqa: E402
 
 VEREDITOS_OK = ("aprovada", "aprovada com ajustes")
 MARCAS_PESSOAL = ("<b>Leitor</b>", "<b>Produção</b> pesquisada", "gerada por código", "PDF completo no seu e-mail",
@@ -125,6 +128,19 @@ def main():
     shutil.copy(capa, pacote / "capa.png")
     reg = registro_de(c, pdf_pub)
     (pacote / "registro.json").write_text(json.dumps(reg, ensure_ascii=False, indent=2) + "\n")
+    saida = pasta / "saida"
+    hp, tp, ap = saida / "email-publica.html", saida / "email-publica.txt", saida / "assunto-publica.txt"
+    if hp.exists() and tp.exists() and ap.exists():
+        try:
+            assunto, t_l, h_l = LT.email_leitores(hp.read_text(), tp.read_text(), ap.read_text(), d.isoformat())
+            (pacote / "email").mkdir()
+            (pacote / "email" / "leitores.html").write_text(h_l)
+            (pacote / "email" / "leitores.txt").write_text(t_l)
+            (pacote / "email" / "assunto.txt").write_text(assunto + "\n")
+        except SystemExit as e:
+            print(f"AVISO: e-mail dos leitores não gerado ({e}); o folheto vai ao site, mas não à lista de leitores")
+    else:
+        print("AVISO: faltam os textos do e-mail público em saida/; o folheto não irá à lista de leitores")
     m = escrever_manifesto(pacote)
     tam = sum(p.stat().st_size for p in pacote.rglob("*") if p.is_file())
     print(f"pacote do site pronto: {pacote} ({len(m)} arquivos, {tam/1e6:.1f} MB)")
