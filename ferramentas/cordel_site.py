@@ -153,14 +153,24 @@ MESES_ABNT = ["jan.", "fev.", "mar.", "abr.", "maio", "jun.", "jul.", "ago.", "s
 
 
 def volume(d):
-    """Um volume por ano civil: v. 1 = 2026 (ano do nº 1). A numeração dos números é contínua."""
+    """Um volume por ano civil: Vol. 1 = 2026 (ano do nº 1)."""
     return d.year - DATA_ZERO.year + 1
 
 
-def designacao(data, numero):
-    """Designação numérica e cronológica do número (padrão ISSN/ABNT): v. 1, n. 1, 6 dez. 2026."""
+def numero_volume(data, numero):
+    """No. dentro do volume: a contagem recomeça em 1 em cada ano civil, como pede o Centro Brasileiro do ISSN.
+    O folheto guarda sua numeração contínua (Folheto nº N); só o No. da designação é recontado por volume."""
     d = data if isinstance(data, dt.date) else dt.date.fromisoformat(data)
-    return f"v. {volume(d)}, n. {numero}, {d.day} {MESES_ABNT[d.month-1]} {d.year}"
+    nums = {e["numero"] for e in carregar() if dt.date.fromisoformat(e["data"]).year == d.year}
+    nums.add(numero)
+    return sorted(nums).index(numero) + 1
+
+
+def designacao(data, numero):
+    """Designação numérica e cronológica do número, no padrão do Centro Brasileiro do ISSN para recurso contínuo
+    diário: Vol. 1, No. 1 (6 dez. 2026). O termo edição não entra aqui: ele se aplica a livros."""
+    d = data if isinstance(data, dt.date) else dt.date.fromisoformat(data)
+    return f"Vol. {volume(d)}, No. {numero_volume(d, numero)} ({d.day} {MESES_ABNT[d.month-1]} {d.year})"
 
 
 def expediente_cfg():
@@ -315,7 +325,7 @@ def pagina(eds):
 {barra_fixa(cor["hex"])}
 <main id="conteudo">
   <section class="secao" id="do-dia" style="--sec: var(--urucum);">
-    <header class="sec-cabeca"><div class="sec-faixa"><span class="sec-rotulo">Edição atual</span><span class="sec-sub">{E(ult["desig"]) if ult else "Primeiro número a caminho"}</span></div><div class="serra"></div></header>
+    <header class="sec-cabeca"><div class="sec-faixa"><span class="sec-rotulo">Número atual</span><span class="sec-sub">{E(ult["desig"]) if ult else "Primeiro número a caminho"}</span></div><div class="serra"></div></header>
     {vitrine}
   </section>
 {secao_receber()}
@@ -349,7 +359,7 @@ def pagina(eds):
   <div class="exp-texto">
     <h2 class="exp-titulo">Expediente</h2>
     <p><b>Título</b> Cordel Ei-Ai: revista diária de pesquisa em inteligência artificial.{f" <b>ISSN</b> {E(X['issn'])} (online)." if X.get("issn") else ""}</p>
-    <p><b>Periodicidade</b> {E(X.get("periodicidade", "Diária"))}. Primeiro número: {E(X.get("inicio", "v. 1, n. 1, 6 dez. 2026"))}. Numeração: um volume por ano civil e números em sequência contínua.</p>
+    <p><b>Periodicidade</b> {E(X.get("periodicidade", "Diária"))}. Primeiro número: {E(X.get("inicio", "Vol. 1, No. 1 (6 dez. 2026)"))}. Designação numérica: um volume por ano civil, com o No. recontado a partir de 1 em cada volume; o folheto guarda, em paralelo, sua numeração contínua (Folheto nº N).</p>
     <p><b>Corpo editorial</b> {E(X.get("funcao_editor", "Editor responsável"))}: <a class="autor" href="{EDITOR_URL}" target="_blank" rel="noopener noreferrer" title="Conheça Bruno Menezes (abre em outra aba)">{EDITOR}<span class="sr"> (abre em outra aba)</span></a>.</p>
     <p><b>Editora</b> {E(X.get("editora", EDITOR))}.{f" {E(X['endereco'])}." if X.get("endereco") else ""} {E(X.get("local", "Brasil"))}. Contato pelo <a href="#contato">formulário da revista</a>.</p>
     <p><b>Natureza</b> {NATUREZA}</p>
@@ -662,7 +672,7 @@ def sitemap(eds):
 # referências dos folhetos. Estilo em assets/navegacao.css e comportamento em assets/navegacao.js; sem JavaScript,
 # os links continuam funcionando e o botão aparece sempre.
 SECOES_NAV = [("receber", "Receber por e-mail", "nav-destaque"), ("sobre", "Apresentação", ""),
-              ("conteudo", "Edição atual", ""), ("folhetos", "Edições anteriores", ""), ("expediente", "Expediente", ""),
+              ("conteudo", "Número atual", ""), ("folhetos", "Números anteriores", ""), ("expediente", "Expediente", ""),
               ("corpus", "Corpus", ""), ("contato", "Contato", "")]
 SETA = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20V5M5 11.5 12 4.5l7 7" fill="none" '
         'stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg>')

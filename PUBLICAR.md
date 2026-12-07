@@ -43,6 +43,28 @@ python3 ferramentas/corpus.py catalogo --atual catalogo-antigo.json --jsonl cord
 
 O arquivo vai para `edicoes/AAAA/MM/` na pasta do corpus; `catalogo.json` e `catalogo.csv` são regravados na raiz.
 
+## Designação numérica dos números
+
+Cada número leva a designação numérica e cronológica que o Centro Brasileiro do ISSN pede para recurso contínuo
+diário: **`Vol. 1, No. 2 (7 dez. 2026)`**. Um volume por ano civil, e o **No. recomeça em 1** em cada volume; o
+folheto guarda, em paralelo, sua numeração contínua (`Folheto nº 2`), que é só o nome do folheto. O termo
+**edição** não entra na área da designação (ele se aplica a livros, não a publicações seriadas), e por isso os
+rótulos do site são "Número atual" e "Números anteriores".
+
+A designação sai de `ferramentas/cordel_site.py` (`designacao`, `volume`, `numero_volume`) e entra na página do
+folheto, na barra do topo e nos créditos, por `moldura_desig` de `publicar_edicao.py`, junto com o ISSN quando
+`expediente.json` tiver o campo `issn` preenchido. A escrita é idempotente.
+
+Quando o padrão muda, ou quando o ISSN é atribuído, reaplique em tudo que já está publicado:
+
+```bash
+python3 ferramentas/redesignar.py --enviar
+```
+
+O script reescreve a designação e os metadados de citação de cada folheto publicado, regera a página inicial, o
+feed e o sitemap, confere o site e faz o commit. Não mexe no conteúdo da edição nem no PDF: PDF publicado no
+Zenodo não se troca, só metadado.
+
 ## Conferência antes de cada commit
 
 `publicar_edicao.py`, `ativar_contato.py` e `registrar_doi.py`, com `--enviar`, só fazem o commit se

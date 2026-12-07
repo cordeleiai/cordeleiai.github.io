@@ -109,18 +109,34 @@ def acabamento(h, reg):
     h = re.sub(r'(<div class="barra-web so-web"><span>)Cordel Ei-Ai',
                r'\1<a href="/" title="Todos os folhetos da Cordel Ei-Ai" style="background:none;color:inherit;padding:0">Cordel Ei-Ai</a>',
                h, count=1)
-    # designação numérica (v., n., ano) e ISSN, como pede o Centro Brasileiro do ISSN
-    desig = S.designacao(reg["data"], reg["numero"])
-    issn = S.expediente_cfg().get("issn", "")
-    n = reg["numero"]
-    h = re.sub(rf'(<div class="barra-web so-web"><span>(?:(?!</span>).)*?Folheto nº {n}) · [^<]*',
-               lambda m: f'{m.group(1)} · {desig}' + (f' · ISSN {issn}' if issn else ''), h, count=1, flags=re.S)
-    h = h.replace(f"Folheto nº {n}, ", f"{desig} (Folheto nº {n}){', ISSN ' + issn + ' (online)' if issn else ''}. ", 1)
+    h = moldura_desig(h, reg)
     antes = f"<b>Produção e revisão</b> {S.EDITOR}"
     depois = (f'<b>Produção e revisão</b> <a href="{S.EDITOR_URL}" target="_blank" rel="noopener noreferrer" '
               f'title="Conheça {S.EDITOR} (abre em outra aba)" style="text-decoration:underline;text-underline-offset:3px">'
               f'{S.EDITOR}</a>')
     return moldura_doi(h.replace(antes, depois), reg)
+
+
+def moldura_desig(h, reg):
+    """Designação numérica e cronológica (Vol., No. e data), mais o ISSN quando houver, na barra do topo e nos
+    créditos da página do folheto, como pede o Centro Brasileiro do ISSN. Idempotente: reescreve a designação que
+    já estiver na página, para corrigir o padrão ou acrescentar o ISSN depois da publicação."""
+    desig = S.designacao(reg["data"], reg["numero"])
+    issn = S.expediente_cfg().get("issn", "")
+    n = reg["numero"]
+    h = re.sub(rf'(<div class="barra-web so-web"><span>(?:(?!</span>).)*?Folheto nº {n}) · [^<]*',
+               lambda m: f'{m.group(1)} · {desig}' + (f' · ISSN {issn}' if issn else ''), h, count=1, flags=re.S)
+    creditos = (f'<span class="cordel-desig">{desig}. Folheto nº {n}'
+                + (f", ISSN {issn} (online)" if issn else "") + '. </span>')
+    def troca(padrao):
+        return re.subn(padrao, creditos.replace("\\", "\\\\"), h, count=1, flags=re.S)
+    for padrao in (r'<span class="cordel-desig">.*?</span>',                       # designação já marcada
+                   rf'(?<=artificial\. )[^<]{{0,160}}?\(Folheto nº {n}\)(?:, ISSN [^<.]*)?\. ',  # padrão antigo
+                   rf'Folheto nº {n}, '):                                          # página recém-saída do build
+        h, trocas = troca(padrao)
+        if trocas:
+            break
+    return h
 
 
 def moldura_doi(h, reg):
@@ -130,10 +146,11 @@ def moldura_doi(h, reg):
     issn = S.expediente_cfg().get("issn", "")
     d = S.dt.date.fromisoformat(reg["data"])
     url = f"{S.URL}/edicoes/{reg['data']}/"
-    metas = [("citation_title", f"Cordel Ei-Ai, v. {S.volume(d)}, n. {reg['numero']}: {reg['titulo']}"),
+    nv = S.numero_volume(d, reg["numero"])
+    metas = [("citation_title", f"Cordel Ei-Ai, Vol. {S.volume(d)}, No. {nv}: {reg['titulo']}"),
              ("citation_author", "Menezes, Bruno"), ("citation_publication_date", d.strftime("%Y/%m/%d")),
              ("citation_journal_title", "Cordel Ei-Ai"), ("citation_volume", str(S.volume(d))),
-             ("citation_issue", str(reg["numero"])), ("citation_language", "pt"),
+             ("citation_issue", str(nv)), ("citation_language", "pt"),
              ("citation_pdf_url", url + reg["pdf"]), ("citation_abstract_html_url", url),
              ("dc.rights", "https://creativecommons.org/licenses/by/4.0/")]
     if doi:
@@ -142,7 +159,7 @@ def moldura_doi(h, reg):
         metas.append(("citation_issn", issn))
     bloco = ("<!--cordel-citacao-->" + "".join(f'<meta name="{k}" content="{S.E(v)}">' for k, v in metas)
              + (f'<link rel="cite-as" href="https://doi.org/{doi}">' if doi else "") + "<!--/cordel-citacao-->")
-    h = re.sub(r"<!--cordel-citacao-->.*?<!--/cordel-citacao-->", "", h, flags=re.S)
+    h = re.sub(r"<!--cordel-citacao-->.*?<!--/cordel-citacao-->\n?", "", h, flags=re.S)
     h = h.replace("</head>", bloco + "\n</head>", 1)
     h = re.sub(r'<span class="cordel-doi">.*?</span>', "", h, flags=re.S)
     if doi:
