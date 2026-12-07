@@ -296,21 +296,23 @@ def pagina(eds):
 {fontes_css()}
 </style>
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/navegacao.css">
 <script src="/assets/contato.js" defer></script>
 <script src="/assets/leitores.js" defer></script>
+<script src="/assets/navegacao.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<header class="capa" style="--capa-fundo:{cor["hex"]};--capa-texto:{cor["texto"]};--capa-acento:{cor["acento"]};">
+<header class="capa" id="topo" data-capa style="--capa-fundo:{cor["hex"]};--capa-texto:{cor["texto"]};--capa-acento:{cor["acento"]};">
   <div class="capa-cordel">{svg_cordel()}</div>
   <div class="capa-corpo">
     <div class="capa-sobre">Revista diária de pesquisa em inteligência artificial</div>
     <h1 class="masthead" aria-label="Cordel Ei-Ai"><span class="m1">Cordel</span><span class="m2">Ei-Ai</span></h1>
-    <nav class="capa-nav" aria-label="Seções"><a href="#receber" class="nav-destaque">Receber por e-mail</a><a href="#sobre">Apresentação</a><a href="#conteudo">Edição atual</a><a href="#folhetos">Edições anteriores</a><a href="#expediente">Expediente</a><a href="#corpus">Corpus</a><a href="#contato">Contato</a></nav>
+    <nav class="capa-nav" aria-label="Seções">{links_secoes()}</nav>
   </div>
 </header>
-
+{barra_fixa(cor["hex"])}
 <main id="conteudo">
   <section class="secao" id="do-dia" style="--sec: var(--urucum);">
     <header class="sec-cabeca"><div class="sec-faixa"><span class="sec-rotulo">Edição atual</span><span class="sec-sub">{E(ult["desig"]) if ult else "Primeiro número a caminho"}</span></div><div class="serra"></div></header>
@@ -355,6 +357,7 @@ def pagina(eds):
     <p class="atualizado">Atualizado em {hoje} · <a href="/feed.xml">Feed Atom</a></p>
   </div>
 </footer>
+{botao_topo(cor["hex"], cor["texto"], "#")}
 </body>
 </html>
 '''
@@ -652,8 +655,52 @@ def sitemap(eds):
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{corpo}</urlset>\n'
 
 
+# ------------------------------------------------------------------ navegação
+# Menu fixo ao rolar (página inicial), botão de voltar ao topo (página inicial e folhetos) e "voltar ao texto" nas
+# referências dos folhetos. Estilo em assets/navegacao.css e comportamento em assets/navegacao.js; sem JavaScript,
+# os links continuam funcionando e o botão aparece sempre.
+SECOES_NAV = [("receber", "Receber por e-mail", "nav-destaque"), ("sobre", "Apresentação", ""),
+              ("conteudo", "Edição atual", ""), ("folhetos", "Edições anteriores", ""), ("expediente", "Expediente", ""),
+              ("corpus", "Corpus", ""), ("contato", "Contato", "")]
+SETA = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20V5M5 11.5 12 4.5l7 7" fill="none" '
+        'stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg>')
+SEM_JS = ('<noscript><style>.topo-botao.oculto{opacity:1;visibility:visible;transform:none;pointer-events:auto}'
+          '</style></noscript>')
+
+
+def links_secoes():
+    return "".join(f'<a href="#{i}"' + (f' class="{c}"' if c else "") + f">{t}</a>" for i, t, c in SECOES_NAV)
+
+
+def barra_fixa(cor_hex):
+    return (f'<nav class="barra-fixa" aria-label="Atalhos das seções" style="--nav-cor:{cor_hex}">'
+            f'<a class="marca" href="#">Cordel <b>Ei-Ai</b></a><div class="links">{links_secoes()}</div></nav>\n')
+
+
+def botao_topo(cor_hex, cor_texto, destino):
+    return (f'<a class="topo-botao oculto" href="{destino}" aria-label="Voltar ao topo" title="Voltar ao topo" '
+            f'style="--topo-cor:{cor_hex};--topo-texto:{cor_texto}">{SETA}</a>{SEM_JS}')
+
+
+def navegacao_folheto(h, cor):
+    """Botão de voltar ao topo e "voltar ao texto" na página do folheto. É moldura do site: não mexe no conteúdo da
+    revista. Idempotente: refaz o bloco entre os marcadores sempre que chamado."""
+    h = re.sub(r"<!--cordel-navegacao-->.*?<!--/cordel-navegacao-->\n?", "", h, flags=re.S)
+    bloco = ('<!--cordel-navegacao--><link rel="stylesheet" href="/assets/navegacao.css">'
+             + botao_topo(CORES[cor], TINTA if cor == "ipe" else PAPEL, "#")
+             + '<script src="/assets/navegacao.js" defer></script><!--/cordel-navegacao-->\n')
+    return h.replace("</body>", bloco + "</body>", 1)
+
+
 def main():
     eds = [info(e) for e in carregar()]
+    for e in eds:  # moldura de navegação nas páginas dos folhetos já publicados
+        p = RAIZ / "edicoes" / e["data"] / "index.html"
+        if p.exists():
+            h = p.read_text()
+            novo = navegacao_folheto(h, e["cor"])
+            if novo != h:
+                p.write_text(novo)
     (RAIZ / "index.html").write_text(pagina(eds))
     (RAIZ / "feed.xml").write_text(feed(eds))
     (RAIZ / "sitemap.xml").write_text(sitemap(eds))
