@@ -7,7 +7,10 @@ Como funciona
   2. Na rodada da madrugada, a produção lê esses pedidos e roda `processar`: o leitor fica "pendente" e recebe
      o convite "Confirme sua inscrição", com um link pessoal (token) para a página /confirmar/ do site.
   3. Na página, o leitor toca em "Confirmar minha inscrição"; o pedido "confirmar" chega à redação e, na
-     madrugada seguinte, `processar` o torna "ativo". Quem pede para sair (/sair/) fica "saiu".
+     madrugada seguinte, `processar` o torna "ativo".
+  3b. Quem pede para sair (/sair/) sai da lista na hora. Como o pedido só traz o e-mail, qualquer um poderia tirar
+     o endereço de outra pessoa; por isso, quando o endereço estava ativo, ele recebe um aviso de saída com um link
+     pessoal (token) para voltar, que leva à mesma página /confirmar/ e vale 30 dias.
   4. Para cada folheto que acabou de entrar no site, `lotes` divide os leitores ativos em lotes de cópia oculta
      e a produção envia o e-mail do leitor (`email`), que é o e-mail público aprovado pelo editor, sem o PDF
      anexado e com o link para o site e para sair da lista.
@@ -19,7 +22,7 @@ A lista mora no Google Drive da redação (pasta "Cordel Ei-Ai · Leitores"), NU
 
 Uso, da raiz do repositório (DIR é a pasta de trabalho com os três CSVs; os que faltarem começam vazios):
   python3 ferramentas/leitores.py processar DIR --novos pedidos.jsonl [--agora 2026-12-08T03:10:00-03:00]
-  python3 ferramentas/leitores.py falhou-convite DIR EMAIL
+  python3 ferramentas/leitores.py falhou-convite DIR EMAIL    (vale para convite e para aviso de saída)
   python3 ferramentas/leitores.py email PACOTE_OU_SAIDA [-o PASTA]
   python3 ferramentas/leitores.py lotes DIR --numero N [--tamanho 90]
   python3 ferramentas/leitores.py registrar-envio DIR --numero N --data AAAA-MM-DD --destinatarios K --lotes L
@@ -42,10 +45,11 @@ CAMPOS = {
 }
 RE_EMAIL = re.compile(r"^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$")
 RE_TOKEN = re.compile(r"^[A-Za-z0-9_-]{20,64}$")
-CONVITES_POR_RODADA = 40   # trava contra abuso do formulário (alguém inscrevendo endereços alheios em massa)
+CONVITES_POR_RODADA = 40   # trava contra abuso do formulário: convites e avisos de saída somados, por rodada
 CONVITES_POR_ENDERECO = 3  # no máximo 3 convites por endereço, com pelo menos 3 dias entre eles
 INTERVALO_CONVITE = dt.timedelta(days=3)
 VALIDADE_CONVITE = dt.timedelta(days=30)
+VALIDADE_VOLTA = dt.timedelta(days=30)  # o link "Voltar para a lista" do aviso de saída
 LOTE = 90                  # destinatários em cópia oculta por mensagem (o Gmail aceita até 500)
 
 
@@ -104,10 +108,10 @@ def processar(a):
             except json.JSONDecodeError:
                 falha(f"pedidos: linha {i} não é JSON")
     novos.sort(key=lambda p: str(p.get("recebido_em", "")))
-    convites, contagem = [], {"inscrever": 0, "confirmar": 0, "sair": 0, "ignorados": 0}
+    convites, avisos, contagem = [], [], {"inscrever": 0, "confirmar": 0, "sair": 0, "ignorados": 0}
 
     def convidar(l):
-        if len(convites) >= CONVITES_POR_RODADA:
+        if len(convites) + len(avisos) >= CONVITES_POR_RODADA:
             return "adiado: limite de convites desta rodada"
         if int(l["convites"] or 0) >= CONVITES_POR_ENDERECO:
             return "sem convite: limite de convites deste endereço"
@@ -119,6 +123,15 @@ def processar(a):
         l["ultimo_convite_em"] = iso(agora)
         convites.append(l)
         return "convite enviado"
+
+    def avisar_saida(l):
+        # o aviso vai ao próprio endereço que saiu, com o link para voltar (caso o pedido não tenha sido dele)
+        if len(convites) + len(avisos) >= CONVITES_POR_RODADA:
+            return "sem aviso: limite de mensagens desta rodada"
+        l["token"] = secrets.token_urlsafe(24)
+        por_token[l["token"]] = l
+        avisos.append(l)
+        return "aviso de saída enviado"
 
     for p in novos:
         mid = str(p.get("msg_id", "")).strip()
@@ -157,6 +170,13 @@ def processar(a):
             elif l["situacao"] == "pendente":
                 l.update(situacao="ativo", confirmado_em=iso(agora), atualizado_em=iso(agora))
                 res = "ativado"
+            elif l["situacao"] == "saiu":  # link "Voltar para a lista" do aviso de saída
+                if l["saiu_em"] and agora - dt.datetime.fromisoformat(l["saiu_em"]) <= VALIDADE_VOLTA:
+                    por_token.pop(l["token"], None)
+                    l.update(situacao="ativo", token="", saiu_em="", confirmado_em=iso(agora), atualizado_em=iso(agora))
+                    res = "voltou para a lista"
+                else:
+                    res = "ignorado: link de volta vencido"
             else:
                 res = f"ignorado: situação {l['situacao']}"
             email = l["email"] if l else ""
@@ -167,10 +187,11 @@ def processar(a):
             elif l["situacao"] == "saiu":
                 res = "já tinha saído"
             else:
+                era_ativo = l["situacao"] == "ativo"
                 if l["token"]:
                     por_token.pop(l["token"], None)
                 l.update(situacao="saiu", token="", saiu_em=iso(agora), atualizado_em=iso(agora))
-                res = "saiu"
+                res = f"saiu; {avisar_saida(l)}" if era_ativo else "saiu"
         else:
             res = "ignorado: ação desconhecida"
         contagem[acao if acao in contagem and not res.startswith("ignorado") else "ignorados"] += 1
@@ -183,6 +204,11 @@ def processar(a):
                 agora - dt.datetime.fromisoformat(l["ultimo_convite_em"]) > VALIDADE_CONVITE:
             por_token.pop(l["token"], None)
             l.update(situacao="expirado", token="", atualizado_em=iso(agora))
+        # o link para voltar do aviso de saída vence em 30 dias; depois, só inscrevendo-se de novo
+        elif l["situacao"] == "saiu" and l["token"] and l["saiu_em"] and l not in avisos and \
+                agora - dt.datetime.fromisoformat(l["saiu_em"]) > VALIDADE_VOLTA:
+            por_token.pop(l["token"], None)
+            l.update(token="", atualizado_em=iso(agora))
 
     gravar(d, "leitores.csv", leitores)
     gravar(d, "eventos.csv", eventos)
@@ -191,16 +217,18 @@ def processar(a):
     for f in pasta.glob("*"):
         f.unlink()
     lista = []
-    for k, l in enumerate(convites, 1):
-        assunto, txt, htm = email_convite(l["token"])
+    mensagens = [("convite", l, email_convite) for l in convites] + [("aviso de saída", l, email_aviso_saida) for l in avisos]
+    for k, (tipo, l, fazer) in enumerate(mensagens, 1):
+        assunto, txt, htm = fazer(l["token"])
         (pasta / f"{k:03d}.html").write_text(htm)
         (pasta / f"{k:03d}.txt").write_text(txt)
         lista.append({"email": l["email"], "assunto": assunto, "html": str(pasta / f"{k:03d}.html"),
-                      "txt": str(pasta / f"{k:03d}.txt")})
+                      "txt": str(pasta / f"{k:03d}.txt"), "tipo": tipo})
     (d / "convites.json").write_text(json.dumps(lista, ensure_ascii=False, indent=2) + "\n")
     print(f"pedidos tratados: {sum(contagem.values())} (inscrever {contagem['inscrever']}, confirmar "
           f"{contagem['confirmar']}, sair {contagem['sair']}, ignorados {contagem['ignorados']})")
-    print(f"convites a enviar agora: {len(lista)} (lista em {d / 'convites.json'})")
+    print(f"mensagens a enviar agora: {len(lista)} (convites {len(convites)}, avisos de saída {len(avisos)}; "
+          f"lista em {d / 'convites.json'})")
     resumo_txt(leitores)
 
 
@@ -209,6 +237,9 @@ def falhou_convite(a):
     leitores = ler(d, "leitores.csv")
     email = norm_email(a.email)
     for l in leitores:
+        if l["email"] == email and l["situacao"] == "saiu":
+            print(f"aviso de saída para {email} não foi enviado; o endereço continua fora da lista")
+            return
         if l["email"] == email and int(l["convites"] or 0) > 0:
             l["convites"] = str(int(l["convites"]) - 1)
             l["ultimo_convite_em"] = ""
@@ -256,7 +287,8 @@ def email_convite(token):
              f'<p style="font-size:14px;line-height:21px;color:#463D33;margin:0 0 14px"><b>Dica:</b> para a revista não cair no spam, '
              f'adicione este remetente aos seus contatos.</p>'
              f'<p style="font-size:13px;line-height:19px;color:#776B5D;border-top:1px solid #DCCFBA;padding-top:10px;margin:0">'
-             f'Não pediu? Ignore esta mensagem: sem a confirmação, seu e-mail não entra na lista e você não recebe mais nada. '
+             f'Mensagem automática da lista de leitores. Não pediu? Ignore esta mensagem: sem a confirmação, seu e-mail '
+             f'não entra na lista e você não recebe mais nada. '
              f'O convite vale por 30 dias. Site: <a href="{URL}/" style="color:#463D33">cordeleiai.github.io</a></p>')
     txt = "\n".join([
         "CORDEL EI-AI · Confirme sua inscrição", "",
@@ -267,9 +299,44 @@ def email_convite(token):
         "3. Pronto. A partir da madrugada seguinte, cada edição nova chega neste e-mail.", "",
         link, "",
         "Dica: para a revista não cair no spam, adicione este remetente aos seus contatos.",
-        "Não pediu? Ignore esta mensagem: sem a confirmação, seu e-mail não entra na lista. O convite vale por 30 dias.",
+        "Mensagem automática da lista de leitores. Não pediu? Ignore esta mensagem: sem a confirmação, seu e-mail não "
+        "entra na lista. O convite vale por 30 dias.",
         f"Site: {URL}/"])
     return assunto, txt, _moldura("#E4572E", "Confirmação de inscrição", miolo)
+
+
+def email_aviso_saida(token):
+    link = f"{URL}/confirmar/?t={token}"
+    assunto = "Seu e-mail saiu da lista da Cordel Ei-Ai"
+    miolo = (f'<h1 style="font-family:Georgia,serif;font-size:24px;line-height:29px;margin:0 0 10px">Você saiu da lista</h1>'
+             f'<p style="margin:0 0 14px">Recebemos pelo site um pedido para tirar este e-mail da lista de leitores da '
+             f'<b>Cordel Ei-Ai</b>, revista diária de pesquisa em inteligência artificial, e ele já saiu: as próximas '
+             f'edições não chegam mais aqui.</p>'
+             f'<p style="margin:0 0 14px"><b>Foi você?</b> Então está tudo certo: não precisa fazer nada.</p>'
+             f'<p style="margin:0 0 16px"><b>Não foi você?</b> Toque no botão abaixo e, na página da revista, em '
+             f'<b>Confirmar minha inscrição</b>. Você volta para a lista a partir da madrugada seguinte.</p>'
+             f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px"><tr>'
+             f'<td bgcolor="#5A2A72" style="background-color:#5A2A72;border:2px solid #17130F;padding:13px 20px">'
+             f'<a href="{link}" style="font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#FBF7EE;text-decoration:none">'
+             f'Voltar para a lista</a></td></tr></table>'
+             f'<p style="font-size:14px;line-height:21px;color:#463D33;margin:0 0 14px">Se o botão não funcionar, copie e cole no navegador:<br>'
+             f'<a href="{link}" style="color:#0E6FBF;word-break:break-all">{link}</a></p>'
+             f'<p style="font-size:13px;line-height:19px;color:#776B5D;border-top:1px solid #DCCFBA;padding-top:10px;margin:0">'
+             f'Mensagem automática da lista de leitores. Ela vai a todo endereço que sai, para que ninguém tire da lista o '
+             f'e-mail de outra pessoa sem ela saber. O link para voltar vale por 30 dias; depois, basta se inscrever de novo '
+             f'no site. Site: <a href="{URL}/" style="color:#463D33">cordeleiai.github.io</a></p>')
+    txt = "\n".join([
+        "CORDEL EI-AI · Saída da lista", "",
+        "Recebemos pelo site um pedido para tirar este e-mail da lista de leitores da Cordel Ei-Ai, revista diária de "
+        "pesquisa em inteligência artificial, e ele já saiu: as próximas edições não chegam mais aqui.", "",
+        "Foi você? Então está tudo certo: não precisa fazer nada.", "",
+        "Não foi você? Abra o link abaixo e, na página da revista, toque em Confirmar minha inscrição. Você volta para "
+        "a lista a partir da madrugada seguinte.", "",
+        link, "",
+        "Mensagem automática da lista de leitores. Ela vai a todo endereço que sai, para que ninguém tire da lista o "
+        "e-mail de outra pessoa sem ela saber. O link para voltar vale por 30 dias; depois, basta se inscrever de novo no site.",
+        f"Site: {URL}/"])
+    return assunto, txt, _moldura("#5A2A72", "Saída da lista", miolo)
 
 
 SAIR_ANTIGO = "Para deixar de receber a Cordel Ei-Ai, responda a este e-mail."

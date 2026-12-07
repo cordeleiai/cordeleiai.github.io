@@ -11,7 +11,8 @@ Uso, da raiz do repositório:
 
   --restaurar-de DIR  monta PACOTE a partir de arquivos baixados do artefato (procura em DIR, recursivamente,
                       cada arquivo do manifesto.json pelo sha256)
-  --enviar            commit como Bruno Menezes (e-mail na variável CORDEL_AUTOR_EMAIL) e push na main
+  --enviar            confere o site (conferir_site.py) e, se estiver tudo certo, faz o commit como Bruno
+                      Menezes, com o endereço noreply do GitHub, e o push na main
 """
 import argparse, hashlib, json, os, pathlib, re, shutil, subprocess, sys
 
@@ -20,7 +21,8 @@ sys.path.insert(0, str(RAIZ / "ferramentas"))
 import cordel_site as S  # noqa: E402
 
 AUTOR_NOME = "Bruno Menezes"
-AUTOR_EMAIL = os.environ.get("CORDEL_AUTOR_EMAIL", "")  # fica fora do repositório público
+# endereço noreply que o GitHub dá à conta brunoleomenezes: liga o commit ao perfil sem expor e-mail pessoal
+AUTOR_EMAIL = os.environ.get("CORDEL_AUTOR_EMAIL", "").strip() or "85026283+brunoleomenezes@users.noreply.github.com"
 MARCAS_PESSOAL = ("<b>Leitor</b>", "<b>Produção</b> pesquisada", "gerada por código", "PDF completo no seu e-mail",
                   "revisão de conformidade automatizada")
 
@@ -31,6 +33,31 @@ def sha(p):
 
 def falha(msg):
     sys.exit(f"ERRO: {msg}")
+
+
+def enviar_main(mensagem, caminhos=("-A",)):
+    """Confere o site e, só se estiver tudo certo, faz o commit como Bruno Menezes e o push na main."""
+    if not AUTOR_EMAIL.endswith("@users.noreply.github.com"):
+        falha("o e-mail dos commits tem de ser o endereço noreply do GitHub (...@users.noreply.github.com), nunca "
+              "um e-mail pessoal: o repositório é público e o e-mail de cada commit fica visível")
+    import conferir_site
+    problemas, resumo = conferir_site.conferir(RAIZ)
+    conferir_site.relatar(problemas, resumo)
+    if problemas:
+        falha("a conferência do site achou problemas: nada foi enviado para a main")
+    git = ["git", "-C", str(RAIZ), "-c", f"user.name={AUTOR_NOME}", "-c", f"user.email={AUTOR_EMAIL}"]
+    subprocess.run(git + ["add", *caminhos], check=True)
+    if subprocess.run(git + ["diff", "--cached", "--quiet"]).returncode == 0:
+        print("nada mudou; sem commit")
+        return False
+    subprocess.run(git + ["commit", "-m", mensagem], check=True)
+    for t in range(4):
+        if subprocess.run(git + ["push", "origin", "HEAD:main"]).returncode == 0:
+            print("enviado para a main")
+            return True
+        subprocess.run(git + ["pull", "--rebase", "origin", "main"])
+        subprocess.run(["sleep", str(2 ** (t + 1))])
+    falha("push para a main falhou depois de 4 tentativas")
 
 
 def restaurar(pacote, origem):
@@ -172,22 +199,8 @@ def main():
     S.main()
     print(f"folheto nº {reg['numero']} ({reg['data']}) publicado em edicoes/{reg['data']}/")
 
-    if a.enviar:
-        if "@" not in AUTOR_EMAIL:
-            falha("defina CORDEL_AUTOR_EMAIL com o e-mail de commit do editor antes de usar --enviar")
-        git = ["git", "-C", str(RAIZ), "-c", f"user.name={AUTOR_NOME}", "-c", f"user.email={AUTOR_EMAIL}"]
-        subprocess.run(git + ["add", "-A"], check=True)
-        if subprocess.run(git + ["diff", "--cached", "--quiet"]).returncode == 0:
-            print("nada mudou; sem commit")
-            return
-        subprocess.run(git + ["commit", "-m", f"Folheto nº {reg['numero']} · {reg['titulo']} ({reg['data']})"], check=True)
-        for t in range(4):
-            if subprocess.run(git + ["push", "origin", "HEAD:main"]).returncode == 0:
-                print(f"enviado para a main: {S.URL}/edicoes/{reg['data']}/")
-                return
-            subprocess.run(git + ["pull", "--rebase", "origin", "main"])
-            subprocess.run(["sleep", str(2 ** (t + 1))])
-        falha("push para a main falhou depois de 4 tentativas")
+    if a.enviar and enviar_main(f"Folheto nº {reg['numero']} · {reg['titulo']} ({reg['data']})"):
+        print(f"no site em instantes: {S.URL}/edicoes/{reg['data']}/")
 
 
 if __name__ == "__main__":

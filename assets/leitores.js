@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (document.getElementById("form-sair") && q.get("ok")) {
     var s = document.querySelector("#form-sair .form-status");
     s.className = "form-status ok";
-    s.textContent = "Pedido recebido. Em até 24 horas seu e-mail sai da lista.";
+    s.textContent = "Pedido recebido. Em até 24 horas seu e-mail sai da lista; se ele estava inscrito, chega um aviso confirmando a saída.";
   }
 
   var MSG = {
@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", function () {
       'Abra e toque em <b>Confirmar inscrição</b>. Sem confirmar, você não entra na lista.</p>' +
       '<p><b>Não achou?</b> Olhe na pasta <b>Spam</b> (ou Lixo eletrônico) e na aba <b>Promoções</b>.</p></div>',
     confirmar: "",
-    sair: "Pedido recebido. Em até 24 horas seu e-mail sai da lista e você não recebe mais nenhuma edição."
+    sair: "Pedido recebido. Em até 24 horas seu e-mail sai da lista e você não recebe mais nenhuma edição; se ele estava inscrito, chega um aviso confirmando a saída."
   };
 
   ["form-inscricao", "form-confirmar", "form-sair"].forEach(function (id) {

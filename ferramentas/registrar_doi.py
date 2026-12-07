@@ -6,14 +6,15 @@ Uso, da raiz do repositório:
 
 Grava edicoes/dois.json, refaz a moldura de citação da página do folheto, se ela já estiver publicada (DOI na
 barra do topo e metadados citation_* para Google Acadêmico e Zotero), e regera a página inicial.
---enviar  commit como Bruno Menezes (e-mail na variável CORDEL_AUTOR_EMAIL) e push na main
+--enviar  confere o site (conferir_site.py) e, se estiver tudo certo, faz o commit como Bruno Menezes,
+          com o endereço noreply do GitHub, e o push na main
 """
-import argparse, json, pathlib, re, subprocess, sys
+import argparse, json, pathlib, re, sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "ferramentas"))
 import cordel_site as S  # noqa: E402
-from publicar_edicao import AUTOR_NOME, AUTOR_EMAIL, falha, moldura_doi  # noqa: E402
+from publicar_edicao import enviar_main, falha, moldura_doi  # noqa: E402
 
 
 def main():
@@ -39,21 +40,7 @@ def main():
         print("folheto ainda não publicado; o DOI entra na página quando ele for publicado")
     S.main()
     if a.enviar:
-        if "@" not in AUTOR_EMAIL:
-            falha("defina CORDEL_AUTOR_EMAIL com o e-mail de commit do editor antes de usar --enviar")
-        git = ["git", "-C", str(RAIZ), "-c", f"user.name={AUTOR_NOME}", "-c", f"user.email={AUTOR_EMAIL}"]
-        subprocess.run(git + ["add", "-A", "edicoes", "index.html", "feed.xml", "sitemap.xml"], check=True)
-        if subprocess.run(git + ["diff", "--cached", "--quiet"]).returncode == 0:
-            print("nada mudou; sem commit")
-            return
-        subprocess.run(git + ["commit", "-m", f"DOI do folheto de {a.data}: {doi}"], check=True)
-        for t in range(4):
-            if subprocess.run(git + ["push", "origin", "HEAD:main"]).returncode == 0:
-                print("enviado para a main")
-                return
-            subprocess.run(git + ["pull", "--rebase", "origin", "main"])
-            subprocess.run(["sleep", str(2 ** (t + 1))])
-        falha("push para a main falhou depois de 4 tentativas")
+        enviar_main(f"DOI do folheto de {a.data}: {doi}", ("-A", "edicoes", "index.html", "feed.xml", "sitemap.xml"))
 
 
 if __name__ == "__main__":

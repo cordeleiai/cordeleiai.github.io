@@ -563,6 +563,8 @@ def pagina_leitores(tipo):
         corpo = (f'<p class="olho" style="border-color: var(--acai);">Quer parar de receber a Cordel Ei-Ai por e-mail?</p>'
                  '<p>Informe o e-mail inscrito. <b>Em até 24 horas</b> ele sai da lista e você não recebe mais nenhuma edição. '
                  'Os folhetos continuam no site, para ler quando quiser.</p>'
+                 '<p>Para ninguém tirar da lista o e-mail de outra pessoa, o endereço que sai recebe um aviso, com um link '
+                 'para voltar caso o pedido não tenha sido dele.</p>'
                  f'<form class="contato" id="form-sair" action="{E(c.get("endpoint", ""))}" method="POST" data-ativo="{"1" if ativo else "0"}" data-acao="sair">'
                  f'{comum}<input type="hidden" name="subject" value="Cordel Ei-Ai · leitores · sair">'
                  '<input type="hidden" name="acao" value="sair">'
