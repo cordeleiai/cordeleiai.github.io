@@ -1,5 +1,22 @@
 [
   {
+    "numero": 2,
+    "data": "2026-12-07",
+    "tipo": "diária",
+    "cor": "ipe",
+    "chamada": "Avaliação",
+    "titulo": "A régua traduzida",
+    "linha_fina": "Quando um teste de viés muda de língua, nem sempre continua medindo a mesma coisa, e um protocolo emprestado da psicometria mostra em quais pares a comparação ainda se sustenta.",
+    "chamadas": [
+      "Atenção por nível de detalhe acelera contexto longo sem treino novo",
+      "Guará 0.8B: nota alta no ENEM e um aviso dos autores sobre ela",
+      "Errata encontra erro de verificador em 38 dos 93 quebra-cabeças do AutoLogi",
+      "Para ler na rede: decisão delegada a código, especialistas quentes e colapso por repetição"
+    ],
+    "destaque": "Quando a adaptação cultural muda o que o teste mede",
+    "pdf": "Cordel-Ei-Ai-n002-2026-12-07.pdf"
+  },
+  {
     "numero": 1,
     "data": "2026-12-06",
     "tipo": "fim de semana",
