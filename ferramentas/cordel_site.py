@@ -375,7 +375,7 @@ def secao_corpus():
         ("Texto da página publicada", "O texto sai da mesma página que vai ao ar, sem HTML e sem figuras, com as citações resolvidas para a referência completa."),
         ("Uma linha por unidade de texto", "Capa, editorial, números do dia, destaque, cada nota do Radar, cada resumo de artigo, cada verbete do ABC, mirante, sextilha e nota de transparência viram registros separados, na ordem de leitura."),
         ("Metadados em tudo", "Cada registro traz identificador estável, edição, seção, título, texto limpo e texto com as marcas de citação, referências citadas, endereço da página, contagens e sha256 para deduplicação."),
-        ("Conferido antes de guardar", "Cada arquivo passa por um esquema JSON e por checagens de integridade (ids únicos, hashes, ausência de marcação e de dados pessoais) e entra num catálogo com o sha256 do arquivo."),
+        ("Conferido antes de guardar", "Cada arquivo passa por um esquema JSON e por checagens de integridade (identificadores únicos, resumos criptográficos, ausência de marcação e de dados pessoais) e entra num catálogo com o sha256 do arquivo."),
     ]
     itens = "".join(f"<li><b>{E(t)}.</b> {E(d)}</li>" for t, d in passos)
     ficha = [("Idioma", "português do Brasil"), ("Formato", "JSON Lines, UTF-8, um arquivo por edição"),
