@@ -117,6 +117,21 @@ def acabamento(h, reg):
     return moldura_doi(h.replace(antes, depois), reg)
 
 
+def moldura_capa(h, reg, desig):
+    """Faixa da capa da página do folheto: Folheto nº N, a designação numérica, a data e o tipo do número. Usa o
+    termo número no lugar de edição, que o Centro Brasileiro do ISSN não aceita em recurso contínuo. Idempotente:
+    reescreve a faixa que já estiver na página, venha ela do kit antigo (três campos) ou do novo (quatro)."""
+    tipo = "Número de fim de semana" if "semana" in reg.get("tipo", "") else "Número diário"
+
+    def refaz(m):
+        campos = re.findall(r"<span>(.*?)</span>", m.group(1), flags=re.S)
+        data = next((c for c in campos if re.search(r"\d{1,2} de [a-zç]+ de \d{4}", c)), "")
+        partes = [f'Folheto nº {reg["numero"]}', desig] + ([data] if data else []) + [tipo]
+        return '<div class="capa-linha">' + "".join(f"<span>{p}</span>" for p in partes) + "</div>"
+
+    return re.sub(r'<div class="capa-linha">(.*?)</div>', refaz, h, count=1, flags=re.S)
+
+
 def moldura_desig(h, reg):
     """Designação numérica e cronológica (Vol., No. e data), mais o ISSN quando houver, na barra do topo e nos
     créditos da página do folheto, como pede o Centro Brasileiro do ISSN. Idempotente: reescreve a designação que
@@ -136,7 +151,7 @@ def moldura_desig(h, reg):
         h, trocas = troca(padrao)
         if trocas:
             break
-    return h
+    return moldura_capa(h, reg, desig)
 
 
 def moldura_doi(h, reg):
