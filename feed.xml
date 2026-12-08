@@ -5,9 +5,16 @@
   <link href="https://cordeleiai.github.io/"/>
   <link rel="self" href="https://cordeleiai.github.io/feed.xml"/>
   <id>https://cordeleiai.github.io/</id>
-  <updated>2026-12-08T12:29:47Z</updated>
+  <updated>2026-12-08T13:24:27Z</updated>
   <author><name>Bruno Menezes</name><uri>https://brunoleomenezes.github.io/</uri></author>
   <icon>https://cordeleiai.github.io/marca/favicon-32.png</icon>
+  <entry>
+    <title>Folheto nº 3: Mexer nos próprios pesos</title>
+    <link href="https://cordeleiai.github.io/edicoes/2026-12-08/"/>
+    <id>https://cordeleiai.github.io/edicoes/2026-12-08/</id>
+    <updated>2026-12-08T09:00:00Z</updated>
+    <summary>Um exame novo entrega a modelos de linguagem o teclado para editar os pesos de outro modelo, e quase nenhuma tentativa sobrevive à auditoria, enquanto outros trabalhos do dia mostram quanto do resultado de um agente vem do andaime em volta dele.</summary>
+  </entry>
   <entry>
     <title>Folheto nº 2: A régua traduzida</title>
     <link href="https://cordeleiai.github.io/edicoes/2026-12-07/"/>

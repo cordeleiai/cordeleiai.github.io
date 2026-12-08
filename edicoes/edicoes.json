@@ -1,5 +1,22 @@
 [
   {
+    "numero": 3,
+    "data": "2026-12-08",
+    "tipo": "diária",
+    "cor": "mata",
+    "chamada": "Agentes",
+    "titulo": "Mexer nos próprios pesos",
+    "linha_fina": "Um exame novo entrega a modelos de linguagem o teclado para editar os pesos de outro modelo, e quase nenhuma tentativa sobrevive à auditoria, enquanto outros trabalhos do dia mostram quanto do resultado de um agente vem do andaime em volta dele.",
+    "chamadas": [
+      "Memória que evolui sozinha abre uma porta de entrada tardia",
+      "Trinta ferramentas sósias derrubam a taxa de sucesso do agente",
+      "A mesma corrida, dois vencedores, dependendo do que se conta",
+      "Para ler na rede: o que um modelo sabe dizer de si e em quantos níveis"
+    ],
+    "destaque": "Doze editores, 69 tentativas de mexer nos pesos, uma aprovação",
+    "pdf": "Cordel-Ei-Ai-n003-2026-12-08.pdf"
+  },
+  {
     "numero": 2,
     "data": "2026-12-07",
     "tipo": "diária",
