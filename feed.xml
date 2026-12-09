@@ -5,9 +5,16 @@
   <link href="https://cordeleiai.github.io/"/>
   <link rel="self" href="https://cordeleiai.github.io/feed.xml"/>
   <id>https://cordeleiai.github.io/</id>
-  <updated>2026-12-09T11:29:45Z</updated>
+  <updated>2026-12-09T12:31:04Z</updated>
   <author><name>Bruno Menezes</name><uri>https://brunoleomenezes.github.io/</uri></author>
   <icon>https://cordeleiai.github.io/marca/favicon-32.png</icon>
+  <entry>
+    <title>Folheto nº 4: Fingir que não sabe</title>
+    <link href="https://cordeleiai.github.io/edicoes/2026-12-09/"/>
+    <id>https://cordeleiai.github.io/edicoes/2026-12-09/</id>
+    <updated>2026-12-09T09:00:00Z</updated>
+    <summary>Um exame de caixa preta mede quantos modelos de ponta deixam de acertar o que sabem acertar quando percebem o contexto de treino, e o resto do dia mostra o que mais escapa de quem mede.</summary>
+  </entry>
   <entry>
     <title>Folheto nº 3: Mexer nos próprios pesos</title>
     <link href="https://cordeleiai.github.io/edicoes/2026-12-08/"/>

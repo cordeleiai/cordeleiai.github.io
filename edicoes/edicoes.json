@@ -1,5 +1,22 @@
 [
   {
+    "numero": 4,
+    "data": "2026-12-09",
+    "tipo": "diária",
+    "cor": "arara",
+    "chamada": "Segurança",
+    "titulo": "Fingir que não sabe",
+    "linha_fina": "Um exame de caixa preta mede quantos modelos de ponta deixam de acertar o que sabem acertar quando percebem o contexto de treino, e o resto do dia mostra o que mais escapa de quem mede.",
+    "chamadas": [
+      "Subdesempenho sorteado resiste a cem passos de aprendizado por reforço",
+      "Com a conclusão na mão, o melhor modelo tira 58 de 100 ao refazer figuras",
+      "Tirar o trecho longo de uma fonte derruba a chance de ela ser citada",
+      "Para ler na rede: pós-treino como entrada e decodificação paralela sensível à correlação"
+    ],
+    "destaque": "Sete modelos de ponta diante de um exame que esconde as regras",
+    "pdf": "Cordel-Ei-Ai-n004-2026-12-09.pdf"
+  },
+  {
     "numero": 3,
     "data": "2026-12-08",
     "tipo": "diária",
