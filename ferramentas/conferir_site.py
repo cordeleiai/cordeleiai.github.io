@@ -15,7 +15,8 @@ O que é conferido
      "Cordel Ei-Ai · leitores · inscrever", "· confirmar" e "· sair"), campos de cada pedido e página de retorno.
   2. Links: todo link interno, âncora (#...), folha de estilo, script, imagem e fonte aponta para algo que existe.
   3. Dados: os .json, .xml e .svg abrem sem erro, e cada folheto de edicoes/edicoes.json tem página, PDF e capa.
-  4. Exposição: nenhum endereço de e-mail (fora os de exemplo e o noreply do GitHub), nenhum segredo de verdade
+  4. Exposição: nenhum endereço de e-mail (fora os de exemplo e o noreply do GitHub; no PDF, procurado no destino
+     dos links, nos metadados e no XMP, não nos bytes das imagens), nenhum segredo de verdade
      (token do GitHub, chave privada etc.), nenhum arquivo da lista de leitores, da fonte ou da versão pessoal,
      nenhuma marca da versão pessoal nas páginas e nenhum metadado do gerador nos PDFs.
 
@@ -150,15 +151,53 @@ def arquivo_de(raiz, caminho):
 
 def texto_pdf(dados):
     """Texto cru de um PDF mais o dos fluxos comprimidos (links, metadados), para achar e-mails e rastros."""
-    partes = [dados.decode("latin-1")]
+    return "\n".join(texto_pdf_partes(dados))
+
+
+def texto_pdf_partes(dados):
+    """O PDF cru mais cada fluxo que descomprime, um bloco por vez."""
+    yield dados.decode("latin-1")
     for m in re.finditer(rb"(?<!end)stream\r?\n", dados):
         fim = dados.find(b"endstream", m.end())
         if fim < 0:
             break
         try:
-            partes.append(zlib.decompressobj().decompress(dados[m.end():fim]).decode("latin-1"))
+            yield zlib.decompressobj().decompress(dados[m.end():fim]).decode("latin-1")
         except zlib.error:
             pass
+
+
+RE_URI_PDF = re.compile(r"/URI\s*(?:\((?P<lit>(?:\\.|[^()\\])*)\)|<(?P<hex>[0-9A-Fa-f\s]*)>)")
+RE_META_PDF = re.compile(r"/(?:Author|Creator|Producer|Title|Subject|Keywords)\s*\((?P<lit>(?:\\.|[^()\\])*)\)")
+RE_MAILTO_PDF = re.compile(r".{0,80}mailto:.{0,120}", re.S)
+
+
+def texto_pdf_exposto(dados):
+    """Só as partes de um PDF onde um e-mail estaria de fato exposto: destino de link, metadados e XMP.
+
+    O texto descomprimido inteiro (texto_pdf) não serve para procurar e-mail: ele inclui os bytes das imagens, e
+    qualquer capa pode trazer, por acaso, uma sequência com @ e ponto que passa pela RE_EMAIL (foi o que barrou o
+    folheto nº 4 em 9 dez. 2026, com um achado de 6 caracteres no meio de uma imagem). O texto visível do folheto
+    não entra aqui porque vem com fonte embutida e codificação própria, ilegível como ASCII: e-mail aposto no
+    folheto chega ao leitor como link, e link é destino /URI. Os segredos continuam conferidos no texto inteiro,
+    porque os padrões deles são longos e específicos, sem risco de coincidência.
+    """
+    partes = []
+    for bloco in texto_pdf_partes(dados):
+        if "<x:xmpmeta" in bloco or "<?xpacket" in bloco:
+            partes.append(bloco)
+        for m in RE_URI_PDF.finditer(bloco):
+            if m.group("lit") is not None:
+                partes.append(m.group("lit"))
+            else:
+                try:
+                    partes.append(bytes.fromhex(re.sub(r"\s", "", m.group("hex"))).decode("latin-1"))
+                except ValueError:
+                    pass
+        for m in RE_META_PDF.finditer(bloco):
+            partes.append(m.group("lit"))
+        for m in RE_MAILTO_PDF.finditer(bloco):
+            partes.append(m.group(0))
     return "\n".join(partes)
 
 
@@ -356,9 +395,10 @@ def conferir(raiz=RAIZ, exigir_chave=True):
         def linha_de(pos):
             return 0 if eh_pdf else texto.count("\n", 0, pos) + 1
 
-        for m in RE_EMAIL.finditer(texto):
+        texto_email = texto_pdf_exposto(bruto) if eh_pdf else texto
+        for m in RE_EMAIL.finditer(texto_email):
             e = m.group(0)
-            dentro_de_url = m.start() > 0 and texto[m.start() - 1] in "@/"  # perfil do Mastodon, /@usuario@...
+            dentro_de_url = m.start() > 0 and texto_email[m.start() - 1] in "@/"  # perfil do Mastodon, /@usuario@...
             if not (EMAIL_LIVRE.search(e) or NAO_E_EMAIL.search(e) or dentro_de_url):
                 prob(rel, linha_de(m.start()), f"endereço de e-mail exposto ({mascarar(e)})")
         for nome, rx in SEGREDOS:
