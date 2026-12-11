@@ -5,9 +5,16 @@
   <link href="https://cordeleiai.github.io/"/>
   <link rel="self" href="https://cordeleiai.github.io/feed.xml"/>
   <id>https://cordeleiai.github.io/</id>
-  <updated>2026-12-11T00:29:53Z</updated>
+  <updated>2026-12-11T01:11:05Z</updated>
   <author><name>Bruno Menezes</name><uri>https://brunoleomenezes.github.io/</uri></author>
   <icon>https://cordeleiai.github.io/marca/favicon-32.png</icon>
+  <entry>
+    <title>Folheto nº 5: Verdade com vencimento</title>
+    <link href="https://cordeleiai.github.io/edicoes/2026-12-10/"/>
+    <id>https://cordeleiai.github.io/edicoes/2026-12-10/</id>
+    <updated>2026-12-10T09:00:00Z</updated>
+    <summary>Uma reavaliação longitudinal de achados publicados sobre modelos de linguagem mede quanto de cada efeito ainda sobrevive nas gerações seguintes, e o resto do dia mostra onde a medição continua faltando.</summary>
+  </entry>
   <entry>
     <title>Folheto nº 4: Fingir que não sabe</title>
     <link href="https://cordeleiai.github.io/edicoes/2026-12-09/"/>

@@ -1,5 +1,22 @@
 [
   {
+    "numero": 5,
+    "data": "2026-12-10",
+    "tipo": "diária",
+    "cor": "pitanga",
+    "chamada": "Metaciência",
+    "titulo": "Verdade com vencimento",
+    "linha_fina": "Uma reavaliação longitudinal de achados publicados sobre modelos de linguagem mede quanto de cada efeito ainda sobrevive nas gerações seguintes, e o resto do dia mostra onde a medição continua faltando.",
+    "chamadas": [
+      "Um exame de memória de agente com perguntas em português",
+      "Embeddings de português treinados do zero com milhões de parâmetros",
+      "Agente de dados relata subgrupo espúrio em 18 de 28 sessões sem sinal",
+      "Para ler na rede: prova ou exploração, profundidade em modelos nativos e orientação de pesquisa"
+    ],
+    "destaque": "Cinquenta achados publicados, vinte modelos, e a conta de quanto sobrou",
+    "pdf": "Cordel-Ei-Ai-n005-2026-12-10.pdf"
+  },
+  {
     "numero": 4,
     "data": "2026-12-09",
     "tipo": "diária",
