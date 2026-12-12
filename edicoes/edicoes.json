@@ -1,5 +1,22 @@
 [
   {
+    "numero": 7,
+    "data": "2026-12-12",
+    "tipo": "fim de semana",
+    "cor": "jenipapo",
+    "chamada": "Automação da pesquisa",
+    "titulo": "Construir o sucessor",
+    "linha_fina": "Um exame põe agentes a conduzir o ciclo inteiro de desenvolvimento de um modelo, do pré-treino ao alinhamento, e mede quanto ainda falta para que eles cheguem ao nível de uma equipe humana.",
+    "chamadas": [
+      "Agente que melhora a si mesmo acerta mais e estraga em silêncio",
+      "Apple abre a receita completa de um reconhecedor de fala de um bilhão de pesos",
+      "A mesma ativação, duas conclusões opostas, conforme o teste escolhido",
+      "Para ler na rede: a régua que decide o resultado e a auditoria de memorização"
+    ],
+    "destaque": "Vinte e nove tarefas, oito placas e a conta de quanto um agente consegue treinar sozinho",
+    "pdf": "Cordel-Ei-Ai-n007-2026-12-12.pdf"
+  },
+  {
     "numero": 6,
     "data": "2026-12-11",
     "tipo": "diária",

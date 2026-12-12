@@ -5,9 +5,16 @@
   <link href="https://cordeleiai.github.io/"/>
   <link rel="self" href="https://cordeleiai.github.io/feed.xml"/>
   <id>https://cordeleiai.github.io/</id>
-  <updated>2026-12-12T10:38:59Z</updated>
+  <updated>2026-12-12T10:39:23Z</updated>
   <author><name>Bruno Menezes</name><uri>https://brunoleomenezes.github.io/</uri></author>
   <icon>https://cordeleiai.github.io/marca/favicon-32.png</icon>
+  <entry>
+    <title>Folheto nº 7: Construir o sucessor</title>
+    <link href="https://cordeleiai.github.io/edicoes/2026-12-12/"/>
+    <id>https://cordeleiai.github.io/edicoes/2026-12-12/</id>
+    <updated>2026-12-12T09:00:00Z</updated>
+    <summary>Um exame põe agentes a conduzir o ciclo inteiro de desenvolvimento de um modelo, do pré-treino ao alinhamento, e mede quanto ainda falta para que eles cheguem ao nível de uma equipe humana.</summary>
+  </entry>
   <entry>
     <title>Folheto nº 6: O mundo congelado</title>
     <link href="https://cordeleiai.github.io/edicoes/2026-12-11/"/>
