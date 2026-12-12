@@ -5,9 +5,16 @@
   <link href="https://cordeleiai.github.io/"/>
   <link rel="self" href="https://cordeleiai.github.io/feed.xml"/>
   <id>https://cordeleiai.github.io/</id>
-  <updated>2026-12-11T01:11:05Z</updated>
+  <updated>2026-12-12T10:38:59Z</updated>
   <author><name>Bruno Menezes</name><uri>https://brunoleomenezes.github.io/</uri></author>
   <icon>https://cordeleiai.github.io/marca/favicon-32.png</icon>
+  <entry>
+    <title>Folheto nº 6: O mundo congelado</title>
+    <link href="https://cordeleiai.github.io/edicoes/2026-12-11/"/>
+    <id>https://cordeleiai.github.io/edicoes/2026-12-11/</id>
+    <updated>2026-12-11T09:00:00Z</updated>
+    <summary>Um exame de agentes escrito em português do Brasil troca o juiz automático por um corretor determinístico e a web viva por um retrato guardado, e o resto do dia mostra o quanto a nota depende do ambiente em volta.</summary>
+  </entry>
   <entry>
     <title>Folheto nº 5: Verdade com vencimento</title>
     <link href="https://cordeleiai.github.io/edicoes/2026-12-10/"/>

@@ -1,5 +1,22 @@
 [
   {
+    "numero": 6,
+    "data": "2026-12-11",
+    "tipo": "diária",
+    "cor": "acai",
+    "chamada": "Avaliação",
+    "titulo": "O mundo congelado",
+    "linha_fina": "Um exame de agentes escrito em português do Brasil troca o juiz automático por um corretor determinístico e a web viva por um retrato guardado, e o resto do dia mostra o quanto a nota depende do ambiente em volta.",
+    "chamadas": [
+      "Agentes de código tropeçam ao montar motores de busca",
+      "Histórico obsoleto cobra seu preço até nos modelos de ponta",
+      "Mais computação de treino move a acurácia e não move a honestidade",
+      "Para ler na rede: busca com várias imagens, exploração premiada e conhecimento latente"
+    ],
+    "destaque": "Cento e vinte tarefas em português, e nenhum juiz de modelo no circuito",
+    "pdf": "Cordel-Ei-Ai-n006-2026-12-11.pdf"
+  },
+  {
     "numero": 5,
     "data": "2026-12-10",
     "tipo": "diária",
