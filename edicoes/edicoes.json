@@ -1,5 +1,22 @@
 [
   {
+    "numero": 8,
+    "data": "2026-12-13",
+    "tipo": "fim de semana",
+    "cor": "urucum",
+    "chamada": "Pesos abertos",
+    "titulo": "Caber no hardware",
+    "linha_fina": "Um relatório técnico de pesos abertos põe a memória das placas no centro do projeto do modelo, e o resto da semana mostra quanto do desempenho medido depende da máquina, da régua e de quem corrige.",
+    "chamadas": [
+      "Otimização de cache entra no motor de produção com dezenas de linhas",
+      "A adulação aperta quando o usuário escreve em outra língua",
+      "Agente de negócios perde dinheiro mesmo sem ninguém atacando",
+      "Para ler na rede: a régua dos cinco grandes e o vão entre saber e agir"
+    ],
+    "destaque": "Um modelo de 2,74 trilhões de pesos projetado em volta da memória que falta nas placas",
+    "pdf": "Cordel-Ei-Ai-n008-2026-12-13.pdf"
+  },
+  {
     "numero": 7,
     "data": "2026-12-12",
     "tipo": "fim de semana",

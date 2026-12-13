@@ -5,9 +5,16 @@
   <link href="https://cordeleiai.github.io/"/>
   <link rel="self" href="https://cordeleiai.github.io/feed.xml"/>
   <id>https://cordeleiai.github.io/</id>
-  <updated>2026-12-12T10:39:23Z</updated>
+  <updated>2026-12-13T11:24:05Z</updated>
   <author><name>Bruno Menezes</name><uri>https://brunoleomenezes.github.io/</uri></author>
   <icon>https://cordeleiai.github.io/marca/favicon-32.png</icon>
+  <entry>
+    <title>Folheto nº 8: Caber no hardware</title>
+    <link href="https://cordeleiai.github.io/edicoes/2026-12-13/"/>
+    <id>https://cordeleiai.github.io/edicoes/2026-12-13/</id>
+    <updated>2026-12-13T09:00:00Z</updated>
+    <summary>Um relatório técnico de pesos abertos põe a memória das placas no centro do projeto do modelo, e o resto da semana mostra quanto do desempenho medido depende da máquina, da régua e de quem corrige.</summary>
+  </entry>
   <entry>
     <title>Folheto nº 7: Construir o sucessor</title>
     <link href="https://cordeleiai.github.io/edicoes/2026-12-12/"/>
