@@ -1,5 +1,22 @@
 [
   {
+    "numero": 9,
+    "data": "2026-12-14",
+    "tipo": "diária",
+    "cor": "ipe",
+    "chamada": "Descoberta científica",
+    "titulo": "O ônus da prova",
+    "linha_fina": "Um exame de problemas abertos de física mede o que agentes conseguem demonstrar sozinhos, e o resto do dia mostra que a parte difícil deixou de ser produzir o resultado e passou a ser conferi-lo.",
+    "chamadas": [
+      "Agentes de código deixam arquivo corrompido quando a máquina cai",
+      "Semelhança de texto não prevê se a fórmula lógica está certa",
+      "Metade das defesas de privacidade bem-sucedidas apenas calou o dado",
+      "Para ler na rede: o roteador interno e a conta de uma placa só"
+    ],
+    "destaque": "Cinquenta problemas em aberto, mil e duzentas corridas e trinta e cinco resultados novos",
+    "pdf": "Cordel-Ei-Ai-n009-2026-12-14.pdf"
+  },
+  {
     "numero": 8,
     "data": "2026-12-13",
     "tipo": "fim de semana",

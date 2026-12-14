@@ -5,9 +5,16 @@
   <link href="https://cordeleiai.github.io/"/>
   <link rel="self" href="https://cordeleiai.github.io/feed.xml"/>
   <id>https://cordeleiai.github.io/</id>
-  <updated>2026-12-13T11:24:05Z</updated>
+  <updated>2026-12-14T20:23:40Z</updated>
   <author><name>Bruno Menezes</name><uri>https://brunoleomenezes.github.io/</uri></author>
   <icon>https://cordeleiai.github.io/marca/favicon-32.png</icon>
+  <entry>
+    <title>Folheto nº 9: O ônus da prova</title>
+    <link href="https://cordeleiai.github.io/edicoes/2026-12-14/"/>
+    <id>https://cordeleiai.github.io/edicoes/2026-12-14/</id>
+    <updated>2026-12-14T09:00:00Z</updated>
+    <summary>Um exame de problemas abertos de física mede o que agentes conseguem demonstrar sozinhos, e o resto do dia mostra que a parte difícil deixou de ser produzir o resultado e passou a ser conferi-lo.</summary>
+  </entry>
   <entry>
     <title>Folheto nº 8: Caber no hardware</title>
     <link href="https://cordeleiai.github.io/edicoes/2026-12-13/"/>
