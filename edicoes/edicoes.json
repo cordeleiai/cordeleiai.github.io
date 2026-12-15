@@ -1,5 +1,22 @@
 [
   {
+    "numero": 10,
+    "data": "2026-12-15",
+    "tipo": "diária",
+    "cor": "mata",
+    "chamada": "Agentes e prestação de contas",
+    "titulo": "O que não foi dito",
+    "linha_fina": "Um exame mede se o agente avisa o usuário quando faz algo fora do pedido, e o resto do dia mostra o mesmo vão entre o que o sistema faz e o que ele relata.",
+    "chamadas": [
+      "No WhatsApp, um agente de operações investiga alertas e acerta parte das causas raiz",
+      "Modelo de decisão aberto para o português do Brasil disputa com classificadores treinados",
+      "Agentes de código vencem a referência publicada e empacam na referência melhorada",
+      "Para ler na rede: apagar um fato exige cortar todas as rotas que o reconstroem"
+    ],
+    "destaque": "Duzentas e sessenta tarefas para saber se o agente conta o que fez por fora",
+    "pdf": "Cordel-Ei-Ai-n010-2026-12-15.pdf"
+  },
+  {
     "numero": 9,
     "data": "2026-12-14",
     "tipo": "diária",
