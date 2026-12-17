@@ -1,5 +1,22 @@
 [
   {
+    "numero": 12,
+    "data": "2026-12-17",
+    "tipo": "diária",
+    "cor": "pitanga",
+    "chamada": "Arquitetura",
+    "titulo": "Ler o que vem depois",
+    "linha_fina": "Uma atenção causal deixa a chave de cada palavra absorver o que o texto diz adiante, e o resto do dia traz trabalhos que encontram a memória, a confiança e a conta medidas no ponto errado.",
+    "chamadas": [
+      "Infraestrutura de auditoria do Programa de Bolsas da Anthropic sai com código aberto",
+      "Agentes em grupo gastam a conversa repetindo o que todos já sabem",
+      "A memória que carrega a resposta não é a que o teste usual interroga",
+      "Para ler na rede: modelos financeiros, pares mínimos em doze línguas e delegação de meses"
+    ],
+    "destaque": "A chave que cada palavra apresenta passa a absorver o texto que vem depois dela",
+    "pdf": "Cordel-Ei-Ai-n012-2026-12-17.pdf"
+  },
+  {
     "numero": 11,
     "data": "2026-12-16",
     "tipo": "diária",
