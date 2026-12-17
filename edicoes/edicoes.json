@@ -1,5 +1,22 @@
 [
   {
+    "numero": 11,
+    "data": "2026-12-16",
+    "tipo": "diária",
+    "cor": "arara",
+    "chamada": "Modelos de fala",
+    "titulo": "O preço da fala",
+    "linha_fina": "As primeiras leis de escala para modelos treinados só em áudio mostram quanto custa carregar, além do que foi dito, o jeito de dizer, e o resto do dia cobra a mesma conta em outras frentes.",
+    "chamadas": [
+      "Doze modelos diante de noventa experimentos de laboratório",
+      "Cento e cinquenta exames de barreiras que não concordam entre si",
+      "Atacante e defensor treinados no mesmo modelo, em conversas longas",
+      "Para ler na rede: geometria do raciocínio e vídeo em fluxo contínuo"
+    ],
+    "destaque": "Cinquenta configurações para descobrir que falar é um problema faminto de parâmetro",
+    "pdf": "Cordel-Ei-Ai-n011-2026-12-16.pdf"
+  },
+  {
     "numero": 10,
     "data": "2026-12-15",
     "tipo": "diária",

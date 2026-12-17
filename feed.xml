@@ -5,9 +5,16 @@
   <link href="https://cordeleiai.github.io/"/>
   <link rel="self" href="https://cordeleiai.github.io/feed.xml"/>
   <id>https://cordeleiai.github.io/</id>
-  <updated>2026-12-15T11:24:10Z</updated>
+  <updated>2026-12-17T10:24:27Z</updated>
   <author><name>Bruno Menezes</name><uri>https://brunoleomenezes.github.io/</uri></author>
   <icon>https://cordeleiai.github.io/marca/favicon-32.png</icon>
+  <entry>
+    <title>Folheto nº 11: O preço da fala</title>
+    <link href="https://cordeleiai.github.io/edicoes/2026-12-16/"/>
+    <id>https://cordeleiai.github.io/edicoes/2026-12-16/</id>
+    <updated>2026-12-16T09:00:00Z</updated>
+    <summary>As primeiras leis de escala para modelos treinados só em áudio mostram quanto custa carregar, além do que foi dito, o jeito de dizer, e o resto do dia cobra a mesma conta em outras frentes.</summary>
+  </entry>
   <entry>
     <title>Folheto nº 10: O que não foi dito</title>
     <link href="https://cordeleiai.github.io/edicoes/2026-12-15/"/>
