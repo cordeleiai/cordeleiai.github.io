@@ -5,9 +5,16 @@
   <link href="https://cordeleiai.github.io/"/>
   <link rel="self" href="https://cordeleiai.github.io/feed.xml"/>
   <id>https://cordeleiai.github.io/</id>
-  <updated>2026-12-17T11:24:14Z</updated>
+  <updated>2026-12-18T11:23:49Z</updated>
   <author><name>Bruno Menezes</name><uri>https://brunoleomenezes.github.io/</uri></author>
   <icon>https://cordeleiai.github.io/marca/favicon-32.png</icon>
+  <entry>
+    <title>Folheto nº 13: Memória que se escreve</title>
+    <link href="https://cordeleiai.github.io/edicoes/2026-12-18/"/>
+    <id>https://cordeleiai.github.io/edicoes/2026-12-18/</id>
+    <updated>2026-12-18T09:00:00Z</updated>
+    <summary>Um modelo passa a guardar fora da janela de contexto o que precisa lembrar, e o resto do dia mostra que o decisivo costuma estar fora do modelo: na instrução, no documento delegado e em quem tem acesso para conferir.</summary>
+  </entry>
   <entry>
     <title>Folheto nº 12: Ler o que vem depois</title>
     <link href="https://cordeleiai.github.io/edicoes/2026-12-17/"/>

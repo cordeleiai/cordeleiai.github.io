@@ -1,5 +1,22 @@
 [
   {
+    "numero": 13,
+    "data": "2026-12-18",
+    "tipo": "diária",
+    "cor": "acai",
+    "chamada": "Arquitetura",
+    "titulo": "Memória que se escreve",
+    "linha_fina": "Um modelo passa a guardar fora da janela de contexto o que precisa lembrar, e o resto do dia mostra que o decisivo costuma estar fora do modelo: na instrução, no documento delegado e em quem tem acesso para conferir.",
+    "chamadas": [
+      "Num exame de cenários, quatro modelos aceitam risco quase total para não perder a corrida",
+      "A injeção indireta só pega quando o usuário delega a tarefa a um documento",
+      "Editar pesos sem gradiente conserta o formato da resposta, não o raciocínio",
+      "Para ler na rede: métrica de poesia, laços destilados e tokenizador treinável"
+    ],
+    "destaque": "Uma memória de pesos rápidos que o próprio modelo escreve e relê sozinho",
+    "pdf": "Cordel-Ei-Ai-n013-2026-12-18.pdf"
+  },
+  {
     "numero": 12,
     "data": "2026-12-17",
     "tipo": "diária",
