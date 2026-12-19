@@ -5,9 +5,16 @@
   <link href="https://cordeleiai.github.io/"/>
   <link rel="self" href="https://cordeleiai.github.io/feed.xml"/>
   <id>https://cordeleiai.github.io/</id>
-  <updated>2026-12-18T11:23:49Z</updated>
+  <updated>2026-12-19T18:24:20Z</updated>
   <author><name>Bruno Menezes</name><uri>https://brunoleomenezes.github.io/</uri></author>
   <icon>https://cordeleiai.github.io/marca/favicon-32.png</icon>
+  <entry>
+    <title>Folheto nº 14: Sortear para medir</title>
+    <link href="https://cordeleiai.github.io/edicoes/2026-12-19/"/>
+    <id>https://cordeleiai.github.io/edicoes/2026-12-19/</id>
+    <updated>2026-12-19T09:00:00Z</updated>
+    <summary>Uma plataforma passa a sortear qual agente atende cada pedido de trabalho real, e o resto do dia mostra o outro lado da conta: o que se corta para o modelo caber aparece primeiro onde o teste comum não olha.</summary>
+  </entry>
   <entry>
     <title>Folheto nº 13: Memória que se escreve</title>
     <link href="https://cordeleiai.github.io/edicoes/2026-12-18/"/>

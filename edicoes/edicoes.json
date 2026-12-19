@@ -1,5 +1,22 @@
 [
   {
+    "numero": 14,
+    "data": "2026-12-19",
+    "tipo": "fim de semana",
+    "cor": "jenipapo",
+    "chamada": "Avaliação",
+    "titulo": "Sortear para medir",
+    "linha_fina": "Uma plataforma passa a sortear qual agente atende cada pedido de trabalho real, e o resto do dia mostra o outro lado da conta: o que se corta para o modelo caber aparece primeiro onde o teste comum não olha.",
+    "chamadas": [
+      "Fatorar os pesos faz o agente repetir a ação que já falhou",
+      "A memória marca a revogação e ainda entrega o valor antigo",
+      "No telefone, o modelo devolve os quadros ao aplicativo em primeiro plano",
+      "Para ler na rede: ficha da decisão, direção de ativação e modelo de ação aprendido"
+    ],
+    "destaque": "Seis meses sorteando qual agente atende o pedido, para medir o que o exame fixo não alcança",
+    "pdf": "Cordel-Ei-Ai-n014-2026-12-19.pdf"
+  },
+  {
     "numero": 13,
     "data": "2026-12-18",
     "tipo": "diária",
