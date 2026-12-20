@@ -1,5 +1,22 @@
 [
   {
+    "numero": 15,
+    "data": "2026-12-20",
+    "tipo": "fim de semana",
+    "cor": "urucum",
+    "chamada": "Modelos abertos",
+    "titulo": "Dois idiomas no centro",
+    "linha_fina": "Um modelo europeu dá ao italiano o mesmo peso do inglês no pré-treino, abre os dados e os checkpoints, e deixa uma receita para quem pensa em modelos fora do eixo do inglês.",
+    "chamadas": [
+      "Segundo a Mistral, o Mistral 5 Nano roda numa única placa",
+      "Quanto da web já foi escrito por modelos, sem usar detector",
+      "O juiz que só lê a transcrição reprova quem ouviu direito",
+      "Para ler na rede: fusão entre línguas, estado recorrente e revogação"
+    ],
+    "destaque": "Um modelo de 20 bilhões de pesos com o italiano e o inglês em partes iguais",
+    "pdf": "Cordel-Ei-Ai-n015-2026-12-20.pdf"
+  },
+  {
     "numero": 14,
     "data": "2026-12-19",
     "tipo": "fim de semana",

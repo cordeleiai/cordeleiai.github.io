@@ -5,9 +5,16 @@
   <link href="https://cordeleiai.github.io/"/>
   <link rel="self" href="https://cordeleiai.github.io/feed.xml"/>
   <id>https://cordeleiai.github.io/</id>
-  <updated>2026-12-19T18:24:20Z</updated>
+  <updated>2026-12-20T17:24:02Z</updated>
   <author><name>Bruno Menezes</name><uri>https://brunoleomenezes.github.io/</uri></author>
   <icon>https://cordeleiai.github.io/marca/favicon-32.png</icon>
+  <entry>
+    <title>Folheto nº 15: Dois idiomas no centro</title>
+    <link href="https://cordeleiai.github.io/edicoes/2026-12-20/"/>
+    <id>https://cordeleiai.github.io/edicoes/2026-12-20/</id>
+    <updated>2026-12-20T09:00:00Z</updated>
+    <summary>Um modelo europeu dá ao italiano o mesmo peso do inglês no pré-treino, abre os dados e os checkpoints, e deixa uma receita para quem pensa em modelos fora do eixo do inglês.</summary>
+  </entry>
   <entry>
     <title>Folheto nº 14: Sortear para medir</title>
     <link href="https://cordeleiai.github.io/edicoes/2026-12-19/"/>
