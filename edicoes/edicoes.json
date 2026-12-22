@@ -1,5 +1,22 @@
 [
   {
+    "numero": 17,
+    "data": "2026-12-22",
+    "tipo": "diária",
+    "cor": "mata",
+    "chamada": "Modelos em laço",
+    "titulo": "O botão da profundidade",
+    "linha_fina": "Quando o número de voltas do mesmo bloco de pesos vira um ajuste de quem serve o modelo, o cuidado treinado some justamente na configuração mais barata, e os instrumentos baratos de medir esse cuidado chegam a apontar para o lado contrário do comportamento.",
+    "chamadas": [
+      "O medidor de recusa sobe três nats enquanto o ataque passa de 24% para 41%",
+      "Anthropic diz que seu novo Opus cruzou o limiar de armas químicas e biológicas",
+      "Raciocínio mais longo gasta menos energia do que amostra repetida",
+      "Para ler na rede: abrir cadeados de subdesempenho e calibrar o que o agente executa"
+    ],
+    "destaque": "Na volta mais rasa do modelo em laço, a recusa é o que menos sobrou do treino de segurança",
+    "pdf": "Cordel-Ei-Ai-n017-2026-12-22.pdf"
+  },
+  {
     "numero": 16,
     "data": "2026-12-21",
     "tipo": "diária",
