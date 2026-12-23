@@ -1,5 +1,22 @@
 [
   {
+    "numero": 18,
+    "data": "2026-12-23",
+    "tipo": "diária",
+    "cor": "arara",
+    "chamada": "Agentes",
+    "titulo": "Treinado dentro de casa",
+    "linha_fina": "A Prime Intellect abre os pesos e a pilha inteira de um modelo de 284 bilhões de pesos treinado por reforço dentro do próprio programa que o faz trabalhar.",
+    "chamadas": [
+      "Monitores pequenos vigiam o agente antes do ponto sem volta",
+      "Modelos avaliam relatórios de regulação brasileiros e discordam do humano",
+      "Fonte enviesada na busca muda a conclusão sem deixar rastro",
+      "Para ler na rede: benchmarks de RAG saturados e o best-of-N"
+    ],
+    "destaque": "Um modelo aberto treinado por reforço dentro do próprio andaime lidera entre seis modelos de pesos abertos",
+    "pdf": "Cordel-Ei-Ai-n018-2026-12-23.pdf"
+  },
+  {
     "numero": 17,
     "data": "2026-12-22",
     "tipo": "diária",

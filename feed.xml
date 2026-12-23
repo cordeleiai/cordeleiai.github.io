@@ -5,9 +5,16 @@
   <link href="https://cordeleiai.github.io/"/>
   <link rel="self" href="https://cordeleiai.github.io/feed.xml"/>
   <id>https://cordeleiai.github.io/</id>
-  <updated>2026-12-22T12:24:05Z</updated>
+  <updated>2026-12-23T13:23:43Z</updated>
   <author><name>Bruno Menezes</name><uri>https://brunoleomenezes.github.io/</uri></author>
   <icon>https://cordeleiai.github.io/marca/favicon-32.png</icon>
+  <entry>
+    <title>Folheto nº 18: Treinado dentro de casa</title>
+    <link href="https://cordeleiai.github.io/edicoes/2026-12-23/"/>
+    <id>https://cordeleiai.github.io/edicoes/2026-12-23/</id>
+    <updated>2026-12-23T09:00:00Z</updated>
+    <summary>A Prime Intellect abre os pesos e a pilha inteira de um modelo de 284 bilhões de pesos treinado por reforço dentro do próprio programa que o faz trabalhar.</summary>
+  </entry>
   <entry>
     <title>Folheto nº 17: O botão da profundidade</title>
     <link href="https://cordeleiai.github.io/edicoes/2026-12-22/"/>
