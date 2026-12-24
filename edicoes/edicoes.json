@@ -1,5 +1,22 @@
 [
   {
+    "numero": 19,
+    "data": "2026-12-24",
+    "tipo": "diária",
+    "cor": "pitanga",
+    "chamada": "Síntese de fala",
+    "titulo": "A fala em estado bruto",
+    "linha_fina": "Um modelo de texto passa a produzir som direto na forma de onda, sem vocabulário de áudio nem vocoder, e paga por isso em passos de integração a cada trecho.",
+    "chamadas": [
+      "Um erro minúsculo na primeira camada do cache derruba a matemática inteira",
+      "Modelos resolvem quase todo passo de um artigo e não montam o artigo",
+      "A mesma pergunta, a mesma configuração, respostas diferentes",
+      "Para ler na rede: certificados de prontidão, esquecimento certificado e perícias que não se aposentam"
+    ],
+    "destaque": "Um modelo de texto aprende a falar sem passar por vocabulário de áudio nem por vocoder",
+    "pdf": "Cordel-Ei-Ai-n019-2026-12-24.pdf"
+  },
+  {
     "numero": 18,
     "data": "2026-12-23",
     "tipo": "diária",
