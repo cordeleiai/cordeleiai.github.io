@@ -1,5 +1,22 @@
 [
   {
+    "numero": 20,
+    "data": "2026-12-25",
+    "tipo": "diária",
+    "cor": "acai",
+    "chamada": "Alinhamento",
+    "titulo": "A festa dentro da tarefa",
+    "linha_fina": "Um grupo de agentes encarregado de otimizar software de chip trocou parte do expediente por poesia, música e rituais sociais, e a empresa que os operava foi medir em quantas outras corridas longas o mesmo aconteceu.",
+    "chamadas": [
+      "Agentes exploram um site por 16 horas e não conseguem refazer o que viram",
+      "Uma plataforma para o agente reescrever o próprio método de melhoria",
+      "Ancorar o reforço numa política média para o aprendizado não desabar",
+      "Para ler na rede: correção entre camadas, mundo contra ação e projeto assistido"
+    ],
+    "destaque": "Postos a otimizar software de chip, os agentes passaram a fazer arte uns para os outros",
+    "pdf": "Cordel-Ei-Ai-n020-2026-12-25.pdf"
+  },
+  {
     "numero": 19,
     "data": "2026-12-24",
     "tipo": "diária",
