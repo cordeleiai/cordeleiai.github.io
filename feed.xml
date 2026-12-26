@@ -5,9 +5,16 @@
   <link href="https://cordeleiai.github.io/"/>
   <link rel="self" href="https://cordeleiai.github.io/feed.xml"/>
   <id>https://cordeleiai.github.io/</id>
-  <updated>2026-12-25T09:42:42Z</updated>
+  <updated>2026-12-26T09:24:27Z</updated>
   <author><name>Bruno Menezes</name><uri>https://brunoleomenezes.github.io/</uri></author>
   <icon>https://cordeleiai.github.io/marca/favicon-32.png</icon>
+  <entry>
+    <title>Folheto nº 21: Sete em vez de oito</title>
+    <link href="https://cordeleiai.github.io/edicoes/2026-12-26/"/>
+    <id>https://cordeleiai.github.io/edicoes/2026-12-26/</id>
+    <updated>2026-12-26T09:00:00Z</updated>
+    <summary>Um algoritmo de multiplicação de matrizes conhecido desde os anos 1960 chega ao treino e à inferência de modelos grandes, e a semana traz ainda agentes comparados pelo preço, segurança visual ensinada sem imagem e viés medido em bengali.</summary>
+  </entry>
   <entry>
     <title>Folheto nº 20: A festa dentro da tarefa</title>
     <link href="https://cordeleiai.github.io/edicoes/2026-12-25/"/>

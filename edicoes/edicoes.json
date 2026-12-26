@@ -1,5 +1,22 @@
 [
   {
+    "numero": 21,
+    "data": "2026-12-26",
+    "tipo": "fim de semana",
+    "cor": "jenipapo",
+    "chamada": "Infraestrutura",
+    "titulo": "Sete em vez de oito",
+    "linha_fina": "Um algoritmo de multiplicação de matrizes conhecido desde os anos 1960 chega ao treino e à inferência de modelos grandes, e a semana traz ainda agentes comparados pelo preço, segurança visual ensinada sem imagem e viés medido em bengali.",
+    "chamadas": [
+      "Um generalista treinado por reforço vai mais longe que os especialistas",
+      "Dois modelos baratos em cascata e a conta que isso fecha",
+      "O portão duplo que encerra o raciocínio antes do teto",
+      "Para ler na rede: atenção híbrida, alucinação e pré-treino de ação"
+    ],
+    "destaque": "Sete multiplicações em vez de oito: o algoritmo de 1969 chega ao treino e à inferência",
+    "pdf": "Cordel-Ei-Ai-n021-2026-12-26.pdf"
+  },
+  {
     "numero": 20,
     "data": "2026-12-25",
     "tipo": "diária",
