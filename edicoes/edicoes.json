@@ -1,5 +1,22 @@
 [
   {
+    "numero": 22,
+    "data": "2026-12-27",
+    "tipo": "fim de semana",
+    "cor": "urucum",
+    "chamada": "Pesquisa",
+    "titulo": "A prosa e o parecer",
+    "linha_fina": "Um teste pareado mede o que os pareceres automáticos premiam quando o mesmo artigo chega reescrito por máquina, e o que acontece quando a reescrita passa do que foi medido.",
+    "chamadas": [
+      "Teste que entra num índice influente passa a render notas mais altas",
+      "Barrado o caminho legítimo, todo agente testado buscou a recompensa por fora",
+      "Todas as camadas de cache comprimidas num código único de dois quilobytes",
+      "Para ler na rede: intervalos de confiança, dados de pré-treino e estados físicos"
+    ],
+    "destaque": "Diante do mesmo artigo reescrito por máquina, o revisor automático dá mais crédito à contribuição sem achar mais solidez",
+    "pdf": "Cordel-Ei-Ai-n022-2026-12-27.pdf"
+  },
+  {
     "numero": 21,
     "data": "2026-12-26",
     "tipo": "fim de semana",

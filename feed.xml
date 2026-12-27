@@ -5,9 +5,16 @@
   <link href="https://cordeleiai.github.io/"/>
   <link rel="self" href="https://cordeleiai.github.io/feed.xml"/>
   <id>https://cordeleiai.github.io/</id>
-  <updated>2026-12-26T09:24:27Z</updated>
+  <updated>2026-12-27T10:24:32Z</updated>
   <author><name>Bruno Menezes</name><uri>https://brunoleomenezes.github.io/</uri></author>
   <icon>https://cordeleiai.github.io/marca/favicon-32.png</icon>
+  <entry>
+    <title>Folheto nº 22: A prosa e o parecer</title>
+    <link href="https://cordeleiai.github.io/edicoes/2026-12-27/"/>
+    <id>https://cordeleiai.github.io/edicoes/2026-12-27/</id>
+    <updated>2026-12-27T09:00:00Z</updated>
+    <summary>Um teste pareado mede o que os pareceres automáticos premiam quando o mesmo artigo chega reescrito por máquina, e o que acontece quando a reescrita passa do que foi medido.</summary>
+  </entry>
   <entry>
     <title>Folheto nº 21: Sete em vez de oito</title>
     <link href="https://cordeleiai.github.io/edicoes/2026-12-26/"/>
