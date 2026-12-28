@@ -1,5 +1,22 @@
 [
   {
+    "numero": 23,
+    "data": "2026-12-28",
+    "tipo": "diária",
+    "cor": "ipe",
+    "chamada": "Interpretabilidade",
+    "titulo": "O peso do elefante",
+    "linha_fina": "Diga a um modelo que ele ama elefantes, peça só números, e os números ficam maiores. Um estudo mostra que o rastro escondido de um traço não é arbitrário: ele guarda o que o traço significa.",
+    "chamadas": [
+      "A NVIDIA leva a escada de escala do pré-treino para o pós-treino",
+      "Um modelo de difusão de um bilhão de pesos treinado num nó só",
+      "Modelos de decisão herdam do próprio tronco a preferência por si mesmos",
+      "Para ler na rede: passo angular, especialistas em meia-luz e feedback que corrige"
+    ],
+    "destaque": "O rastro que um traço deixa nos números diz o que o traço significa",
+    "pdf": "Cordel-Ei-Ai-n023-2026-12-28.pdf"
+  },
+  {
     "numero": 22,
     "data": "2026-12-27",
     "tipo": "fim de semana",

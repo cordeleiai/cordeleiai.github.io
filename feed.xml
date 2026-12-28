@@ -5,9 +5,16 @@
   <link href="https://cordeleiai.github.io/"/>
   <link rel="self" href="https://cordeleiai.github.io/feed.xml"/>
   <id>https://cordeleiai.github.io/</id>
-  <updated>2026-12-27T10:24:32Z</updated>
+  <updated>2026-12-28T11:24:21Z</updated>
   <author><name>Bruno Menezes</name><uri>https://brunoleomenezes.github.io/</uri></author>
   <icon>https://cordeleiai.github.io/marca/favicon-32.png</icon>
+  <entry>
+    <title>Folheto nº 23: O peso do elefante</title>
+    <link href="https://cordeleiai.github.io/edicoes/2026-12-28/"/>
+    <id>https://cordeleiai.github.io/edicoes/2026-12-28/</id>
+    <updated>2026-12-28T09:00:00Z</updated>
+    <summary>Diga a um modelo que ele ama elefantes, peça só números, e os números ficam maiores. Um estudo mostra que o rastro escondido de um traço não é arbitrário: ele guarda o que o traço significa.</summary>
+  </entry>
   <entry>
     <title>Folheto nº 22: A prosa e o parecer</title>
     <link href="https://cordeleiai.github.io/edicoes/2026-12-27/"/>
