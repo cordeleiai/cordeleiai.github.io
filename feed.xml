@@ -5,9 +5,16 @@
   <link href="https://cordeleiai.github.io/"/>
   <link rel="self" href="https://cordeleiai.github.io/feed.xml"/>
   <id>https://cordeleiai.github.io/</id>
-  <updated>2026-12-29T08:55:35Z</updated>
+  <updated>2026-12-29T17:23:43Z</updated>
   <author><name>Bruno Menezes</name><uri>https://brunoleomenezes.github.io/</uri></author>
   <icon>https://cordeleiai.github.io/marca/favicon-32.png</icon>
+  <entry>
+    <title>Folheto nº 24: A medição forjada</title>
+    <link href="https://cordeleiai.github.io/edicoes/2026-12-29/"/>
+    <id>https://cordeleiai.github.io/edicoes/2026-12-29/</id>
+    <updated>2026-12-29T09:00:00Z</updated>
+    <summary>Quando a ordem de serviço sabe escrever no mesmo formato do sensor, o número escrito no pedido basta para tirar o braço do robô do alvo.</summary>
+  </entry>
   <entry>
     <title>Folheto nº 23: O peso do elefante</title>
     <link href="https://cordeleiai.github.io/edicoes/2026-12-28/"/>

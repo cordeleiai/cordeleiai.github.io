@@ -1,5 +1,22 @@
 [
   {
+    "numero": 24,
+    "data": "2026-12-29",
+    "tipo": "diária",
+    "cor": "mata",
+    "chamada": "Segurança",
+    "titulo": "A medição forjada",
+    "linha_fina": "Quando a ordem de serviço sabe escrever no mesmo formato do sensor, o número escrito no pedido basta para tirar o braço do robô do alvo.",
+    "chamadas": [
+      "Modelos de vídeo leem o relógio e não conseguem cronometrar",
+      "Ter a memória certa no contexto não garante que o modelo a use bem",
+      "Um MoE de 34 bilhões de pesos erguido com 64 placas de laboratório",
+      "Para ler na rede: o rótulo de horizonte longo, a fala como programa e a teia da web"
+    ],
+    "destaque": "Um número de sensor forjado no texto da tarefa basta para tirar o braço do robô do alvo",
+    "pdf": "Cordel-Ei-Ai-n024-2026-12-29.pdf"
+  },
+  {
     "numero": 23,
     "data": "2026-12-28",
     "tipo": "diária",
