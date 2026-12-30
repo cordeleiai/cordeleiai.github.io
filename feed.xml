@@ -5,9 +5,16 @@
   <link href="https://cordeleiai.github.io/"/>
   <link rel="self" href="https://cordeleiai.github.io/feed.xml"/>
   <id>https://cordeleiai.github.io/</id>
-  <updated>2026-12-29T17:23:43Z</updated>
+  <updated>2026-12-30T07:23:45Z</updated>
   <author><name>Bruno Menezes</name><uri>https://brunoleomenezes.github.io/</uri></author>
   <icon>https://cordeleiai.github.io/marca/favicon-32.png</icon>
+  <entry>
+    <title>Folheto nº 25: O conserto invisível</title>
+    <link href="https://cordeleiai.github.io/edicoes/2026-12-30/"/>
+    <id>https://cordeleiai.github.io/edicoes/2026-12-30/</id>
+    <updated>2026-12-30T09:00:00Z</updated>
+    <summary>Arrumada a ferramenta simulada, a reserva passa a existir e o pagamento também, mas a nota que o agente recebe continua onde estava.</summary>
+  </entry>
   <entry>
     <title>Folheto nº 24: A medição forjada</title>
     <link href="https://cordeleiai.github.io/edicoes/2026-12-29/"/>

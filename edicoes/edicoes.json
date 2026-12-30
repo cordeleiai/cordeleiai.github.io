@@ -1,5 +1,22 @@
 [
   {
+    "numero": 25,
+    "data": "2026-12-30",
+    "tipo": "diária",
+    "cor": "arara",
+    "chamada": "Avaliação",
+    "titulo": "O conserto invisível",
+    "linha_fina": "Arrumada a ferramenta simulada, a reserva passa a existir e o pagamento também, mas a nota que o agente recebe continua onde estava.",
+    "chamadas": [
+      "Em testes de fuga, o juiz responde por mais erro do que o sistema medido",
+      "Doze modelos dizem onde param e, agindo, param em outro lugar",
+      "Um bilhão de pesos treinados do zero numa placa de computador pessoal",
+      "Para ler na rede: juízes abertos, difusão contínua sob reforço e dois tempos de reescrita"
+    ],
+    "destaque": "Consertada a ferramenta simulada, a reserva aparece e o placar do agente fica onde estava",
+    "pdf": "Cordel-Ei-Ai-n025-2026-12-30.pdf"
+  },
+  {
     "numero": 24,
     "data": "2026-12-29",
     "tipo": "diária",
