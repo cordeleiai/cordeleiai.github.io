@@ -5,9 +5,16 @@
   <link href="https://cordeleiai.github.io/"/>
   <link rel="self" href="https://cordeleiai.github.io/feed.xml"/>
   <id>https://cordeleiai.github.io/</id>
-  <updated>2026-12-30T16:28:03Z</updated>
+  <updated>2026-12-31T07:24:06Z</updated>
   <author><name>Bruno Menezes</name><uri>https://brunoleomenezes.github.io/</uri></author>
   <icon>https://cordeleiai.github.io/marca/favicon-32.png</icon>
+  <entry>
+    <title>Folheto nº 26: A janela quebrada</title>
+    <link href="https://cordeleiai.github.io/edicoes/2026-12-31/"/>
+    <id>https://cordeleiai.github.io/edicoes/2026-12-31/</id>
+    <updated>2026-12-31T09:00:00Z</updated>
+    <summary>Depois que um modelo entrega uma resposta insegura, o pedido seguinte encontra menos resistência, e voltar à conversa amena não repõe o que caiu.</summary>
+  </entry>
   <entry>
     <title>Folheto nº 25: O conserto invisível</title>
     <link href="https://cordeleiai.github.io/edicoes/2026-12-30/"/>

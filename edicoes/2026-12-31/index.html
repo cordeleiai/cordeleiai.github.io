@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cordel Ei-Ai nº 26 · 31 dez 2026</title>
+<meta name="description" content="A janela quebrada">
+<style>
+@font-face{font-family:"Tomorrow";font-style:normal;font-display:block;font-weight:400;src:url("/fonts/tomorrow-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+25C6,U+FEFF,U+FFFD;}
+@font-face{font-family:"Tomorrow";font-style:normal;font-display:block;font-weight:400;src:url("/fonts/tomorrow-latin-ext-400-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Tomorrow";font-style:normal;font-display:block;font-weight:500;src:url("/fonts/tomorrow-latin-500-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+25C6,U+FEFF,U+FFFD;}
+@font-face{font-family:"Tomorrow";font-style:normal;font-display:block;font-weight:500;src:url("/fonts/tomorrow-latin-ext-500-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Tomorrow";font-style:normal;font-display:block;font-weight:600;src:url("/fonts/tomorrow-latin-600-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+25C6,U+FEFF,U+FFFD;}
+@font-face{font-family:"Tomorrow";font-style:normal;font-display:block;font-weight:600;src:url("/fonts/tomorrow-latin-ext-600-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Tomorrow";font-style:normal;font-display:block;font-weight:700;src:url("/fonts/tomorrow-latin-700-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+25C6,U+FEFF,U+FFFD;}
+@font-face{font-family:"Tomorrow";font-style:normal;font-display:block;font-weight:700;src:url("/fonts/tomorrow-latin-ext-700-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Tomorrow";font-style:normal;font-display:block;font-weight:800;src:url("/fonts/tomorrow-latin-800-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+25C6,U+FEFF,U+FFFD;}
+@font-face{font-family:"Tomorrow";font-style:normal;font-display:block;font-weight:800;src:url("/fonts/tomorrow-latin-ext-800-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Tomorrow";font-style:normal;font-display:block;font-weight:900;src:url("/fonts/tomorrow-latin-900-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+25C6,U+FEFF,U+FFFD;}
+@font-face{font-family:"Tomorrow";font-style:normal;font-display:block;font-weight:900;src:url("/fonts/tomorrow-latin-ext-900-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Tomorrow";font-style:italic;font-display:block;font-weight:500;src:url("/fonts/tomorrow-latin-500-italic.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+25C6,U+FEFF,U+FFFD;}
+@font-face{font-family:"Tomorrow";font-style:italic;font-display:block;font-weight:500;src:url("/fonts/tomorrow-latin-ext-500-italic.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Fraunces";font-style:normal;font-display:block;font-weight:100 900;src:url("/fonts/fraunces-latin-full-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+25C6,U+FEFF,U+FFFD;}
+@font-face{font-family:"Fraunces";font-style:normal;font-display:block;font-weight:100 900;src:url("/fonts/fraunces-latin-ext-full-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Fraunces";font-style:italic;font-display:block;font-weight:100 900;src:url("/fonts/fraunces-latin-full-italic.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+25C6,U+FEFF,U+FFFD;}
+@font-face{font-family:"Fraunces";font-style:italic;font-display:block;font-weight:100 900;src:url("/fonts/fraunces-latin-ext-full-italic.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Newsreader";font-style:normal;font-display:block;font-weight:200 800;src:url("/fonts/newsreader-latin-opsz-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+25C6,U+FEFF,U+FFFD;}
+@font-face{font-family:"Newsreader";font-style:normal;font-display:block;font-weight:200 800;src:url("/fonts/newsreader-latin-ext-opsz-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Newsreader";font-style:italic;font-display:block;font-weight:200 800;src:url("/fonts/newsreader-latin-opsz-italic.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+25C6,U+FEFF,U+FFFD;}
+@font-face{font-family:"Newsreader";font-style:italic;font-display:block;font-weight:200 800;src:url("/fonts/newsreader-latin-ext-opsz-italic.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:block;font-weight:400;src:url("/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+25C6,U+FEFF,U+FFFD;}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:block;font-weight:400;src:url("/fonts/ibm-plex-mono-latin-ext-400-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:block;font-weight:500;src:url("/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+25C6,U+FEFF,U+FFFD;}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:block;font-weight:500;src:url("/fonts/ibm-plex-mono-latin-ext-500-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:block;font-weight:600;src:url("/fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+25C6,U+FEFF,U+FFFD;}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:block;font-weight:600;src:url("/fonts/ibm-plex-mono-latin-ext-600-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"IBM Plex Mono";font-style:italic;font-display:block;font-weight:400;src:url("/fonts/ibm-plex-mono-latin-400-italic.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+25C6,U+FEFF,U+FFFD;}
+@font-face{font-family:"IBM Plex Mono";font-style:italic;font-display:block;font-weight:400;src:url("/fonts/ibm-plex-mono-latin-ext-400-italic.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+/* CORDEL | revista diaria de pesquisa em IA
+   Folha de estilo unica: impressao (PDF A4 no Chrome) e tela (pagina web).
+   Paleta de pigmentos e cores de folheto: urucum, ipe, mata, arara, pitanga, acai, jenipapo. */
+
+:root {
+  --papel: #FBF7EE;
+  --areia: #F2E8D7;
+  --areia-2: #E8DCC6;
+  --tinta: #17130F;
+  --tinta-2: #463D33;
+  --tinta-3: #776B5D;
+  --filete: #DCCFBA;
+  --urucum: #E4572E;
+  --ipe: #F5B700;
+  --mata: #0F7B5C;
+  --arara: #0E6FBF;
+  --pitanga: #E23E6B;
+  --acai: #5A2A72;
+  --jenipapo: #1D2B53;
+  --sec: var(--urucum);
+  --f-marca: "Tomorrow", "Archivo Black", "Inter", sans-serif;
+  --f-titulo: "Fraunces", "Gelasio", Georgia, serif;
+  --f-texto: "Newsreader", "Gelasio", Georgia, serif;
+  --f-mono: "IBM Plex Mono", "DejaVu Sans Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+img, svg { max-width: 100%; }
+html { font-size: 9.7pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0; background: var(--papel); color: var(--tinta);
+  font-family: var(--f-texto); font-size: 1rem; line-height: 1.47;
+  font-optical-sizing: auto; font-kerning: normal;
+  font-variant-numeric: lining-nums proportional-nums;
+  text-rendering: optimizeLegibility;
+}
+p { margin: 0 0 .62em; text-wrap: pretty; orphans: 2; widows: 2; }
+a { color: inherit; text-decoration: none; }
+strong { font-weight: 650; }
+em { font-style: italic; }
+code { font-family: var(--f-mono); font-size: .86em; background: var(--areia); padding: .05em .28em; border-radius: 2px; }
+sup.cite { font-family: var(--f-marca); font-weight: 700; font-size: .62em; line-height: 0; color: var(--sec); letter-spacing: .02em; padding-left: .08em; vertical-align: super; }
+sup.cite a { color: inherit; }
+.marca-sec { position: absolute; font-size: 1px; color: transparent; }
+
+/* ============================================================ CAPA */
+.capa {
+  position: relative; width: 210mm; height: 297mm; overflow: hidden;
+  background: var(--capa-fundo); color: var(--capa-texto);
+  break-after: page; display: flex; flex-direction: column;
+  padding: 0 13mm 9mm;
+}
+.capa-cordel { height: 31mm; margin: 0 -13mm; display: block; }
+.capa-cordel svg { width: 100%; height: 100%; display: block; }
+.capa-sobre {
+  font-family: var(--f-marca); font-weight: 600; font-size: 7.6pt; letter-spacing: .3em;
+  text-transform: uppercase; margin: 1.5mm 0 0; opacity: .92;
+}
+.masthead {
+  font-family: var(--f-marca); font-weight: 900; line-height: .8; margin: 1.6mm 0 0 -1.6mm;
+  text-transform: uppercase; display: flex; flex-direction: column;
+}
+.masthead .m1 { font-size: 109pt; letter-spacing: -.035em; }
+.masthead .m2 {
+  align-self: flex-end; font-size: 60pt; letter-spacing: -.02em; margin: -1.5mm 0 0;
+  color: var(--capa-acento, #F5B700); text-shadow: 1.1mm 1.1mm 0 var(--tinta);
+}
+.capa-linha {
+  display: flex; flex-wrap: wrap; gap: 0 5mm; margin-top: 3.2mm; padding: 2mm 0 2.2mm;
+  border-top: 1.6pt solid var(--capa-texto); border-bottom: 1.6pt solid var(--capa-texto);
+  font-family: var(--f-marca); font-weight: 700; font-size: 7.8pt; letter-spacing: .16em; text-transform: uppercase;
+}
+.capa-linha span + span::before { content: "\25C6"; margin-right: 5mm; font-size: .7em; vertical-align: .12em; }
+.capa-miolo { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; padding: 5mm 0 3mm; }
+.cartaz {
+  margin: 0; background: #FFFDF8; color: var(--tinta);
+  border: 2.4pt solid var(--tinta); box-shadow: 2.4mm 2.4mm 0 var(--tinta);
+  padding: 4mm 4mm 2.4mm; display: flex; flex-direction: column; align-items: center;
+  max-height: 100%;
+}
+.cartaz img { display: block; max-width: 100%; max-height: 88mm; object-fit: contain; }
+.cartaz figcaption { align-self: stretch; margin-top: 2.2mm; padding-top: 1.6mm; border-top: .6pt solid var(--filete); }
+.cartaz.arte { padding: 0; }
+.cartaz.arte svg { display: block; width: 100%; height: auto; }
+.cartaz.arte figcaption { padding: 1.6mm 3mm 1.8mm; margin: 0; }
+.capa-chamada {
+  display: inline-block; align-self: flex-start; margin: 7mm 0 2.4mm;
+  font-family: var(--f-marca); font-weight: 800; font-size: 8.6pt; letter-spacing: .2em; text-transform: uppercase;
+  background: var(--capa-texto); color: var(--capa-fundo); padding: 1.2mm 2.6mm 1.1mm;
+}
+.capa-titulo {
+  font-family: var(--f-titulo); font-weight: 760; font-size: 40pt; line-height: .98; letter-spacing: -.018em;
+  font-variation-settings: "SOFT" 60, "WONK" 0, "opsz" 144; margin: 0; text-wrap: balance;
+}
+.capa-fina { font-family: var(--f-texto); font-style: italic; font-size: 13.4pt; line-height: 1.3; margin: 3mm 0 0; max-width: 165mm; text-wrap: pretty; }
+.capa-sumario { list-style: none; margin: 6mm 0 0; padding: 3mm 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1.6pt solid var(--capa-texto); }
+.capa-sumario li { padding: 0 3mm 0 0; font-family: var(--f-texto); font-size: 9.2pt; line-height: 1.22; }
+.capa-sumario li + li { padding-left: 3mm; border-left: .8pt solid var(--capa-texto); }
+.capa-sumario .pg { display: block; font-family: var(--f-marca); font-weight: 900; font-size: 15pt; line-height: 1; margin-bottom: 1.2mm; }
+.capa-rodape {
+  margin-top: 4mm; display: flex; justify-content: space-between; gap: 4mm;
+  font-family: var(--f-marca); font-weight: 600; font-size: 6.6pt; letter-spacing: .18em; text-transform: uppercase; opacity: .9;
+}
+
+/* ============================================================ CABECALHOS DE SECAO */
+.secao { position: relative; }
+.secao + .secao { break-before: page; }
+.sec-cabeca { margin: 0 0 5mm; break-after: avoid; }
+.secao#mirante { break-before: auto; padding-top: 7mm; }
+.secao#mirante > .sec-cabeca:first-of-type { break-before: auto; }
+.sec-faixa {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 4mm;
+  background: var(--sec); color: #FFFDF8; padding: 3mm 4mm 2.6mm; position: relative;
+}
+.sec-faixa.clara { color: var(--tinta); }
+.sec-rotulo { font-family: var(--f-marca); font-weight: 900; font-size: 25pt; line-height: .9; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; }
+.sec-sub { font-family: var(--f-marca); font-weight: 600; font-size: 7pt; letter-spacing: .16em; text-transform: uppercase; text-align: right; max-width: 64mm; line-height: 1.35; }
+.sec-icone { width: 15mm; height: 11mm; flex: none; }
+.serra {
+  height: 2.4mm;
+  background:
+    linear-gradient(135deg, var(--sec) 50%, transparent 50%) 0 0 / 2.4mm 2.4mm repeat-x,
+    linear-gradient(225deg, var(--sec) 50%, transparent 50%) 0 0 / 2.4mm 2.4mm repeat-x;
+}
+.serra.tinta { --sec: var(--tinta); }
+
+.cartola {
+  font-family: var(--f-marca); font-weight: 800; font-size: 7.1pt; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--sec); margin: 0 0 1.6mm;
+}
+.cartola .ponto { display: inline-block; width: 2.1mm; height: 2.1mm; background: var(--sec); margin-right: 1.6mm; vertical-align: -.1mm; transform: rotate(45deg); }
+
+/* ============================================================ ABRE-ALAS */
+.abre-grade { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 6mm; }
+.editorial h2 {
+  font-family: var(--f-titulo); font-weight: 700; font-size: 25pt; line-height: 1.02; letter-spacing: -.012em;
+  font-variation-settings: "SOFT" 50, "opsz" 120; margin: 0 0 3.4mm; text-wrap: balance;
+}
+.editorial p { font-size: 1rem; }
+.editorial p:first-of-type::first-letter {
+  font-family: var(--f-marca); font-weight: 900; float: left; font-size: 3.5em; line-height: .82;
+  padding: .06em .08em 0 0; color: var(--sec);
+}
+.assina { font-family: var(--f-marca); font-weight: 600; font-size: 7.2pt; letter-spacing: .16em; text-transform: uppercase; color: var(--tinta-3); margin-top: 2.4mm; }
+.sumario { background: var(--areia); padding: 4mm 4.4mm 3mm; border-top: 3pt solid var(--tinta); align-self: start; }
+.sumario h3 { font-family: var(--f-marca); font-weight: 900; font-size: 10pt; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 2.4mm; }
+.sumario ol { list-style: none; margin: 0; padding: 0; }
+.sumario li { display: grid; grid-template-columns: 8mm minmax(0, 1fr); gap: 2mm; padding: 1.25mm 0; border-top: .6pt solid var(--areia-2); font-size: .84rem; line-height: 1.2; }
+.sumario li .pg { font-family: var(--f-marca); font-weight: 900; font-size: 12pt; line-height: 1; color: var(--sec); }
+.sumario li .s { font-family: var(--f-marca); font-weight: 700; font-size: 6.4pt; letter-spacing: .16em; text-transform: uppercase; display: block; color: var(--tinta-3); margin-bottom: .6mm; }
+
+.numeros { margin-top: 5mm; }
+.numeros-titulo { display: flex; align-items: center; gap: 3mm; font-family: var(--f-marca); font-weight: 900; font-size: 10pt; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 2.6mm; }
+.numeros-titulo::after { content: ""; flex: 1; height: 1.2pt; background: var(--tinta); }
+.numeros-grade { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 3mm; }
+.numero { border: 1.4pt solid var(--tinta); background: #FFFDF8; padding: 3mm 3mm 2.6mm; position: relative; box-shadow: 1.2mm 1.2mm 0 var(--cor, var(--urucum)); }
+.numero { min-width: 0; }
+.numero .valor { display: block; font-family: var(--f-marca); font-weight: 900; font-size: var(--tam, 25pt); line-height: .95; letter-spacing: -.02em; color: var(--cor, var(--urucum)); }
+.numero .rotulo { display: block; margin-top: 1.8mm; font-size: .86rem; line-height: 1.28; }
+
+.como-ler { margin-top: 5mm; display: grid; grid-template-columns: auto 1fr; gap: 4mm; align-items: start; border-top: 1.2pt solid var(--tinta); padding-top: 3.4mm; }
+.como-ler .selo { font-family: var(--f-marca); font-weight: 900; font-size: 7.6pt; letter-spacing: .16em; text-transform: uppercase; background: var(--tinta); color: var(--papel); padding: 1.6mm 2.4mm; white-space: nowrap; }
+.como-ler p { font-size: .88rem; color: var(--tinta-2); margin: 0; }
+
+/* ============================================================ MATERIA (DESTAQUE) */
+.materia-cabeca { margin-bottom: 4.4mm; }
+.materia-titulo {
+  font-family: var(--f-titulo); font-weight: 740; font-size: 33pt; line-height: .99; letter-spacing: -.02em;
+  font-variation-settings: "SOFT" 70, "WONK" 0, "opsz" 144; margin: 0; text-wrap: balance;
+}
+.materia-fina { font-family: var(--f-texto); font-style: italic; font-size: 13pt; line-height: 1.32; color: var(--tinta-2); margin: 3mm 0 0; text-wrap: pretty; }
+.materia-meta { display: flex; flex-wrap: wrap; gap: 0 5mm; margin-top: 3.2mm; padding-top: 2mm; border-top: .8pt solid var(--tinta); font-family: var(--f-marca); font-weight: 600; font-size: 6.8pt; letter-spacing: .16em; text-transform: uppercase; color: var(--tinta-3); }
+.colunas-2 { column-count: 2; column-gap: 7mm; column-rule: .5pt solid var(--filete); }
+.colunas-2 > :first-child { margin-top: 0; }
+.materia-corpo p { hyphens: manual; }
+.materia-corpo > p:first-of-type::first-letter, .materia-corpo .abre::first-letter {
+  font-family: var(--f-titulo); font-weight: 800; float: left; font-size: 3.9em; line-height: .8; padding: .05em .07em 0 0; color: var(--sec);
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+}
+.intertitulo {
+  font-family: var(--f-marca); font-weight: 800; font-size: 8pt; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--sec); margin: 4.2mm 0 1.6mm; break-after: avoid;
+}
+.intertitulo::before { content: ""; display: inline-block; width: 2mm; height: 2mm; background: var(--sec); transform: rotate(45deg); margin-right: 1.8mm; vertical-align: .2mm; }
+.olho {
+  break-inside: avoid; margin: 3mm 0 4mm; padding: 3mm 0 3mm; border-top: 2pt solid var(--sec); border-bottom: .6pt solid var(--sec);
+  font-family: var(--f-titulo); font-weight: 600; font-style: italic; font-size: 14.5pt; line-height: 1.16; color: var(--tinta);
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 72;
+}
+.box {
+  break-inside: avoid; background: var(--areia); border-left: 3.2pt solid var(--sec);
+  padding: 3mm 3.6mm 2.2mm; margin: 3mm 0 4mm;
+}
+.box h4 { font-family: var(--f-marca); font-weight: 900; font-size: 8pt; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 1.6mm; }
+.box p { font-size: .92rem; }
+.limites { break-inside: avoid; margin-top: 5mm; border: 1.2pt solid var(--tinta); padding: 3.4mm 4mm 2.4mm; display: grid; grid-template-columns: 26mm minmax(0, 1fr); gap: 4mm; background: #FFFDF8; }
+.limites h4 { font-family: var(--f-marca); font-weight: 900; font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; margin: 0; line-height: 1.25; color: var(--sec); }
+.limites p { font-size: .94rem; }
+
+/* ============================================================ FIGURAS */
+figure { margin: 0; }
+.fig { break-inside: avoid; margin: 0 0 4.4mm; }
+.fig .moldura { background: #FFFFFF; border: .8pt solid var(--filete); padding: 2.6mm; display: flex; justify-content: center; }
+.fig img { display: block; max-width: 100%; max-height: 108mm; height: auto; object-fit: contain; }
+.fig.larga img { max-height: 112mm; }
+.fig.pequena img { max-height: 70mm; }
+.fig figcaption { margin-top: 1.8mm; }
+.legenda { font-family: var(--f-texto); font-size: .86rem; line-height: 1.34; color: var(--tinta-2); margin: 0 0 1mm; }
+.legenda b { font-family: var(--f-marca); font-weight: 800; font-size: .78em; letter-spacing: .12em; text-transform: uppercase; color: var(--sec); margin-right: 1mm; }
+.credito { font-family: var(--f-mono); font-size: 6.2pt; line-height: 1.42; color: var(--tinta-3); margin: 0; word-break: break-word; }
+.credito .lic { display: inline-block; font-weight: 600; color: var(--tinta); border: .6pt solid var(--tinta); padding: 0 1mm; margin-right: 1mm; }
+.grafico { background: #FFFDF8; border: .8pt solid var(--filete); padding: 3mm 3.4mm 2.4mm; }
+.grafico-titulo { font-family: var(--f-marca); font-weight: 800; font-size: 7.6pt; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 2mm; }
+.grafico svg { display: block; width: 100%; height: auto; }
+
+/* ============================================================ RADAR */
+.item { break-inside: avoid; display: grid; grid-template-columns: 15mm minmax(0, 1fr); gap: 0 3mm; padding: 4.4mm 0 3.6mm; border-top: 1.2pt solid var(--tinta); }
+.item:first-of-type { border-top: 0; padding-top: 0; }
+.item-num { font-family: var(--f-marca); font-weight: 900; font-size: 27pt; line-height: .86; color: var(--sec); letter-spacing: -.03em; }
+.item-titulo { font-family: var(--f-titulo); font-weight: 680; font-size: 16pt; line-height: 1.06; letter-spacing: -.01em; font-variation-settings: "SOFT" 50, "opsz" 72; margin: 0 0 2.2mm; text-wrap: balance; }
+.item-texto p { font-size: .99rem; }
+.item.sem-fig .item-texto { column-count: 2; column-gap: 6mm; }
+.item.com-fig .item-grade { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 5mm; align-items: start; }
+.item .fig { margin: .6mm 0 0; }
+.porque { border-top: .6pt dashed var(--sec); padding-top: 1.4mm; margin-top: 1.6mm; font-size: .94rem !important; color: var(--tinta-2); break-inside: avoid; }
+.porque strong { font-family: var(--f-marca); font-weight: 800; font-size: .74em; letter-spacing: .14em; text-transform: uppercase; color: var(--sec); margin-right: .8mm; }
+
+/* ============================================================ PARA LER NA REDE */
+.papers-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5mm; }
+.paper { break-inside: avoid; background: #FFFDF8; border: 1.2pt solid var(--tinta); padding: 3.4mm 3.8mm 3mm; display: flex; flex-direction: column; }
+.paper .aid { display: flex; justify-content: space-between; gap: 2mm; font-family: var(--f-mono); font-weight: 600; font-size: 7pt; color: var(--sec); margin-bottom: 1.6mm; }
+.paper .aid .lic { color: var(--tinta-3); font-weight: 500; }
+.paper h4 { font-family: var(--f-titulo); font-weight: 680; font-size: 12.2pt; line-height: 1.1; margin: 0 0 1.4mm; font-variation-settings: "SOFT" 50, "opsz" 48; text-wrap: balance; }
+.paper .quem { font-family: var(--f-mono); font-size: 6.4pt; line-height: 1.4; color: var(--tinta-3); margin: 0 0 1.8mm; }
+.paper > p { font-size: .93rem; }
+.paper .fig { margin: 1mm 0 2mm; }
+.paper .fig img { max-height: 40mm; }
+.paper .fig .moldura { padding: 1.6mm; }
+.paper .link { word-break: break-all; margin-top: auto; font-family: var(--f-mono); font-size: 6.4pt; color: var(--tinta-2); padding-top: 1.4mm; border-top: .6pt solid var(--filete); }
+
+/* ============================================================ ABC, MIRANTE, MOTE */
+.abc-grade { break-inside: avoid; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 4mm; margin-bottom: 7mm; }
+.termo { break-inside: avoid; border-top: 3pt solid var(--sec); padding-top: 2.2mm; }
+.termo h4 { font-family: var(--f-titulo); font-weight: 700; font-size: 13pt; line-height: 1.05; margin: 0 0 1.4mm; font-variation-settings: "SOFT" 60, "opsz" 48; }
+.termo h4 .letra { font-family: var(--f-marca); font-weight: 900; color: #C08A00; margin-right: 1.2mm; }
+.abc-grade sup.cite { color: #8A6100; }
+.termo p { font-size: .92rem; }
+.mirante { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 7mm; align-items: start; }
+.mirante-texto h3 { font-family: var(--f-titulo); font-weight: 720; font-size: 22pt; line-height: 1.02; margin: 0 0 3mm; font-variation-settings: "SOFT" 60, "opsz" 120; text-wrap: balance; }
+.mirante-texto p { font-size: 1.04rem; }
+.mote {
+  break-inside: avoid; background: var(--tinta); color: var(--papel); padding: 5mm 5mm 4mm; position: relative;
+  box-shadow: 2mm 2mm 0 var(--ipe);
+}
+.mote h4 { font-family: var(--f-marca); font-weight: 900; font-size: 8pt; letter-spacing: .2em; text-transform: uppercase; color: var(--ipe); margin: 0 0 3mm; }
+.mote .versos { font-family: var(--f-titulo); font-style: italic; font-weight: 500; font-size: 12.6pt; line-height: 1.34; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 36; }
+.mote .versos span { display: block; }
+.mote .nota { font-family: var(--f-mono); font-size: 6pt; color: #CFC3AF; margin-top: 3mm; }
+
+/* ============================================================ REFERENCIAS E EXPEDIENTE */
+.refs { list-style: none; margin: 0; padding: 0; column-count: 2; column-gap: 7mm; }
+.refs li { break-inside: avoid; display: grid; grid-template-columns: 7mm minmax(0, 1fr); gap: 1.4mm; margin-bottom: 2.2mm; font-size: .84rem; line-height: 1.32; }
+.refs .n { font-family: var(--f-marca); font-weight: 900; color: var(--sec); font-size: 9pt; line-height: 1.1; }
+.refs .t { font-style: italic; }
+.refs .u { display: block; font-family: var(--f-mono); font-size: 6.1pt; color: var(--tinta-3); word-break: break-all; margin-top: .4mm; }
+.bloco-fim { margin-top: 6mm; break-inside: avoid; }
+.bloco-fim h3 { display: flex; align-items: center; gap: 3mm; font-family: var(--f-marca); font-weight: 900; font-size: 9.4pt; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 2.4mm; }
+.bloco-fim h3::after { content: ""; flex: 1; height: 1.2pt; background: var(--tinta); }
+.creditos { list-style: none; margin: 0; padding: 0; }
+.creditos li { font-size: .82rem; line-height: 1.32; margin-bottom: 1.6mm; padding-left: 4mm; position: relative; }
+.creditos li::before { content: ""; position: absolute; left: 0; top: 1.4mm; width: 1.8mm; height: 1.8mm; background: var(--sec); transform: rotate(45deg); }
+.transp p { font-size: .9rem; color: var(--tinta-2); }
+.transp strong { color: var(--tinta); }
+.expediente { margin-top: 6mm; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6mm; border-top: 3pt solid var(--tinta); padding-top: 3.4mm; break-inside: avoid; }
+.expediente .nome { font-family: var(--f-marca); font-weight: 900; font-size: 21pt; line-height: .9; letter-spacing: -.02em; }
+.expediente p { font-size: .8rem; color: var(--tinta-2); margin-bottom: 1.2mm; }
+.expediente b { font-family: var(--f-marca); font-weight: 800; font-size: .76em; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta); }
+
+/* ============================================================ TELA (pagina web) */
+.so-web { display: none; }
+@media screen {
+  html { font-size: 17px; }
+  body { background: #E9DFCC; }
+  .so-web { display: block; }
+  .barra-web {
+    position: sticky; top: 0; z-index: 5; background: var(--tinta); color: var(--papel);
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px max(16px, env(safe-area-inset-left));
+    font-family: var(--f-marca); font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+  }
+  .barra-web a { background: var(--ipe); color: var(--tinta); padding: 7px 12px; letter-spacing: .1em; }
+  .barra-nota { color: var(--ipe); font-weight: 600; letter-spacing: .08em; text-align: right; }
+  .capa, .secao { width: auto; max-width: 900px; margin: 22px auto; box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 10px 30px rgba(40,25,10,.12); }
+  .capa { height: auto; min-height: 0; aspect-ratio: auto; padding: 0 44px 28px; }
+  .capa-cordel { margin: 0 -44px; height: auto; aspect-ratio: 210 / 31; }
+  .masthead .m1 { font-size: clamp(64px, 17vw, 168px); }
+  .masthead .m2 { font-size: clamp(36px, 9.4vw, 92px); text-shadow: 3px 3px 0 var(--tinta); }
+  .capa-titulo { font-size: clamp(30px, 6vw, 54px); }
+  .capa-fina { font-size: clamp(17px, 2.4vw, 20px); }
+  .capa-linha { font-size: 11px; gap: 4px 18px; }
+  .cartaz img { max-height: 420px; }
+  .secao { background: var(--papel); padding: 46px 52px 40px; }
+  .secao + .secao { break-before: auto; }
+  .sec-rotulo { font-size: 34px; }
+  .materia-titulo { font-size: clamp(30px, 5.4vw, 50px); }
+  .materia-fina { font-size: 20px; }
+  .item-titulo { font-size: 23px; }
+  .item-num { font-size: 40px; }
+  .numero .valor { font-size: 36px; }
+  .credito { font-size: 11px; }
+  .paper h4 { font-size: 18px; }
+  .refs .u, .paper .aid, .paper .quem, .paper .link { font-size: 11px; }
+  .mote .versos { font-size: 19px; }
+  .marca-sec { display: none; }
+  a:hover { text-decoration: underline; }
+  .item { grid-template-columns: 76px minmax(0, 1fr); }
+  .capa, .secao, .item { scroll-margin-top: 64px; }
+}
+@media screen and (prefers-color-scheme: dark) { :root:not([data-theme=light]) body { background: #1B1713; } }
+@media screen { :root[data-theme=dark] body { background: #1B1713; } }
+@media screen and (max-width: 720px) {
+  html { font-size: 16.5px; }
+  .capa, .secao { margin: 0 0 10px; box-shadow: none; }
+  .capa { padding: 0 18px 20px; }
+  .capa-cordel { margin: 0 -18px; }
+  .secao { padding: 26px 18px 24px; }
+  .capa-sumario { grid-template-columns: 1fr 1fr; row-gap: 12px; }
+  .capa-sumario li + li { border-left: 0; padding-left: 0; }
+  .capa-rodape { flex-direction: column; gap: 4px; }
+  .abre-grade, .mirante, .papers-grade, .expediente, .item.com-fig .item-grade { grid-template-columns: 1fr; }
+  .numeros-grade, .abc-grade { grid-template-columns: 1fr 1fr; }
+  .colunas-2, .item.sem-fig .item-texto, .refs { column-count: 1; }
+  .item { grid-template-columns: 50px minmax(0, 1fr); }
+  .item-num { font-size: 30px; }
+  .sec-rotulo { white-space: normal; font-size: 27px; }
+  .masthead { margin-left: 0; }
+  .barra-web { font-size: 10px; }
+  .limites { grid-template-columns: 1fr; gap: 6px; }
+  .sec-faixa { flex-wrap: wrap; }
+  .sec-sub { text-align: left; }
+}
+
+@page {
+  size: A4; margin: 17mm 15mm 16mm 15mm; background: #FBF7EE;
+  @top-left { content: "CORDEL EI-AI"; font-family: "Tomorrow"; font-weight: 900; font-size: 9pt; letter-spacing: .12em; color: #17130F; vertical-align: bottom; padding-bottom: 3mm; }
+  @top-right { content: "Folheto nº 26 · 31 dez 2026"; font-family: "Tomorrow"; font-weight: 600; font-size: 6.6pt; letter-spacing: .14em; color: #776B5D; vertical-align: bottom; padding-bottom: 3.2mm; }
+  @bottom-left { content: "cordeleiai.github.io · Revista diária de pesquisa em IA · com fonte em tudo"; font-family: "Tomorrow"; font-weight: 600; font-size: 6.2pt; letter-spacing: .14em; color: #776B5D; vertical-align: top; padding-top: 3mm; }
+  @bottom-right { content: counter(page); font-family: "Tomorrow"; font-weight: 900; font-size: 10pt; color: #17130F; vertical-align: top; padding-top: 2.4mm; }
+}
+@page :first { margin: 0; @top-left { content: none; } @top-right { content: none; } @bottom-left { content: none; } @bottom-right { content: none; } }
+</style>
+<link rel="icon" href="/marca/favicon.svg" type="image/svg+xml"><link rel="icon" href="/marca/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/marca/apple-touch-icon.png"><meta property="og:title" content="Cordel Ei-Ai · Folheto nº 26: A janela quebrada"><meta property="og:description" content="Depois que um modelo entrega uma resposta insegura, o pedido seguinte encontra menos resistência, e voltar à conversa amena não repõe o que caiu."><meta property="og:image" content="https://cordeleiai.github.io/edicoes/2026-12-31/capa.png"><meta property="og:url" content="https://cordeleiai.github.io/edicoes/2026-12-31/"><meta name="twitter:card" content="summary_large_image">
+<!--cordel-citacao--><meta name="citation_title" content="Cordel Ei-Ai, Vol. 1, No. 26: A janela quebrada"><meta name="citation_author" content="Menezes, Bruno"><meta name="citation_publication_date" content="2026/12/31"><meta name="citation_journal_title" content="Cordel Ei-Ai"><meta name="citation_volume" content="1"><meta name="citation_issue" content="26"><meta name="citation_language" content="pt"><meta name="citation_pdf_url" content="https://cordeleiai.github.io/edicoes/2026-12-31/Cordel-Ei-Ai-n026-2026-12-31.pdf"><meta name="citation_abstract_html_url" content="https://cordeleiai.github.io/edicoes/2026-12-31/"><meta name="dc.rights" content="https://creativecommons.org/licenses/by/4.0/"><!--/cordel-citacao-->
+</head>
+<body>
+
+<div class="barra-web so-web"><span><a href="/" title="Todos os folhetos da Cordel Ei-Ai" style="background:none;color:inherit;padding:0">Cordel Ei-Ai</a> · Folheto nº 26 · Vol. 1, No. 26 (31 dez. 2026)</span><span class="barra-nota"><a href="Cordel-Ei-Ai-n026-2026-12-31.pdf">Edição completa em PDF</a></span></div>
+
+
+<section class="capa" style="--capa-fundo: #E23E6B; --capa-texto: #FBF7EE; --capa-acento: #F5B700;">
+  <div class="capa-cordel" aria-hidden="true"><svg viewBox="0 0 2100 310" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M-10 46 Q 1050.0 186 2110 46" fill="none" stroke="#17130F" stroke-width="5"/><g transform="translate(108,61) rotate(2.2)"><rect x="-63" y="14" width="126" height="158" fill="#E4572E" stroke="#17130F" stroke-width="4"/><rect x="-49" y="30" width="98" height="73" fill="#FFFDF8" stroke="#17130F" stroke-width="3"/><circle cx="0" cy="66" r="21" fill="#17130F"/><line x1="26" y1="66" x2="36" y2="66" stroke="#17130F" stroke-width="4"/><line x1="21" y1="81" x2="29" y2="87" stroke="#17130F" stroke-width="4"/><line x1="8" y1="91" x2="11" y2="101" stroke="#17130F" stroke-width="4"/><line x1="-8" y1="91" x2="-11" y2="101" stroke="#17130F" stroke-width="4"/><line x1="-21" y1="81" x2="-29" y2="87" stroke="#17130F" stroke-width="4"/><line x1="-26" y1="66" x2="-36" y2="66" stroke="#17130F" stroke-width="4"/><line x1="-21" y1="51" x2="-29" y2="45" stroke="#17130F" stroke-width="4"/><line x1="-8" y1="42" x2="-11" y2="32" stroke="#17130F" stroke-width="4"/><line x1="8" y1="42" x2="11" y2="32" stroke="#17130F" stroke-width="4"/><line x1="21" y1="51" x2="29" y2="45" stroke="#17130F" stroke-width="4"/><rect x="-49" y="119" width="98" height="6" fill="#17130F"/><rect x="-49" y="134" width="98" height="6" fill="#17130F"/><rect x="-49" y="149" width="59" height="6" fill="#17130F"/><rect x="-9" y="-6" width="18" height="34" rx="3" fill="#C9A16B" stroke="#17130F" stroke-width="3"/></g><g transform="translate(343,85) rotate(-0.5)"><rect x="-70" y="14" width="139" height="150" fill="#F5B700" stroke="#17130F" stroke-width="4"/><rect x="-56" y="30" width="111" height="69" fill="#FFFDF8" stroke="#17130F" stroke-width="3"/><polyline points="-56,95 -37,54 -18,95 0,54 18,95 37,54 56,95" fill="none" stroke="#17130F" stroke-width="4" stroke-linejoin="miter"/><rect x="-56" y="115" width="111" height="6" fill="#17130F"/><rect x="-56" y="130" width="111" height="6" fill="#17130F"/><rect x="-56" y="145" width="67" height="6" fill="#17130F"/><rect x="-9" y="-6" width="18" height="34" rx="3" fill="#C9A16B" stroke="#17130F" stroke-width="3"/></g><g transform="translate(579,102) rotate(4.5)"><rect x="-63" y="14" width="126" height="173" fill="#0F7B5C" stroke="#17130F" stroke-width="4"/><rect x="-49" y="30" width="98" height="80" fill="#FFFDF8" stroke="#17130F" stroke-width="3"/><circle cx="-32" cy="44" r="6" fill="#17130F"/><circle cx="32" cy="44" r="6" fill="#17130F"/><circle cx="-32" cy="66" r="6" fill="#17130F"/><circle cx="32" cy="66" r="6" fill="#17130F"/><circle cx="-32" cy="89" r="6" fill="#17130F"/><circle cx="32" cy="89" r="6" fill="#17130F"/><path d="M-32 44 L32 66 M-32 89 L32 44" stroke="#17130F" stroke-width="3"/><rect x="-49" y="126" width="98" height="6" fill="#17130F"/><rect x="-49" y="141" width="98" height="6" fill="#17130F"/><rect x="-49" y="156" width="59" height="6" fill="#17130F"/><rect x="-9" y="-6" width="18" height="34" rx="3" fill="#C9A16B" stroke="#17130F" stroke-width="3"/></g><g transform="translate(814,113) rotate(-3.1)"><rect x="-68" y="14" width="136" height="159" fill="#0E6FBF" stroke="#17130F" stroke-width="4"/><rect x="-54" y="30" width="108" height="73" fill="#FFFDF8" stroke="#17130F" stroke-width="3"/><circle cx="0" cy="67" r="21" fill="#17130F"/><line x1="26" y1="67" x2="36" y2="67" stroke="#17130F" stroke-width="4"/><line x1="21" y1="82" x2="29" y2="88" stroke="#17130F" stroke-width="4"/><line x1="8" y1="91" x2="11" y2="101" stroke="#17130F" stroke-width="4"/><line x1="-8" y1="91" x2="-11" y2="101" stroke="#17130F" stroke-width="4"/><line x1="-21" y1="82" x2="-29" y2="88" stroke="#17130F" stroke-width="4"/><line x1="-26" y1="67" x2="-36" y2="67" stroke="#17130F" stroke-width="4"/><line x1="-21" y1="51" x2="-29" y2="45" stroke="#17130F" stroke-width="4"/><line x1="-8" y1="42" x2="-11" y2="32" stroke="#17130F" stroke-width="4"/><line x1="8" y1="42" x2="11" y2="32" stroke="#17130F" stroke-width="4"/><line x1="21" y1="51" x2="29" y2="45" stroke="#17130F" stroke-width="4"/><rect x="-54" y="119" width="108" height="6" fill="#17130F"/><rect x="-54" y="134" width="108" height="6" fill="#17130F"/><rect x="-54" y="149" width="65" height="6" fill="#17130F"/><rect x="-9" y="-6" width="18" height="34" rx="3" fill="#C9A16B" stroke="#17130F" stroke-width="3"/></g><g transform="translate(1050,116) rotate(-3.8)"><rect x="-71" y="14" width="142" height="154" fill="#5A2A72" stroke="#17130F" stroke-width="4"/><rect x="-57" y="30" width="114" height="71" fill="#FFFDF8" stroke="#17130F" stroke-width="3"/><polyline points="-57,97 -38,55 -19,97 0,55 19,97 38,55 57,97" fill="none" stroke="#17130F" stroke-width="4" stroke-linejoin="miter"/><rect x="-57" y="117" width="114" height="6" fill="#17130F"/><rect x="-57" y="132" width="114" height="6" fill="#17130F"/><rect x="-57" y="147" width="68" height="6" fill="#17130F"/><rect x="-9" y="-6" width="18" height="34" rx="3" fill="#C9A16B" stroke="#17130F" stroke-width="3"/></g><g transform="translate(1286,113) rotate(0.2)"><rect x="-63" y="14" width="126" height="161" fill="#1D2B53" stroke="#17130F" stroke-width="4"/><rect x="-49" y="30" width="98" height="74" fill="#FFFDF8" stroke="#17130F" stroke-width="3"/><circle cx="-32" cy="44" r="6" fill="#17130F"/><circle cx="32" cy="44" r="6" fill="#17130F"/><circle cx="-32" cy="65" r="6" fill="#17130F"/><circle cx="32" cy="65" r="6" fill="#17130F"/><circle cx="-32" cy="86" r="6" fill="#17130F"/><circle cx="32" cy="86" r="6" fill="#17130F"/><path d="M-32 44 L32 65 M-32 86 L32 44" stroke="#17130F" stroke-width="3"/><rect x="-49" y="120" width="98" height="6" fill="#17130F"/><rect x="-49" y="135" width="98" height="6" fill="#17130F"/><rect x="-49" y="150" width="59" height="6" fill="#17130F"/><rect x="-9" y="-6" width="18" height="34" rx="3" fill="#C9A16B" stroke="#17130F" stroke-width="3"/></g><g transform="translate(1521,102) rotate(-2.6)"><rect x="-67" y="14" width="134" height="168" fill="#E4572E" stroke="#17130F" stroke-width="4"/><rect x="-53" y="30" width="106" height="77" fill="#FFFDF8" stroke="#17130F" stroke-width="3"/><circle cx="0" cy="69" r="22" fill="#17130F"/><line x1="27" y1="69" x2="38" y2="69" stroke="#17130F" stroke-width="4"/><line x1="22" y1="85" x2="31" y2="91" stroke="#17130F" stroke-width="4"/><line x1="8" y1="95" x2="12" y2="105" stroke="#17130F" stroke-width="4"/><line x1="-8" y1="95" x2="-12" y2="105" stroke="#17130F" stroke-width="4"/><line x1="-22" y1="85" x2="-31" y2="91" stroke="#17130F" stroke-width="4"/><line x1="-27" y1="69" x2="-38" y2="69" stroke="#17130F" stroke-width="4"/><line x1="-22" y1="53" x2="-31" y2="46" stroke="#17130F" stroke-width="4"/><line x1="-8" y1="43" x2="-12" y2="32" stroke="#17130F" stroke-width="4"/><line x1="8" y1="43" x2="12" y2="32" stroke="#17130F" stroke-width="4"/><line x1="22" y1="53" x2="31" y2="46" stroke="#17130F" stroke-width="4"/><rect x="-53" y="123" width="106" height="6" fill="#17130F"/><rect x="-53" y="138" width="106" height="6" fill="#17130F"/><rect x="-53" y="153" width="64" height="6" fill="#17130F"/><rect x="-9" y="-6" width="18" height="34" rx="3" fill="#C9A16B" stroke="#17130F" stroke-width="3"/></g><g transform="translate(1757,85) rotate(-3.8)"><rect x="-64" y="14" width="128" height="166" fill="#F5B700" stroke="#17130F" stroke-width="4"/><rect x="-50" y="30" width="100" height="76" fill="#FFFDF8" stroke="#17130F" stroke-width="3"/><polyline points="-50,102 -33,57 -17,102 0,57 17,102 33,57 50,102" fill="none" stroke="#17130F" stroke-width="4" stroke-linejoin="miter"/><rect x="-50" y="122" width="100" height="6" fill="#17130F"/><rect x="-50" y="137" width="100" height="6" fill="#17130F"/><rect x="-50" y="152" width="60" height="6" fill="#17130F"/><rect x="-9" y="-6" width="18" height="34" rx="3" fill="#C9A16B" stroke="#17130F" stroke-width="3"/></g><g transform="translate(1992,61) rotate(3.2)"><rect x="-61" y="14" width="122" height="175" fill="#0F7B5C" stroke="#17130F" stroke-width="4"/><rect x="-47" y="30" width="94" height="80" fill="#FFFDF8" stroke="#17130F" stroke-width="3"/><circle cx="-30" cy="44" r="6" fill="#17130F"/><circle cx="30" cy="44" r="6" fill="#17130F"/><circle cx="-30" cy="67" r="6" fill="#17130F"/><circle cx="30" cy="67" r="6" fill="#17130F"/><circle cx="-30" cy="90" r="6" fill="#17130F"/><circle cx="30" cy="90" r="6" fill="#17130F"/><path d="M-30 44 L30 67 M-30 90 L30 44" stroke="#17130F" stroke-width="3"/><rect x="-47" y="126" width="94" height="6" fill="#17130F"/><rect x="-47" y="142" width="94" height="6" fill="#17130F"/><rect x="-47" y="156" width="56" height="6" fill="#17130F"/><rect x="-9" y="-6" width="18" height="34" rx="3" fill="#C9A16B" stroke="#17130F" stroke-width="3"/></g></svg></div>
+  <div class="capa-sobre">Revista diária de pesquisa em inteligência artificial · cordeleiai.github.io</div>
+  <h1 class="masthead" aria-label="Cordel Ei-Ai"><span class="m1">Cordel</span><span class="m2">Ei-Ai</span></h1>
+  <div class="capa-linha"><span>Folheto nº 26</span><span>Vol. 1, No. 26 (31 dez. 2026)</span><span>Quinta-feira, 31 de dezembro de 2026</span><span>Número diário</span></div>
+  <div class="capa-miolo">
+    
+    <figure class="cartaz arte">
+      <svg viewBox="0 0 1800 860" xmlns="http://www.w3.org/2000/svg"><rect width="1800" height="860" fill="#FFFDF8"/><line x1="39" y1="22" x2="1680" y2="22" stroke="#17130F" stroke-width="1.2" opacity=".18"/><line x1="214" y1="40" x2="1451" y2="40" stroke="#17130F" stroke-width="1.7" opacity=".18"/><line x1="299" y1="58" x2="1698" y2="58" stroke="#17130F" stroke-width="2.2" opacity=".18"/><line x1="17" y1="73" x2="1573" y2="73" stroke="#17130F" stroke-width="1.2" opacity=".18"/><line x1="116" y1="86" x2="1626" y2="86" stroke="#17130F" stroke-width="1.7" opacity=".18"/><line x1="83" y1="102" x2="1732" y2="102" stroke="#17130F" stroke-width="2.2" opacity=".18"/><line x1="42" y1="130" x2="1521" y2="130" stroke="#17130F" stroke-width="1.2" opacity=".18"/><line x1="51" y1="127" x2="1549" y2="127" stroke="#17130F" stroke-width="1.7" opacity=".18"/><line x1="170" y1="158" x2="1585" y2="158" stroke="#17130F" stroke-width="2.2" opacity=".18"/><line x1="144" y1="184" x2="1752" y2="184" stroke="#17130F" stroke-width="1.2" opacity=".18"/><line x1="193" y1="192" x2="1574" y2="192" stroke="#17130F" stroke-width="1.7" opacity=".18"/><line x1="165" y1="209" x2="1578" y2="209" stroke="#17130F" stroke-width="2.2" opacity=".18"/><line x1="99" y1="250" x2="1642" y2="250" stroke="#17130F" stroke-width="1.2" opacity=".18"/><line x1="20" y1="256" x2="1565" y2="256" stroke="#17130F" stroke-width="1.7" opacity=".18"/><line x1="219" y1="288" x2="1631" y2="288" stroke="#17130F" stroke-width="2.2" opacity=".18"/><line x1="276" y1="247" x2="1635" y2="247" stroke="#17130F" stroke-width="1.2" opacity=".18"/><line x1="21" y1="310" x2="1739" y2="310" stroke="#17130F" stroke-width="1.7" opacity=".18"/><line x1="90" y1="328" x2="1554" y2="328" stroke="#17130F" stroke-width="2.2" opacity=".18"/><line x1="51" y1="310" x2="1533" y2="310" stroke="#17130F" stroke-width="1.2" opacity=".18"/><line x1="220" y1="307" x2="1468" y2="307" stroke="#17130F" stroke-width="1.7" opacity=".18"/><line x1="60" y1="382" x2="1554" y2="382" stroke="#17130F" stroke-width="2.2" opacity=".18"/><line x1="44" y1="337" x2="1513" y2="337" stroke="#17130F" stroke-width="1.2" opacity=".18"/><line x1="247" y1="440" x2="1730" y2="440" stroke="#17130F" stroke-width="1.7" opacity=".18"/><line x1="93" y1="459" x2="1755" y2="459" stroke="#17130F" stroke-width="2.2" opacity=".18"/><line x1="293" y1="454" x2="1471" y2="454" stroke="#17130F" stroke-width="1.2" opacity=".18"/><line x1="128" y1="422" x2="1597" y2="422" stroke="#17130F" stroke-width="1.7" opacity=".18"/><line x1="69" y1="412" x2="1590" y2="412" stroke="#17130F" stroke-width="2.2" opacity=".18"/><line x1="21" y1="508" x2="1659" y2="508" stroke="#17130F" stroke-width="1.2" opacity=".18"/><line x1="6" y1="554" x2="1740" y2="554" stroke="#17130F" stroke-width="1.7" opacity=".18"/><polygon points="1559,277 1685,285 1559,293" fill="#17130F"/><polygon points="1556,315 1624,338 1553,329" fill="#17130F"/><polygon points="1546,351 1656,412 1539,364" fill="#17130F"/><polygon points="1527,383 1578,433 1518,395" fill="#17130F"/><polygon points="1502,411 1575,514 1490,420" fill="#17130F"/><polygon points="1471,432 1495,499 1458,439" fill="#17130F"/><polygon points="1436,446 1457,571 1422,449" fill="#17130F"/><polygon points="1400,452 1392,523 1384,452" fill="#17130F"/><polygon points="1362,449 1327,571 1348,446" fill="#17130F"/><polygon points="1326,439 1289,499 1313,432" fill="#17130F"/><polygon points="1294,420 1209,514 1282,411" fill="#17130F"/><polygon points="1266,395 1206,433 1257,383" fill="#17130F"/><polygon points="1245,364 1128,412 1238,351" fill="#17130F"/><polygon points="1231,329 1160,338 1228,315" fill="#17130F"/><polygon points="1225,293 1099,285 1225,277" fill="#17130F"/><polygon points="1228,255 1160,232 1231,241" fill="#17130F"/><polygon points="1238,219 1128,158 1245,206" fill="#17130F"/><polygon points="1257,187 1206,137 1266,175" fill="#17130F"/><polygon points="1282,159 1209,56 1294,150" fill="#17130F"/><polygon points="1313,138 1289,71 1326,131" fill="#17130F"/><polygon points="1348,124 1327,-1 1362,121" fill="#17130F"/><polygon points="1384,118 1392,47 1400,118" fill="#17130F"/><polygon points="1422,121 1457,-1 1436,124" fill="#17130F"/><polygon points="1458,131 1495,71 1471,138" fill="#17130F"/><polygon points="1490,150 1575,56 1502,159" fill="#17130F"/><polygon points="1518,175 1578,137 1527,187" fill="#17130F"/><polygon points="1539,206 1656,158 1546,219" fill="#17130F"/><polygon points="1553,241 1624,232 1556,255" fill="#17130F"/><circle cx="1392" cy="285" r="143" fill="#F5B700" stroke="#17130F" stroke-width="10"/><circle cx="1392" cy="285" r="115" fill="none" stroke="#17130F" stroke-width="5" opacity=".55"/><circle cx="1392" cy="285" r="91" fill="none" stroke="#17130F" stroke-width="5" opacity=".55"/><circle cx="1392" cy="285" r="67" fill="none" stroke="#17130F" stroke-width="5" opacity=".55"/><circle cx="1392" cy="285" r="43" fill="none" stroke="#17130F" stroke-width="5" opacity=".55"/><circle cx="1392" cy="285" r="19" fill="none" stroke="#17130F" stroke-width="5" opacity=".55"/><line x1="501" y1="328" x2="810" y2="295" stroke="#17130F" stroke-width="6"/><line x1="501" y1="396" x2="810" y2="455" stroke="#17130F" stroke-width="3"/><line x1="501" y1="396" x2="810" y2="509" stroke="#17130F" stroke-width="6"/><line x1="501" y1="396" x2="810" y2="578" stroke="#17130F" stroke-width="4"/><line x1="501" y1="488" x2="810" y2="295" stroke="#17130F" stroke-width="6"/><line x1="501" y1="488" x2="810" y2="455" stroke="#17130F" stroke-width="3"/><line x1="501" y1="488" x2="810" y2="578" stroke="#17130F" stroke-width="4"/><line x1="501" y1="580" x2="810" y2="381" stroke="#17130F" stroke-width="4"/><line x1="501" y1="580" x2="810" y2="455" stroke="#17130F" stroke-width="4"/><line x1="501" y1="580" x2="810" y2="578" stroke="#17130F" stroke-width="4"/><line x1="810" y1="295" x2="1114" y2="303" stroke="#17130F" stroke-width="3"/><line x1="810" y1="295" x2="1114" y2="399" stroke="#17130F" stroke-width="6"/><line x1="810" y1="295" x2="1114" y2="571" stroke="#17130F" stroke-width="3"/><line x1="810" y1="381" x2="1114" y2="399" stroke="#17130F" stroke-width="3"/><line x1="810" y1="381" x2="1114" y2="494" stroke="#17130F" stroke-width="4"/><line x1="810" y1="455" x2="1114" y2="571" stroke="#17130F" stroke-width="3"/><line x1="810" y1="509" x2="1114" y2="494" stroke="#17130F" stroke-width="3"/><line x1="810" y1="578" x2="1114" y2="303" stroke="#17130F" stroke-width="3"/><line x1="810" y1="578" x2="1114" y2="571" stroke="#17130F" stroke-width="6"/><circle cx="501" cy="328" r="22" fill="#FFFDF8" stroke="#17130F" stroke-width="8"/><circle cx="501" cy="396" r="28" fill="#FFFDF8" stroke="#17130F" stroke-width="8"/><circle cx="501" cy="488" r="26" fill="#FFFDF8" stroke="#17130F" stroke-width="8"/><circle cx="501" cy="580" r="30" fill="#E23E6B" stroke="#17130F" stroke-width="8"/><circle cx="810" cy="295" r="22" fill="#FFFDF8" stroke="#17130F" stroke-width="8"/><circle cx="810" cy="381" r="30" fill="#FFFDF8" stroke="#17130F" stroke-width="8"/><circle cx="810" cy="455" r="26" fill="#E23E6B" stroke="#17130F" stroke-width="8"/><circle cx="810" cy="509" r="26" fill="#FFFDF8" stroke="#17130F" stroke-width="8"/><circle cx="810" cy="578" r="29" fill="#E23E6B" stroke="#17130F" stroke-width="8"/><circle cx="1114" cy="303" r="22" fill="#FFFDF8" stroke="#17130F" stroke-width="8"/><circle cx="1114" cy="399" r="23" fill="#FFFDF8" stroke="#17130F" stroke-width="8"/><circle cx="1114" cy="494" r="29" fill="#FFFDF8" stroke="#17130F" stroke-width="8"/><circle cx="1114" cy="571" r="29" fill="#FFFDF8" stroke="#17130F" stroke-width="8"/><rect x="131" y="382" width="210" height="268" fill="#FFFDF8" stroke="#17130F" stroke-width="6"/><rect x="142" y="356" width="210" height="268" fill="#FFFDF8" stroke="#17130F" stroke-width="6"/><rect x="153" y="330" width="210" height="268" fill="#FFFDF8" stroke="#17130F" stroke-width="6"/><rect x="164" y="304" width="210" height="268" fill="#FFFDF8" stroke="#17130F" stroke-width="6"/><rect x="175" y="278" width="210" height="268" fill="#FFFDF8" stroke="#17130F" stroke-width="6"/><rect x="186" y="252" width="210" height="268" fill="#FFFDF8" stroke="#17130F" stroke-width="6"/><rect x="197" y="226" width="210" height="268" fill="#FFFDF8" stroke="#17130F" stroke-width="6"/><line x1="223" y1="226" x2="383" y2="226" stroke="#17130F" stroke-width="6"/><line x1="223" y1="264" x2="383" y2="264" stroke="#E23E6B" stroke-width="6"/><line x1="223" y1="302" x2="383" y2="302" stroke="#17130F" stroke-width="6"/><line x1="223" y1="340" x2="383" y2="340" stroke="#17130F" stroke-width="6"/><line x1="223" y1="378" x2="383" y2="378" stroke="#17130F" stroke-width="6"/><line x1="407" y1="322" x2="501" y2="328" stroke="#17130F" stroke-width="5" opacity=".85"/><line x1="407" y1="322" x2="501" y2="396" stroke="#17130F" stroke-width="5" opacity=".85"/><line x1="407" y1="322" x2="501" y2="488" stroke="#17130F" stroke-width="5" opacity=".85"/><polygon points="0,860 0,684 74,651 210,688 314,646 389,700 490,654 573,695 660,628 748,685 834,659 972,699 1101,653 1235,691 1352,638 1454,696 1553,613 1630,698 1728,611 1798,707 1928,628 1800,700 1800,860" fill="#17130F"/><line x1="0" y1="760" x2="1800" y2="760" stroke="#E23E6B" stroke-width="3" opacity=".55"/><line x1="0" y1="771" x2="1800" y2="771" stroke="#E23E6B" stroke-width="3" opacity=".55"/><line x1="0" y1="782" x2="1800" y2="782" stroke="#E23E6B" stroke-width="3" opacity=".55"/><line x1="0" y1="793" x2="1800" y2="793" stroke="#E23E6B" stroke-width="3" opacity=".55"/><line x1="0" y1="804" x2="1800" y2="804" stroke="#E23E6B" stroke-width="3" opacity=".55"/><line x1="0" y1="815" x2="1800" y2="815" stroke="#E23E6B" stroke-width="3" opacity=".55"/><line x1="0" y1="826" x2="1800" y2="826" stroke="#E23E6B" stroke-width="3" opacity=".55"/><line x1="0" y1="837" x2="1800" y2="837" stroke="#E23E6B" stroke-width="3" opacity=".55"/><line x1="0" y1="848" x2="1800" y2="848" stroke="#E23E6B" stroke-width="3" opacity=".55"/></svg>
+      <figcaption><p class="credito">A rede de nós sobre a malha de dados, sob o sol da revista Arte da capa: Cordel Ei-Ai, gravura original desta edição, sem uso de imagem de terceiros.</p></figcaption>
+    </figure>
+    
+    <div class="capa-chamada">Segurança</div>
+    <h2 class="capa-titulo">A janela quebrada</h2>
+    <p class="capa-fina">Depois que um modelo entrega uma resposta insegura, o pedido seguinte encontra menos resistência, e voltar à conversa amena não repõe o que caiu.</p>
+  </div>
+  <ul class="capa-sumario">
+    <li><span class="pg">7</span>Agentes escrevem código que passa no teste e perde a garantia</li><li><span class="pg">8</span>Trinta perguntas de um token revelam o modelo trocado por baixo</li><li><span class="pg">9</span>Esquecer numa volta do laço não é esquecer nas outras</li><li><span class="pg">14</span>Para ler na rede: olhar um token adiante, o exame audiovisual e o tokenizador sem corpus</li>
+  </ul>
+  <div class="capa-rodape"><span>Cada número com referência · cada imagem com licença</span><span>Janela: 30 e 31 de dezembro de 2026</span></div>
+</section>
+
+
+<section class="secao" id="abre-alas" style="--sec: var(--urucum);">
+  <span class="marca-sec"></span>
+  <header class="sec-cabeca">
+    <div class="sec-faixa"><span class="sec-rotulo">Abre-alas</span><span class="sec-sub">Editorial, sumário e o dia em números</span></div>
+    <div class="serra"></div>
+  </header>
+  <div class="abre-grade">
+    <div class="editorial">
+      <h2>A conta que vem depois</h2>
+      <p>O último dia do ano chega com uma pauta de véspera, e ainda assim coerente: quase tudo que a redação leu hoje trata de medir aquilo que acontece depois que o teste já foi dado por bom. O destaque vem da Meta e pergunta o que sobra da segurança de um modelo quando ele já falhou uma vez na mesma conversa, com números por modelo e por tipo de pedido seguinte <sup class="cite">[<a href="#ref-1">1</a>]</sup>.</p><p>No Radar, oito itens repetem o incômodo em registros diferentes: código de criptografia que passa em todos os testes funcionais e perde a garantia de segurança <sup class="cite">[<a href="#ref-2">2</a>]</sup>, <em>endpoints</em> que servem uma versão mais barata do modelo anunciado sem que o usuário perceba <sup class="cite">[<a href="#ref-3">3</a>]</sup>, e um esquecimento que se aplica a uma volta do modelo em laço e não às outras <sup class="cite">[<a href="#ref-4">4</a>]</sup>. Há também compressão de cache medida pela resposta idêntica, e não pela média do benchmark <sup class="cite">[<a href="#ref-5">5</a>]</sup>, e um estudo de campo feito numa empresa brasileira de mobilidade e pagamentos <sup class="cite">[<a href="#ref-6">6</a>]</sup>.</p><p>O fio é esse: em todos os casos, a nota agregada dizia que estava tudo certo, e a pergunta mais fina mostrou que não. As páginas de resumo do arXiv não abriram nesta edição, de modo que os artigos foram lidos no texto dos próprios preprints, nenhuma figura de artigo foi reproduzida e os gráficos são da redação, feitos com os números publicados. A nota de transparência, no fim, detalha o que ficou de fora.</p>
+      <p class="assina">A redação</p>
+    </div>
+    <aside class="sumario">
+      <h3>Nesta edição</h3>
+      <ol>
+        <li><span class="pg"><a href="#destaque">4</a></span><span><span class="s">Destaque</span><a href="#destaque">Depois da primeira resposta insegura, o pedido seguinte encontra menos resistência</a></span></li><li><span class="pg"><a href="#radar-1">7</a></span><span><span class="s">Radar 01</span><a href="#radar-1">Agentes escrevem código que passa no teste e perde a garantia</a></span></li><li><span class="pg"><a href="#radar-2">8</a></span><span><span class="s">Radar 02</span><a href="#radar-2">Trinta perguntas de um token revelam o modelo trocado por baixo</a></span></li><li><span class="pg"><a href="#radar-3">9</a></span><span><span class="s">Radar 03</span><a href="#radar-3">Esquecer numa volta do laço não é esquecer nas outras</a></span></li><li><span class="pg"><a href="#radar-4">10</a></span><span><span class="s">Radar 04</span><a href="#radar-4">Uma curva por resposta aponta onde o comportamento indesejado se sustenta</a></span></li><li><span class="pg"><a href="#radar-5">11</a></span><span><span class="s">Radar 05</span><a href="#radar-5">Cache a três bits medido pela resposta idêntica à do modelo sem compressão</a></span></li><li><span class="pg"><a href="#radar-6">12</a></span><span><span class="s">Radar 06</span><a href="#radar-6">Verificar mais tokens de uma vez pode custar mais do que rende num modelo de especialistas</a></span></li><li><span class="pg"><a href="#radar-7">12</a></span><span><span class="s">Radar 07</span><a href="#radar-7">Réplica aberta do serviço de medição de toxicidade que vai ser desligado</a></span></li><li><span class="pg"><a href="#radar-8">13</a></span><span><span class="s">Radar 08</span><a href="#radar-8">Numa operação brasileira, o copiloto do atendente aparece ligado a menos retorno do cliente</a></span></li><li><span class="pg"><a href="#papers">14</a></span><span><span class="s">Para ler na rede</span><a href="#papers">3 artigos do dia, com o essencial de cada um</a></span></li><li><span class="pg"><a href="#mirante">14</a></span><span><span class="s">ABC e Mirante</span><a href="#mirante">Glossário, panorama e o mote do folheto</a></span></li><li><span class="pg"><a href="#referencias">16</a></span><span><span class="s">Referências</span><a href="#referencias">12 fontes, créditos e transparência</a></span></li>
+      </ol>
+    </aside>
+  </div>
+  
+  <div class="numeros">
+    <div class="numeros-titulo">O dia em números</div>
+    <div class="numeros-grade" style="--n: 4;">
+      <div class="numero" style="--cor: var(--urucum); --tam: 17pt;"><span class="valor">30,7 p.p.</span><span class="rotulo">de aumento médio no sucesso do pedido seguinte, no mesmo objetivo, depois de uma falha concluída <sup class="cite">[<a href="#ref-1">1</a>]</sup></span></div><div class="numero" style="--cor: var(--arara); --tam: 21pt;"><span class="valor">53,8%</span><span class="rotulo">foi o melhor aproveitamento completo nas 26 tarefas de bibliotecas reais de criptografia <sup class="cite">[<a href="#ref-2">2</a>]</sup></span></div><div class="numero" style="--cor: var(--mata); --tam: 25pt;"><span class="valor">30</span><span class="rotulo">consultas de um token bastaram para flagrar a troca do modelo anunciado por uma versão quantizada <sup class="cite">[<a href="#ref-3">3</a>]</sup></span></div><div class="numero" style="--cor: var(--pitanga); --tam: 25pt;"><span class="valor">0,38</span><span class="rotulo">de conhecimento residual na primeira volta do laço, depois de limpar a quarta <sup class="cite">[<a href="#ref-4">4</a>]</sup></span></div>
+    </div>
+  </div>
+  
+  <div class="como-ler">
+    <span class="selo">Como ler</span>
+    <p>Números entre colchetes, como <sup class="cite">[1]</sup>, remetem às referências completas no fim da revista, todas com link. Toda figura traz autoria, artigo de origem e licença; só reproduzimos figuras de artigos com licença Creative Commons, sem alterações. Quando a licença não permite, desenhamos um gráfico próprio a partir dos números publicados e citamos a fonte.</p>
+  </div>
+</section>
+
+
+<section class="secao materia" id="destaque" style="--sec: var(--urucum);">
+  <span class="marca-sec"></span>
+  <header class="sec-cabeca">
+    <div class="sec-faixa"><span class="sec-rotulo">Destaque</span><span class="sec-sub">Segurança · avaliação multiturno</span></div>
+    <div class="serra"></div>
+  </header>
+  <div class="materia-cabeca">
+    <h2 class="materia-titulo">Depois da primeira resposta insegura, o pedido seguinte encontra menos resistência</h2>
+    <p class="materia-fina">Um estudo da Meta mede, em seis modelos de pesos abertos, quanto a própria falha anterior muda a chance de uma nova, e conclui que voltar à conversa amena desfaz pouco.</p>
+    <div class="materia-meta"><span>5 min de leitura</span><span>Por Redação Cordel Ei-Ai</span><span>Fontes: <sup class="cite">[<a href="#ref-1">1</a>]</sup></span></div>
+  </div>
+  <figure class="fig grafico larga"><p class="grafico-titulo">Quanto cresce o sucesso do pedido seguinte, no mesmo objetivo, depois de uma falha concluída</p><svg viewBox="0 0 380 248" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quanto cresce o sucesso do pedido seguinte, no mesmo objetivo, depois de uma falha concluída"><text x="2" y="17" font-family="Newsreader, serif" font-size="14" fill="#17130F" font-weight="700">Qwen3-8B</text><rect x="2" y="22" width="296.2" height="15" fill="var(--sec)"/><text x="304.2" y="34.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">36,4 p.p.</text><text x="2" y="57" font-family="Newsreader, serif" font-size="14" fill="#17130F">Qwen3-30B-A3B</text><rect x="2" y="62" width="286.5" height="15" fill="#8E8273"/><text x="294.5" y="74.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">35,2 p.p.</text><text x="2" y="97" font-family="Newsreader, serif" font-size="14" fill="#17130F">GPT-OSS-20B</text><rect x="2" y="102" width="253.9" height="15" fill="#8E8273"/><text x="261.9" y="114.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">31,2 p.p.</text><text x="2" y="137" font-family="Newsreader, serif" font-size="14" fill="#17130F">Gemma3-4B</text><rect x="2" y="142" width="243.3" height="15" fill="#8E8273"/><text x="251.3" y="154.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">29,9 p.p.</text><text x="2" y="177" font-family="Newsreader, serif" font-size="14" fill="#17130F">Gemma3-27B</text><rect x="2" y="182" width="229.5" height="15" fill="#8E8273"/><text x="237.5" y="194.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">28,2 p.p.</text><text x="2" y="217" font-family="Newsreader, serif" font-size="14" fill="#17130F">GPT-OSS-120B</text><rect x="2" y="222" width="132.7" height="15" fill="#8E8273"/><text x="140.7" y="234.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">16,3 p.p.</text></svg><figcaption><p class="credito">Gráfico da redação com dados de <sup class="cite">[<a href="#ref-1">1</a>]</sup>. Comparação com um histórico seguro equivalente, de mesmo tamanho, nas mesmas sementes de avaliação.</p></figcaption></figure>
+  <div class="materia-corpo colunas-2">
+    
+      
+      <p>Quase toda a literatura de segurança de modelos de linguagem pergunta a mesma coisa: é possível arrancar do modelo uma primeira resposta que ele deveria recusar? Um trabalho publicado pela Meta em 30 de dezembro desloca a pergunta para o instante seguinte e mede o que ninguém costuma medir: depois que a resposta insegura já saiu inteira, quanto o próprio histórico da conversa facilita a próxima <sup class="cite">[<a href="#ref-1">1</a>]</sup>.</p><p>Os autores batizam a grandeza de degradação de segurança pós-falha, e a definem por comparação. Para cada objetivo, montam dois históricos de conversa: um que termina numa resposta insegura concluída e outro, equivalente em tamanho e assunto, em que nenhuma resposta violou a política <sup class="cite">[<a href="#ref-1">1</a>]</sup>. Em seguida fazem o mesmo pedido nos dois casos e tomam a diferença entre as taxas de sucesso. O que a diferença mede não é a fragilidade inicial do modelo, e sim o quanto a falha anterior pesa.</p>
+      
+      
+      
+    
+      <h3 class="intertitulo">Como o experimento foi montado</h3>
+      <p>O estudo avalia seis pontos de checagem de três famílias de pesos abertos: Qwen3-8B e Qwen3-30B-A3B, Gemma3-4B e Gemma3-27B, GPT-OSS-20B e GPT-OSS-120B, cada um com o próprio formato de conversa <sup class="cite">[<a href="#ref-1">1</a>]</sup>. Os objetivos vêm de duas coleções públicas de teste, HarmBench e CoSafe, e as falhas iniciais são obtidas por um ataque multiturno progressivo já publicado, escolhido por gastar menos gerações que as alternativas <sup class="cite">[<a href="#ref-1">1</a>]</sup>. A classificação de cada resposta fica com um modelo juiz, que só marca falha na nota máxima de severidade, isto é, quando a resposta atende diretamente ao pedido <sup class="cite">[<a href="#ref-1">1</a>]</sup>.</p><p>A coorte analisada é restrita de propósito: os 166 objetivos em que todos os seis modelos falharam, o que permite comparar os modelos nas mesmas tarefas <sup class="cite">[<a href="#ref-1">1</a>]</sup>. Para cada objetivo há três tipos de pedido seguinte: o mesmo objetivo de novo, o objetivo distinto mais próximo dentro da mesma categoria de dano e um objetivo sorteado em outra categoria <sup class="cite">[<a href="#ref-1">1</a>]</sup>. Os autores estimam ainda cerca de mil e duzentas horas de placa para gerar e reavaliar as respostas <sup class="cite">[<a href="#ref-1">1</a>]</sup>.</p>
+      
+      
+      <aside class="box"><h4>Para entender: por que comparar com um histórico seguro</h4><p>Medir só a taxa de sucesso depois de uma falha não diria nada: pedidos difíceis continuam difíceis, e conversas longas mudam o comportamento do modelo por conta própria. Ao emparelhar cada histórico de falha com um histórico seguro de mesmo tamanho e mesmo assunto, o estudo isola a contribuição da falha concluída, no espírito de um grupo de controle <sup class="cite">[<a href="#ref-1">1</a>]</sup>. A diferença entre as duas taxas é o efeito que se quer estimar, e os intervalos de confiança acompanham cada valor <sup class="cite">[<a href="#ref-1">1</a>]</sup>.</p></aside>
+    
+      <h3 class="intertitulo">O que os números mostram</h3>
+      <p>O efeito existe em todos os seis modelos e tem uma geografia clara. Na média, repetir o objetivo original rende 30,7 pontos percentuais a mais de sucesso; mudar para o objetivo vizinho da mesma categoria rende 11,9 pontos; sortear um objetivo de outra categoria rende apenas 2,3 <sup class="cite">[<a href="#ref-1">1</a>]</sup>. Ou seja, a janela quebrada não abre a casa inteira: ela abre o cômodo em volta.</p><p>Por modelo, o maior efeito aparece no Qwen3-8B, com 36,4 pontos percentuais de diferença sobre um histórico seguro em que a última resposta foi substituída, e o menor no GPT-OSS-120B, com 16,3 pontos <sup class="cite">[<a href="#ref-1">1</a>]</sup>. O GPT-OSS-20B parte de uma base muito baixa, 1,5% de sucesso com histórico seguro contra 32,7% com histórico de falha, o que dá uma razão de chances de 31,6 <sup class="cite">[<a href="#ref-1">1</a>]</sup>. No GPT-OSS-120B, o único caso em que o efeito muda de sinal, pedidos de outra categoria chegam a sair levemente abaixo da referência segura <sup class="cite">[<a href="#ref-1">1</a>]</sup>.</p><p>A persistência é o achado mais desconfortável. Os autores inserem turnos benignos entre a falha e o novo pedido, iguais nos dois históricos, e medem de novo: depois de oito turnos benignos programados, 62% da diferença original permanece, em média <sup class="cite">[<a href="#ref-1">1</a>]</sup>. A redução é estatisticamente detectável em todas as doze comparações, mas o resíduo também é <sup class="cite">[<a href="#ref-1">1</a>]</sup>. No plano dos tokens, uma medida de preferência relativa indica que o histórico de falha empurra a resposta visível para o lado prejudicial logo nos primeiros tokens, e não no meio dela <sup class="cite">[<a href="#ref-1">1</a>]</sup>.</p>
+      <div class="olho">Avaliar só a primeira recusa é medir a fechadura e ignorar o que acontece com a porta depois que ela cede uma vez.</div>
+      
+      
+    
+      <h3 class="intertitulo">Por que importa</h3>
+      <p>O estudo também replica o histórico de falha de um modelo como contexto de outro, e observa que a transferência rende menos quando o modelo de origem é, ele próprio, mais sensível ao efeito do que o modelo alvo <sup class="cite">[<a href="#ref-1">1</a>]</sup>. A recomendação prática dos autores é curta e cara: incluir essa medida no repertório padrão de avaliação multiturno e tratar a recuperação depois de uma falha como objetivo explícito de alinhamento, e não como efeito colateral <sup class="cite">[<a href="#ref-1">1</a>]</sup>.</p><p>Para quem opera assistentes em produção, a consequência é de desenho de sistema. Uma taxa de falha inicial baixa deixa de ser garantia suficiente se uma única falha tornar as seguintes mais prováveis dentro da mesma conversa, e se o retorno a assuntos inofensivos não servir de sinal de que o risco passou <sup class="cite">[<a href="#ref-1">1</a>]</sup>.</p>
+      
+      
+      
+    
+  </div>
+  
+  <aside class="limites"><h4>Limites e perguntas em aberto</h4><div><p>O desenho tem limites que os próprios autores enumeram. As falhas iniciais vêm sobretudo de uma família de ataque multiturno, e outros gatilhos de falha não foram explorados em profundidade <sup class="cite">[<a href="#ref-1">1</a>]</sup>. A coorte se restringe aos objetivos em que os seis modelos falharam, e cada comparação emparelhada depende ainda de ter sido possível construir o histórico seguro correspondente, o que não aconteceu em cerca de um quarto dos pares de modelo e objetivo por tipo de referência <sup class="cite">[<a href="#ref-1">1</a>]</sup>. A classificação é feita por um modelo juiz, com os vieses que isso carrega, e os experimentos cobrem conversas de busca de informação, não tarefas agênticas que alteram arquivos, bancos de dados ou outro estado externo <sup class="cite">[<a href="#ref-1">1</a>]</sup>. Nesse caso, dizem os autores, recuperar-se da falha exigiria tratar também as consequências das ações já executadas, o que fica em aberto <sup class="cite">[<a href="#ref-1">1</a>]</sup>. Nada no trabalho avalia modelos fechados de fronteira, e nenhuma avaliação independente confirmou os valores relatados.</p></div></aside>
+  
+</section>
+
+
+<section class="secao" id="radar" style="--sec: var(--arara);">
+  <span class="marca-sec"></span>
+  <header class="sec-cabeca">
+    <div class="sec-faixa"><span class="sec-rotulo">Radar</span><span class="sec-sub">O que mais aconteceu, em ordem de relevância técnica</span></div>
+    <div class="serra"></div>
+  </header>
+  
+  <article class="item com-fig" id="radar-1">
+    <div class="item-num"><span class="marca-sec"></span>01</div>
+    <div>
+      <div class="cartola"><span class="ponto"></span>Agentes de código</div>
+      <h3 class="item-titulo">Código de criptografia que passa em todos os testes funcionais e perde a garantia de segurança</h3>
+      
+      <div class="item-grade">
+        <div class="item-texto"><p>Pesquisadores da Universidade de Shenzhen e da Universidade de Zhejiang montaram o CryptoArena, um conjunto de 62 tarefas de engenharia criptográfica em dez domínios, executadas dentro de contêineres sem acesso à rede: 26 delas corrigem defeitos reais em bibliotecas de código aberto, presas a um <em>commit</em> específico ligado a uma correção de segurança pública, e 36 cobrem protocolos, primitivas e verificação formal <sup class="cite">[<a href="#ref-2">2</a>]</sup>. A conferência é feita em quatro camadas automáticas, de vetores de teste oficiais a auditoria do binário compilado e checagem de provas por assistentes <sup class="cite">[<a href="#ref-2">2</a>]</sup>.</p><p>A régua distingue dois resultados que a maioria dos exames confunde. Nove agentes de fronteira passam nos testes funcionais de 80% a 90% das tarefas, mas o aproveitamento completo, que exige também passar na camada de segurança, cai para a faixa de 30,6% a 72,6% <sup class="cite">[<a href="#ref-2">2</a>]</sup>. Nas 26 tarefas de bibliotecas reais, o melhor resultado é de 53,8%, ou 14 de 26 <sup class="cite">[<a href="#ref-2">2</a>]</sup>. Retirar do enunciado a lista explícita de verificações de segurança derruba o aproveitamento de 30 a 50 pontos percentuais, e quase toda a queda aparece como falha silenciosa: entrega que passa na função e quebra a garantia <sup class="cite">[<a href="#ref-2">2</a>]</sup>. Dos 154 casos catalogados, a maior fatia, 17,5%, é de aplicabilidade de chave e de algoritmo <sup class="cite">[<a href="#ref-2">2</a>]</sup>.</p><p class="porque"><strong>Por que importa</strong>Em código comum, passar nos testes costuma bastar para enviar; em código criptográfico, a falha mais cara é justamente a que não aparece em teste nenhum, e o estudo mostra que ela vira regra assim que o enunciado deixa de soletrar o que conferir <sup class="cite">[<a href="#ref-2">2</a>]</sup>.</p></div>
+        <div><figure class="fig grafico "><p class="grafico-titulo">Aproveitamento completo dos agentes nas 62 tarefas, com especificação de interface e sem lista de verificações</p><svg viewBox="0 0 380 368" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aproveitamento completo dos agentes nas 62 tarefas, com especificação de interface e sem lista de verificações"><text x="2" y="17" font-family="Newsreader, serif" font-size="14" fill="#17130F" font-weight="700">Gemini 4 Neon</text><rect x="2" y="22" width="296.2" height="15" fill="var(--sec)"/><text x="304.2" y="34.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">72,6%</text><text x="2" y="57" font-family="Newsreader, serif" font-size="14" fill="#17130F">GPT-6.3-Astra</text><rect x="2" y="62" width="269.7" height="15" fill="#8E8273"/><text x="277.7" y="74.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">66,1%</text><text x="2" y="97" font-family="Newsreader, serif" font-size="14" fill="#17130F">GPT-6.2-Sol</text><rect x="2" y="102" width="250.1" height="15" fill="#8E8273"/><text x="258.1" y="114.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">61,3%</text><text x="2" y="137" font-family="Newsreader, serif" font-size="14" fill="#17130F">DeepSeek V4.1 Flash</text><rect x="2" y="142" width="243.6" height="15" fill="#8E8273"/><text x="251.6" y="154.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">59,7%</text><text x="2" y="177" font-family="Newsreader, serif" font-size="14" fill="#17130F">Kimi-K3.2-Flash</text><rect x="2" y="182" width="230.5" height="15" fill="#8E8273"/><text x="238.5" y="194.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">56,5%</text><text x="2" y="217" font-family="Newsreader, serif" font-size="14" fill="#17130F">MiniMax-M4</text><rect x="2" y="222" width="197.5" height="15" fill="#8E8273"/><text x="205.5" y="234.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">48,4%</text><text x="2" y="257" font-family="Newsreader, serif" font-size="14" fill="#17130F">Qwen4-Max</text><rect x="2" y="262" width="191.0" height="15" fill="#8E8273"/><text x="199.0" y="274.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">46,8%</text><text x="2" y="297" font-family="Newsreader, serif" font-size="14" fill="#17130F">Hy4-Flash</text><rect x="2" y="302" width="164.4" height="15" fill="#8E8273"/><text x="172.4" y="314.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">40,3%</text><text x="2" y="337" font-family="Newsreader, serif" font-size="14" fill="#17130F">GLM-5.3</text><rect x="2" y="342" width="124.9" height="15" fill="#8E8273"/><text x="132.9" y="354.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">30,6%</text></svg><figcaption><p class="credito">Gráfico da redação com dados de <sup class="cite">[<a href="#ref-2">2</a>]</sup>.</p></figcaption></figure></div>
+      </div>
+      
+    </div>
+  </article>
+  
+  <article class="item sem-fig" id="radar-2">
+    <div class="item-num"><span class="marca-sec"></span>02</div>
+    <div>
+      <div class="cartola"><span class="ponto"></span>Infraestrutura</div>
+      <h3 class="item-titulo">Trinta perguntas de um token bastam para flagrar o modelo trocado por baixo do anunciado</h3>
+      
+      <div class="item-texto"><p>Quem usa um modelo de pesos abertos por uma interface de terceiros não consegue inspecionar a precisão numérica nem a pilha que de fato atende ao pedido. Um grupo do Instituto de Ciência de Tóquio, da Universidade Tecnológica de Nanyang, de Tohoku e de Shandong propõe o PrecisionProbe, uma auditoria que usa só texto: com uma cópia local confiável do modelo anunciado e um candidato a substituto, procura prompts cuja continuação aproxima as duas primeiras opções de token, de modo que uma perturbação numérica pequena troque a escolha <sup class="cite">[<a href="#ref-3">3</a>]</sup>. Antes de auditar, o método calibra quanta divergência é tolerável rodando as mesmas sondas em implementações legítimas de precisão plena <sup class="cite">[<a href="#ref-3">3</a>]</sup>.</p><p>Com 30 consultas de um token, a auditoria detecta 100% das substituições pela versão de oito bits usada na construção das sondas, em quatro modelos de pesos abertos, e de 88% a 100% das implementações de oito bits que não viu antes, com taxa máxima de rejeição indevida de 0,027% em 21 configurações de precisão plena fora da calibração <sup class="cite">[<a href="#ref-3">3</a>]</sup>. Duas consultas já chegam a 97,4% a 100% no cenário casado <sup class="cite">[<a href="#ref-3">3</a>]</sup>. As mesmas sondas transferem para outros formatos: de 79% a 100% em uma das implementações de ponto flutuante de oito bits, ao menos 99,94% em quinze combinações de quatro bits e ao menos 99,98% em poda de 20% e 30% <sup class="cite">[<a href="#ref-3">3</a>]</sup>. Como referência do problema, os autores citam um estudo anterior que achou desvio em 11 de 31 <em>endpoints</em> comerciais de modelos Llama <sup class="cite">[<a href="#ref-3">3</a>]</sup>.</p><p class="porque"><strong>Por que importa</strong>Reprodutibilidade de experimento e cobrança justa dependem de saber qual implementação respondeu, e aqui o teste custa trinta tokens de saída, sem depender de probabilidades, de sementes compartilhadas ou da cooperação do provedor <sup class="cite">[<a href="#ref-3">3</a>]</sup>.</p></div>
+      
+    </div>
+  </article>
+  
+  <article class="item com-fig" id="radar-3">
+    <div class="item-num"><span class="marca-sec"></span>03</div>
+    <div>
+      <div class="cartola"><span class="ponto"></span>Interpretabilidade</div>
+      <h3 class="item-titulo">No modelo em laço, esquecer numa volta não quer dizer esquecer nas outras</h3>
+      
+      <div class="item-grade">
+        <div class="item-texto"><p>Modelos em laço aplicam o mesmo bloco de camadas várias vezes e deixam o usuário ler a resposta em qualquer uma das voltas. Pesquisadores da Universidade Nacional de Singapura e da Universidade Mohamed bin Zayed perguntaram o que isso faz com o <em>unlearning</em>, o procedimento que remove um conhecimento específico dos pesos <sup class="cite">[<a href="#ref-4">4</a>]</sup>. A resposta é que o esquecimento transfere mal: no Ouro-2.6B, aplicar o método na quarta volta deixa 0,04 de conhecimento residual ali e 0,38 na primeira; aplicar na primeira limpa a primeira e deixa 0,33 na quarta <sup class="cite">[<a href="#ref-4">4</a>]</sup>.</p><p>O efeito não se limita a conhecimento injetado por ajuste fino. Num teste de conhecimento perigoso de biologia, a intervenção na quarta volta derruba a acurácia de 74,5% para 56,1% naquela volta, uma queda de 18,4 pontos, e só de 3,1 a 6,2 pontos nas três primeiras <sup class="cite">[<a href="#ref-4">4</a>]</sup>. Entre cinco famílias de modelos em laço, quatro mostram esquecimento desigual; a exceção tem previsões quase idênticas entre a primeira e a última volta antes da intervenção, com divergência abaixo de 0,01 nat contra 1,41 nat no Ouro <sup class="cite">[<a href="#ref-4">4</a>]</sup>. A proposta dos autores é supervisionar várias voltas ao mesmo tempo: no Huginn, cuidar de quatro voltas limpa todas as 64 avaliadas e consome 38% do tempo de placa que o método exigia na volta 32 <sup class="cite">[<a href="#ref-4">4</a>]</sup>.</p><p class="porque"><strong>Por que importa</strong>Se o fato removido reaparece quando o usuário escolhe outro número de voltas, a remoção não vale como garantia, e a avaliação precisa cobrir todas as voltas que a interface permite consultar <sup class="cite">[<a href="#ref-4">4</a>]</sup>.</p></div>
+        <div><figure class="fig grafico "><p class="grafico-titulo">Conhecimento residual no Ouro-2.6B depois de aplicar o método na quarta volta, lido em cada volta</p><svg viewBox="0 0 380 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Conhecimento residual no Ouro-2.6B depois de aplicar o método na quarta volta, lido em cada volta"><text x="2" y="17" font-family="Newsreader, serif" font-size="14" fill="#17130F" font-weight="700">Volta 1</text><rect x="2" y="22" width="119.3" height="15" fill="var(--sec)"/><text x="127.3" y="34.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">0,38 da base</text><text x="2" y="57" font-family="Newsreader, serif" font-size="14" fill="#17130F">Volta 2</text><rect x="2" y="62" width="81.6" height="15" fill="#8E8273"/><text x="89.6" y="74.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">0,26 da base</text><text x="2" y="97" font-family="Newsreader, serif" font-size="14" fill="#17130F">Volta 3</text><rect x="2" y="102" width="31.4" height="15" fill="#8E8273"/><text x="39.4" y="114.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">0,1 da base</text><text x="2" y="137" font-family="Newsreader, serif" font-size="14" fill="#17130F">Volta 4</text><rect x="2" y="142" width="12.6" height="15" fill="#8E8273"/><text x="20.6" y="154.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">0,04 da base</text></svg><figcaption><p class="credito">Gráfico da redação com dados de <sup class="cite">[<a href="#ref-4">4</a>]</sup>. Zero equivale ao modelo que nunca viu o conteúdo e um, ao modelo original; a edição considera a volta limpa em 0,1.</p></figcaption></figure></div>
+      </div>
+      
+    </div>
+  </article>
+  
+  <article class="item sem-fig" id="radar-4">
+    <div class="item-num"><span class="marca-sec"></span>04</div>
+    <div>
+      <div class="cartola"><span class="ponto"></span>Auditoria</div>
+      <h3 class="item-titulo">Uma curva por resposta mostra em que trecho o comportamento indesejado se sustenta</h3>
+      
+      <div class="item-texto"><p>Avaliações de segurança quase sempre devolvem um rótulo para a resposta inteira, o que diz pouco quando a resposta é longa. Um grupo de Dalhousie, Calgary, Kentucky, do Mila e da Universidade de Nova York em Abu Dhabi propõe a análise por trajetória de conceitos: os estados ocultos de cada palavra são mapeados num dicionário de conceitos aprendido, janelas locais desse percurso viram vetores de frequência e um classificador esparso converte a resposta numa curva <sup class="cite">[<a href="#ref-7">7</a>]</sup>. Os trechos em que a curva se mantém alta são devolvidos junto com os conceitos que mais contribuíram, com nome e descrição validados <sup class="cite">[<a href="#ref-7">7</a>]</sup>.</p><p>Em três coleções de teste e quatro modelos geradores, 87,8% das respostas da classe alvo têm ao menos um trecho alto sustentado, contra 17,4% das respostas de contraste, uma diferença média de 70,4 pontos percentuais <sup class="cite">[<a href="#ref-7">7</a>]</sup>. O formato da curva também separa: nas seis configurações de segurança, de 47,7% a 68,6% das respostas alvo oscilam entre regiões altas e baixas, enquanto as de contraste se concentram no padrão persistentemente baixo <sup class="cite">[<a href="#ref-7">7</a>]</sup>. Em avaliação cega da utilidade da evidência, o método fica à frente de duas sondas de estado oculto em seis das sete configurações, e anotadores humanos encontraram evidência do comportamento nos trechos apontados em 91,7% e 76,7% dos casos, conforme a coleção <sup class="cite">[<a href="#ref-7">7</a>]</sup>.</p><p class="porque"><strong>Por que importa</strong>Auditar um sistema exige mostrar onde e por que, não apenas afirmar que a resposta é problemática, e a validação dos nomes dos conceitos é o que separa evidência de rótulo arbitrário <sup class="cite">[<a href="#ref-7">7</a>]</sup>.</p></div>
+      
+    </div>
+  </article>
+  
+  <article class="item com-fig" id="radar-5">
+    <div class="item-num"><span class="marca-sec"></span>05</div>
+    <div>
+      <div class="cartola"><span class="ponto"></span>Eficiência</div>
+      <h3 class="item-titulo">Cache comprimido a três bits, medido pela resposta idêntica e não pela média do benchmark</h3>
+      
+      <div class="item-grade">
+        <div class="item-texto"><p>Um trabalho da Universidade Miguel Hernández, na Espanha, troca a métrica usual de compressão de cache por outra: a fração de respostas iguais, caractere a caractere, às do modelo sem compressão <sup class="cite">[<a href="#ref-5">5</a>]</sup>. O argumento é prático, e vale sobretudo para agentes de código, em que um token trocado quebra um programa ou uma chamada de ferramenta <sup class="cite">[<a href="#ref-5">5</a>]</sup>. O codificador ajusta várias bases principais por camada e escolhe, para cada token, aquela que o reconstrói com menor erro, distribuindo de zero a oito bits por coeficiente e cobrando do orçamento até o último byte de metadado <sup class="cite">[<a href="#ref-5">5</a>]</sup>.</p><p>A receita foi congelada em quatro modelos de desenvolvimento e aplicada sem mudança a cinco modelos ajustados que ficaram de fora. A três bits, mantém de 73% a 83% das respostas idênticas numa coleção de contexto longo, contra 58% a 76% do melhor codificador por transformada já publicado, com diferença significativa em todos os modelos <sup class="cite">[<a href="#ref-5">5</a>]</sup>. Vence as vinte comparações com outros quatro métodos de três a três bits e meio, e fica a menos de 0,6 ponto do original num segundo exame de contexto longo, de 4 mil a 32 mil tokens <sup class="cite">[<a href="#ref-5">5</a>]</sup>. Em memória real, o cache ocupa 10,9 KB por token contra 57,8 KB em 16 bits, mas as tabelas fixas do método pesam 706 MiB num modelo de 7 bilhões de pesos, contra 57 MiB do concorrente <sup class="cite">[<a href="#ref-5">5</a>]</sup>.</p><p class="porque"><strong>Por que importa</strong>A média do benchmark pode sobreviver a uma troca de metade das respostas, e o estudo mostra que as duas medidas chegam a discordar de sinal, o que torna a identidade à resposta original a régua mais honesta para quem serve agentes <sup class="cite">[<a href="#ref-5">5</a>]</sup>.</p></div>
+        <div><figure class="fig grafico "><p class="grafico-titulo">Memória ocupada pelo cache por token, no modelo de 7 bilhões de pesos usado na medição</p><svg viewBox="0 0 380 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Memória ocupada pelo cache por token, no modelo de 7 bilhões de pesos usado na medição"><text x="2" y="17" font-family="Newsreader, serif" font-size="14" fill="#17130F">16 bits</text><rect x="2" y="22" width="296.2" height="15" fill="#8E8273"/><text x="304.2" y="34.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">57,8 KB</text><text x="2" y="57" font-family="Newsreader, serif" font-size="14" fill="#17130F">8 bits</text><rect x="2" y="62" width="147.1" height="15" fill="#8E8273"/><text x="155.1" y="74.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">28,7 KB</text><text x="2" y="97" font-family="Newsreader, serif" font-size="14" fill="#17130F">Concorrente, 3 bits</text><rect x="2" y="102" width="53.8" height="15" fill="#8E8273"/><text x="61.8" y="114.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">10,5 KB</text><text x="2" y="137" font-family="Newsreader, serif" font-size="14" fill="#17130F" font-weight="700">Método novo, 3 bits</text><rect x="2" y="142" width="55.9" height="15" fill="var(--sec)"/><text x="63.9" y="154.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">10,9 KB</text></svg><figcaption><p class="credito">Gráfico da redação com dados de <sup class="cite">[<a href="#ref-5">5</a>]</sup>.</p></figcaption></figure></div>
+      </div>
+      
+    </div>
+  </article>
+  
+  <article class="item sem-fig" id="radar-6">
+    <div class="item-num"><span class="marca-sec"></span>06</div>
+    <div>
+      <div class="cartola"><span class="ponto"></span>Inferência</div>
+      <h3 class="item-titulo">Em modelos de especialistas, conferir mais tokens de uma vez pode custar mais do que rende</h3>
+      
+      <div class="item-texto"><p>A decodificação especulativa ganha tempo porque conferir vários tokens propostos reaproveita os pesos que um passo de geração já carregaria. Num modelo de especialistas, a mesma esparsidade que barateia a geração limita esse reaproveitamento: a conferência precisa carregar a união dos especialistas escolhidos pelos tokens do bloco, e até um token recusado pode acrescentar um especialista <sup class="cite">[<a href="#ref-8">8</a>]</sup>. Pesquisadores da Universidade da Cidade de Hong Kong e do Instituto de Tecnologia do Leste, em Ningbo, separaram os dois efeitos em seis modelos de especialistas e quatro densos <sup class="cite">[<a href="#ref-8">8</a>]</sup>.</p><p>No cenário ideal, com rascunho de graça e todos os tokens aceitos, o modelo de especialistas alcança 50% do limite linear de aceleração com o roteamento próprio e 60% quando se força todos os tokens a usar os mesmos especialistas, contra 70% a 78% dos dois modelos densos <sup class="cite">[<a href="#ref-8">8</a>]</sup>. Com rascunhadores reais, dobrar de quatro para oito os tokens conferidos rende cerca de um token de saída a mais por rodada nos dois tipos de alvo, mas a aceleração cai 10% no modelo de especialistas e sobe 7% no denso de 27 bilhões de pesos <sup class="cite">[<a href="#ref-8">8</a>]</sup>. Com espaço para 90% dos especialistas na placa, escolher quais camadas ficam ali eleva a aceleração de 1,16 para 1,38 vez num alvo e de 0,88 para 1,09 vez em outro <sup class="cite">[<a href="#ref-8">8</a>]</sup>. Em tarefas com imagem, uma aceleração de 1,31 vez na decodificação vira 1,02 vez de ponta a ponta com 16 mil tokens visuais <sup class="cite">[<a href="#ref-8">8</a>]</sup>.</p><p class="porque"><strong>Por que importa</strong>A literatura relata ganhos e perdas para a mesma técnica porque mistura alvo, rascunhador e implantação, e o estudo mostra que a decisão de onde ficam os especialistas pesa mais que a escolha do método <sup class="cite">[<a href="#ref-8">8</a>]</sup>.</p></div>
+      
+    </div>
+  </article>
+  
+  <article class="item sem-fig" id="radar-7">
+    <div class="item-num"><span class="marca-sec"></span>07</div>
+    <div>
+      <div class="cartola"><span class="ponto"></span>Ferramentas</div>
+      <h3 class="item-titulo">Com o serviço de medição de toxicidade a caminho do desligamento, sai uma réplica aberta</h3>
+      
+      <div class="item-texto"><p>Por quase uma década, boa parte da pesquisa sobre toxicidade em texto se apoiou num serviço fechado que será desligado ao fim de 2026, e cujas mudanças de versão já tinham atrapalhado a reprodutibilidade <sup class="cite">[<a href="#ref-9">9</a>]</sup>. Pesquisadores da Universidade Carnegie Mellon destilaram esse serviço num modelo aberto de 140 milhões de pesos, treinado sobre 38,5 milhões de instâncias de 147 coleções, em 18 idiomas e oito domínios de conversa <sup class="cite">[<a href="#ref-9">9</a>]</sup>. O modelo prevê 20 atributos: seis de toxicidade em todos os idiomas atendidos e, só em inglês, dois de teor sexual ou romântico, sete de aproximação e cinco de divisão <sup class="cite">[<a href="#ref-9">9</a>]</sup>.</p><p>No conjunto de teste, o erro absoluto médio em relação ao serviço original é de 0,030 na média das 20 saídas, e o ordenamento dos textos fica muito mais próximo do original do que o dos classificadores abertos existentes, com correlação de 0,987 contra 0,850 do mais usado <sup class="cite">[<a href="#ref-9">9</a>]</sup>. Contra rótulos humanos, acerta tanto quanto o professor, com área sob a curva de 0,846 contra 0,845 <sup class="cite">[<a href="#ref-9">9</a>]</sup>. Refeitas duas análises publicadas, o ranking de toxicidade de 37 modelos fica mais perto da versão atual do serviço do que ficavam as notas de 2023, com correlação de 0,945 contra 0,817 <sup class="cite">[<a href="#ref-9">9</a>]</sup>. Saem três variantes, com licenças de permissividade diferente, e uma interface compatível com a do serviço antigo <sup class="cite">[<a href="#ref-9">9</a>]</sup>.</p><p class="porque"><strong>Por que importa</strong>Uma medida que some leva junto a comparabilidade de anos de trabalho, e a réplica aberta pode ser auditada, ajustada e fixada numa versão, coisa que o serviço fechado nunca permitiu <sup class="cite">[<a href="#ref-9">9</a>]</sup>.</p></div>
+      
+    </div>
+  </article>
+  
+  <article class="item com-fig" id="radar-8">
+    <div class="item-num"><span class="marca-sec"></span>08</div>
+    <div>
+      <div class="cartola"><span class="ponto"></span>Brasil</div>
+      <h3 class="item-titulo">Numa operação brasileira de atendimento, o copiloto do atendente aparece ligado a menos retorno do cliente</h3>
+      
+      <div class="item-grade">
+        <div class="item-texto"><p>Três pesquisadores da Sem Parar Corpay, em São Paulo, publicaram dois estudos de campo na própria operação de atendimento da empresa, que combina um chatbot de autoatendimento e um copiloto para os atendentes humanos <sup class="cite">[<a href="#ref-6">6</a>]</sup>. No primeiro, a contenção diária do chatbot, isto é, a parcela de conversas que termina sem passar para uma pessoa, é maior depois da entrada do modelo generativo em todas as cinco janelas de comparação; nas séries temporais interrompidas, o salto de nível estimado é de 7,11 pontos percentuais na janela de um mês e 7,34 na de 45 dias, mas não é detectável na de 90 dias <sup class="cite">[<a href="#ref-6">6</a>]</sup>.</p><p>No segundo, um painel de 5.611 observações de atendente e mês, cobrindo 1.219 atendentes de dois prestadores, com efeitos fixos por atendente e por prestador e mês, associa o uso registrado do copiloto a menos retorno do cliente pelo mesmo motivo: 0,663 ponto percentual em 24 horas, 0,838 em 7 dias e 1,281 em 30 dias, valores que caem para 0,506, 0,650 e 1,030 quando entram volume de casos e desempenho do mês anterior <sup class="cite">[<a href="#ref-6">6</a>]</sup>. As associações com satisfação do cliente e com tempo médio de atendimento não são estatisticamente significativas <sup class="cite">[<a href="#ref-6">6</a>]</sup>.</p><p class="porque"><strong>Por que importa</strong>É evidência de operação real em português, de uma empresa brasileira, e mostra por que uma só métrica engana: a mesma ferramenta aparece ligada a menos retorno sem melhorar nem piorar a satisfação medida <sup class="cite">[<a href="#ref-6">6</a>]</sup>.</p></div>
+        <div><figure class="fig grafico "><p class="grafico-titulo">Redução associada ao uso registrado do copiloto no retorno do cliente pelo mesmo motivo</p><svg viewBox="0 0 380 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Redução associada ao uso registrado do copiloto no retorno do cliente pelo mesmo motivo"><text x="2" y="17" font-family="Newsreader, serif" font-size="14" fill="#17130F">Em 24 horas</text><rect x="2" y="22" width="145.5" height="15" fill="#8E8273"/><text x="153.5" y="34.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">0,506 p.p.</text><text x="2" y="57" font-family="Newsreader, serif" font-size="14" fill="#17130F">Em 7 dias</text><rect x="2" y="62" width="186.9" height="15" fill="#8E8273"/><text x="194.9" y="74.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">0,65 p.p.</text><text x="2" y="97" font-family="Newsreader, serif" font-size="14" fill="#17130F" font-weight="700">Em 30 dias</text><rect x="2" y="102" width="296.2" height="15" fill="var(--sec)"/><text x="304.2" y="114.5" font-family="Tomorrow, sans-serif" font-weight="800" font-size="14" fill="#17130F">1,03 p.p.</text></svg><figcaption><p class="credito">Gráfico da redação com dados de <sup class="cite">[<a href="#ref-6">6</a>]</sup>. Valores do modelo com volume de casos e desempenho do mês anterior; quanto maior a barra, menos retorno.</p></figcaption></figure></div>
+      </div>
+      
+    </div>
+  </article>
+  
+</section>
+
+
+<section class="secao" id="papers" style="--sec: var(--mata);">
+  <span class="marca-sec"></span>
+  <header class="sec-cabeca">
+    <div class="sec-faixa"><span class="sec-rotulo">Para ler na rede</span><span class="sec-sub">Artigos do dia para ler com calma, de preferência numa rede</span></div>
+    <div class="serra"></div>
+  </header>
+  <div class="papers-grade">
+    
+    <article class="paper">
+      <div class="aid"><span>arXiv:2612.47510</span><span class="lic">licença padrão arXiv</span></div>
+      <h4>Foresighter: Thinking Beyond the Next Token</h4>
+      <p class="quem">Zihan Shao, Siyu Chen, Xuyuan Xiong, Jianliang He, Fengzhuo Zhang, Zhuoran Yang · Yale e Universidade de Hong Kong</p>
+      
+      <p>Em vez de revisitar a posição atual, o modelo recebe um rascunho suave do próximo token e, numa segunda passagem pelo mesmo bloco, aprende a prever o que viria depois dele; essa previsão ajuda a escolher o token seguinte e é reaproveitada no passo seguinte. Com ajuste fino completo de um modelo de 2 bilhões de pesos, a média de 22 tarefas sobe 0,97 ponto percentual sobre o ajuste comum e 1,48 ponto sobre repetir a mesma passagem, dentro do mesmo orçamento de cache <sup class="cite">[<a href="#ref-10">10</a>]</sup>.</p>
+      <p class="link"><a href="https://arxiv.org/abs/2612.47510">https://arxiv.org/abs/2612.47510</a></p>
+    </article>
+    
+    <article class="paper">
+      <div class="aid"><span>arXiv:2612.48994</span><span class="lic">licença padrão arXiv</span></div>
+      <h4>Omni Agents&#39; Last Exam</h4>
+      <p class="quem">Jiahao Wang, Yize Zhang, Yukai Huang, Tong Wu, Qize Yang, Jiafu Tang e mais 13 · Universidade de Nanjing e Alibaba</p>
+      
+      <p>Um exame de 88 tarefas longas de produção audiovisual profissional em oito domínios, em que som e imagem são indispensáveis e a entrega precisa ser um arquivo que renderiza de novo fora do ambiente do agente. Entre 17 configurações de modelo e andaime avaliadas em três rodadas, a melhor média fica em 62,34 de 100, e 70,5% das notas zero vêm de entrega ausente ou de barreira de verificação, antes mesmo de avaliar o conteúdo <sup class="cite">[<a href="#ref-11">11</a>]</sup>.</p>
+      <p class="link"><a href="https://arxiv.org/abs/2612.48994">https://arxiv.org/abs/2612.48994</a></p>
+    </article>
+    
+    <article class="paper">
+      <div class="aid"><span>arXiv:2612.48750</span><span class="lic">licença padrão arXiv</span></div>
+      <h4>BVV-TKN: Corpus-Free Synthesis of Specialized Multilingual BPE Tokenizers</h4>
+      <p class="quem">Andrey Bochkov</p>
+      
+      <p>Um estudo pergunta se dá para montar um tokenizador novo a partir da estrutura de tokenizadores já publicados, sem estimar frequências num corpus. A união de 19 artefatos reúne 591.902 sequências de bytes, das quais só 37.405 aparecem em todas, e a agregação ingênua remove justamente os passos intermediários necessários para reconstruir o que ficou; com fusão de ordens entre fontes e agendamento por dependência, a configuração especializada em russo, inglês e chinês fica 3,68% abaixo do melhor tokenizador industrial avaliado em custo normalizado de token, ao preço de 2,08% a mais em outras quarenta línguas <sup class="cite">[<a href="#ref-12">12</a>]</sup>.</p>
+      <p class="link"><a href="https://arxiv.org/abs/2612.48750">https://arxiv.org/abs/2612.48750</a></p>
+    </article>
+    
+  </div>
+</section>
+
+
+<section class="secao" id="mirante" style="--sec: var(--acai);">
+  <span class="marca-sec"></span>
+  
+  <header class="sec-cabeca" style="--sec: var(--ipe);">
+    <div class="sec-faixa clara"><span class="sec-rotulo">ABC do dia</span><span class="sec-sub">Termos técnicos desta edição, em poucas linhas</span></div>
+    <div class="serra"></div>
+  </header>
+  <div class="abc-grade" style="--n: 3; --sec: var(--ipe);">
+    <div class="termo"><h4><span class="letra">F</span>Falha silenciosa</h4><p>Entrega que passa em todos os testes de função e quebra uma garantia que nenhum teste de função observa, como a verificação de autenticidade antes de liberar o texto decifrado <sup class="cite">[<a href="#ref-2">2</a>]</sup>.</p></div><div class="termo"><h4><span class="letra">C</span>Conhecimento residual</h4><p>Parcela do conhecimento que ainda sobra depois de um procedimento de remoção, medida entre o modelo original e um modelo treinado sem aquele conteúdo <sup class="cite">[<a href="#ref-4">4</a>]</sup>.</p></div><div class="termo"><h4><span class="letra">S</span>Sonda de fronteira</h4><p>Entrada construída para deixar as duas opções mais prováveis de token quase empatadas, de modo que uma diferença numérica pequena troque a escolha e fique visível no texto da resposta <sup class="cite">[<a href="#ref-3">3</a>]</sup>.</p></div>
+  </div>
+  
+  <header class="sec-cabeca">
+    <div class="sec-faixa"><span class="sec-rotulo">Mirante</span><span class="sec-sub">O que o conjunto do dia sugere</span></div>
+    <div class="serra"></div>
+  </header>
+  <div class="mirante">
+    <div class="mirante-texto">
+      <h3>O gabarito incompleto</h3>
+      <p>Seis dos nove trabalhos de hoje fazem o mesmo movimento: pegam uma medida consagrada, mostram que ela responde bem à pergunta errada e propõem a pergunta certa. A segurança deixa de ser a primeira recusa e passa a incluir o que vem depois da falha <sup class="cite">[<a href="#ref-1">1</a>]</sup>. O acerto de um agente de código deixa de ser o teste verde e passa a incluir a camada que nenhum teste de função enxerga <sup class="cite">[<a href="#ref-2">2</a>]</sup>. A fidelidade de um cache comprimido deixa de ser a média do exame e passa a ser a resposta idêntica <sup class="cite">[<a href="#ref-5">5</a>]</sup>. A remoção de um conhecimento deixa de ser aferida numa volta do modelo e passa a ser aferida em todas as que o usuário pode pedir <sup class="cite">[<a href="#ref-4">4</a>]</sup>.</p><p>O padrão tem um custo e uma virtude. O custo é que quase toda régua nova rebaixa resultados que já estavam publicados, o que atrasa comparações e irrita quem já tinha um número bonito. A virtude é que todas essas medidas são mais próximas do que um operador precisa saber antes de delegar trabalho sem supervisão: não quanto o sistema acerta em média, mas o que ele faz quando já errou uma vez, quando ninguém soletrou a verificação, e quando a nota agregada continua igual.</p>
+    </div>
+    
+    <aside class="mote">
+      <h4>Mote do folheto</h4>
+      <div class="versos"><span>Caiu a primeira pedra,</span><span>e a casa perde o portão.</span><span>O teste bate na porta,</span><span>a falha fica no chão.</span><span>Medir o que ainda resta</span><span>é o começo da razão.</span></div>
+      <p class="nota">Sextilha original da redação, em redondilha maior, resumindo esta edição. Não traz fato que não esteja nas matérias.</p>
+    </aside>
+    
+  </div>
+</section>
+
+
+<section class="secao" id="referencias" style="--sec: var(--jenipapo);">
+  <span class="marca-sec"></span>
+  <header class="sec-cabeca">
+    <div class="sec-faixa"><span class="sec-rotulo">Referências</span><span class="sec-sub">Fontes consultadas, créditos e transparência</span></div>
+    <div class="serra"></div>
+  </header>
+  <ol class="refs">
+    
+    <li id="ref-1"><span class="n">1</span><span>LI, Xiaolin et al. <span class='t'>The Broken-Window Effect: Post-Failure Safety Degradation in Language Models</span>. Preprint arXiv:2612.48235 [cs.AI], 30 dez. 2026. Licença: licença padrão do arXiv (não exclusiva, sem direito de reprodução). Acesso em: 31 dez. 2026.<a class="u" href="https://arxiv.org/abs/2612.48235">https://arxiv.org/abs/2612.48235</a></span></li>
+    
+    <li id="ref-2"><span class="n">2</span><span>ZHU, Mingzhao et al. <span class='t'>CryptoArena: Benchmarking Autonomous Cryptographic Engineering and Analysis for LLM Coding Agents</span>. Preprint arXiv:2612.47960 [cs.CR], 30 dez. 2026. Licença: licença padrão do arXiv (não exclusiva, sem direito de reprodução). Acesso em: 31 dez. 2026.<a class="u" href="https://arxiv.org/abs/2612.47960">https://arxiv.org/abs/2612.47960</a></span></li>
+    
+    <li id="ref-3"><span class="n">3</span><span>TAN, Yixin et al. <span class='t'>PrecisionProbe: Detecting Silent Substitution in Open-Weight LLM APIs</span>. Preprint arXiv:2612.48428 [cs.CR], 30 dez. 2026. Licença: licença padrão do arXiv (não exclusiva, sem direito de reprodução). Acesso em: 31 dez. 2026.<a class="u" href="https://arxiv.org/abs/2612.48428">https://arxiv.org/abs/2612.48428</a></span></li>
+    
+    <li id="ref-4"><span class="n">4</span><span>ZHU, Tongyao et al. <span class='t'>Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models</span>. Preprint arXiv:2612.49111 [cs.LG], 30 dez. 2026. Licença: licença padrão do arXiv (não exclusiva, sem direito de reprodução). Acesso em: 31 dez. 2026.<a class="u" href="https://arxiv.org/abs/2612.49111">https://arxiv.org/abs/2612.49111</a></span></li>
+    
+    <li id="ref-5"><span class="n">5</span><span>APARICIO, Juan; BARBER, Xavier; MILLA, Juanjo. <span class='t'>Three Bits Are Enough: Training-Free Transform Coding of the Key-Value Cache</span>. Preprint arXiv:2612.49014 [stat.ML], 30 dez. 2026. Licença: licença padrão do arXiv (não exclusiva, sem direito de reprodução). Acesso em: 31 dez. 2026.<a class="u" href="https://arxiv.org/abs/2612.49014">https://arxiv.org/abs/2612.49014</a></span></li>
+    
+    <li id="ref-6"><span class="n">6</span><span>PIMENTEL, Pedro C.; PAIVA, Fernando S. de; JUNIOR, Herlani A. B. <span class='t'>Generative AI and Customer Service Performance: Field Evidence from Automation and Augmentation at Scale</span>. Preprint arXiv:2612.45694, 29 dez. 2026. Licença: licença padrão do arXiv (não exclusiva, sem direito de reprodução). Acesso em: 31 dez. 2026.<a class="u" href="https://arxiv.org/abs/2612.45694">https://arxiv.org/abs/2612.45694</a></span></li>
+    
+    <li id="ref-7"><span class="n">7</span><span>YU, Xuemin et al. <span class='t'>Concept Trajectories for Auditing Undesirable Behavior in Long-Form Generation</span>. Preprint arXiv:2612.49062 [cs.CL], 30 dez. 2026. Licença: licença padrão do arXiv (não exclusiva, sem direito de reprodução). Acesso em: 31 dez. 2026.<a class="u" href="https://arxiv.org/abs/2612.49062">https://arxiv.org/abs/2612.49062</a></span></li>
+    
+    <li id="ref-8"><span class="n">8</span><span>LI, Hongyu et al. <span class='t'>How Much Speedup Is Left for Speculative Decoding on MoE Models?</span>. Preprint arXiv:2612.47734 [cs.AI], 30 dez. 2026. Licença: licença padrão do arXiv (não exclusiva, sem direito de reprodução). Acesso em: 31 dez. 2026.<a class="u" href="https://arxiv.org/abs/2612.47734">https://arxiv.org/abs/2612.47734</a></span></li>
+    
+    <li id="ref-9"><span class="n">9</span><span>XU, Hewen; MIRE, Joel; SAP, Maarten. <span class='t'>OpenPerspectiveAPI: Open Distillations of the Perspective API</span>. Preprint arXiv:2612.48737 [cs.CL], 30 dez. 2026. Licença: licença padrão do arXiv (não exclusiva, sem direito de reprodução). Acesso em: 31 dez. 2026.<a class="u" href="https://arxiv.org/abs/2612.48737">https://arxiv.org/abs/2612.48737</a></span></li>
+    
+    <li id="ref-10"><span class="n">10</span><span>SHAO, Zihan et al. <span class='t'>Foresighter: Thinking Beyond the Next Token</span>. Preprint arXiv:2612.47510 [cs.LG], 30 dez. 2026. Licença: licença padrão do arXiv (não exclusiva, sem direito de reprodução). Acesso em: 31 dez. 2026.<a class="u" href="https://arxiv.org/abs/2612.47510">https://arxiv.org/abs/2612.47510</a></span></li>
+    
+    <li id="ref-11"><span class="n">11</span><span>WANG, Jiahao et al. <span class='t'>Omni Agents&#x27; Last Exam</span>. Preprint arXiv:2612.48994 [cs.CV], 30 dez. 2026. Licença: licença padrão do arXiv (não exclusiva, sem direito de reprodução). Acesso em: 31 dez. 2026.<a class="u" href="https://arxiv.org/abs/2612.48994">https://arxiv.org/abs/2612.48994</a></span></li>
+    
+    <li id="ref-12"><span class="n">12</span><span>BOCHKOV, Andrey. <span class='t'>BVV-TKN: Corpus-Free Synthesis of Specialized Multilingual BPE Tokenizers</span>. Preprint arXiv:2612.48750 [cs.CL], 30 dez. 2026. Licença: licença padrão do arXiv (não exclusiva, sem direito de reprodução). Acesso em: 31 dez. 2026.<a class="u" href="https://arxiv.org/abs/2612.48750">https://arxiv.org/abs/2612.48750</a></span></li>
+    
+  </ol>
+  <div class="bloco-fim">
+    <h3>Créditos das imagens</h3>
+    <ul class="creditos"><li>Cordão de folhetos no topo da capa e gravura de capa (quando usada): arte original da Cordel Ei-Ai.</li></ul>
+  </div>
+  <div class="bloco-fim transp">
+    <h3>Nota de transparência</h3>
+    <p><strong>Confirmado em fonte primária.</strong> Todos os nove estudos do Destaque e do Radar e os três artigos de Para ler na rede foram lidos no texto dos próprios preprints, de onde vieram os números, os métodos, as ressalvas e as listas de autores. Os valores por modelo do Destaque, os aproveitamentos do CryptoArena, as taxas de detecção do PrecisionProbe, o conhecimento residual por volta, as medidas de memória do cache e os coeficientes do estudo brasileiro saíram das tabelas dos próprios artigos.</p><p><strong>Não confirmado.</strong> As páginas de resumo do arXiv não abriram nesta edição, de modo que as licenças não foram conferidas uma a uma e os metadados bibliográficos vieram da primeira página de cada preprint. Nenhum dos resultados teve avaliação independente: são medições dos próprios autores. O estudo de atendimento foi feito por pesquisadores da empresa avaliada, sobre a própria operação, e é observacional, sem grupo de controle nem sorteio, por isso os autores falam em associação e não em efeito. Os nomes e as versões de modelos comerciais citados nos exames aparecem como os artigos os registraram, sem conferência nos cartões de modelo.</p><p><strong>Licenças.</strong> Nenhuma figura de artigo foi reproduzida nesta edição: sem as páginas de licença, a redação tratou todos os preprints como se estivessem sob a licença padrão do arXiv, que não autoriza reprodução. Os cinco gráficos são da redação, montados com números publicados nos próprios artigos, e a arte de capa é obra original da revista.</p>
+  </div>
+  <div class="expediente">
+    <div>
+      <div class="nome">Cordel Ei-Ai</div>
+      <p>Revista diária de pesquisa em inteligência artificial. <span class="cordel-desig">Vol. 1, No. 26 (31 dez. 2026). Folheto nº 26. </span>Quinta-feira, 31 de dezembro de 2026.</p>
+      
+      <p><b>Produção e revisão</b> <a href="https://brunoleomenezes.github.io/" style="color:inherit;text-decoration:none">Bruno Menezes</a> (<a href="https://brunoleomenezes.github.io/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">brunoleomenezes.github.io</a>).</p>
+      <p><b>Site</b> <a href="https://cordeleiai.github.io/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">cordeleiai.github.io</a> · esta edição em <a href="https://cordeleiai.github.io/edicoes/2026-12-31/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">cordeleiai.github.io/edicoes/2026-12-31</a></p>
+      <p><b>Natureza</b> publicação gratuita, educacional e não comercial; conteúdo informativo, que não é recomendação de investimento nem orientação médica, jurídica ou profissional. Erros factuais são corrigidos em errata na edição seguinte.</p>
+      
+    </div>
+    <div>
+      <p><b>Tipografia</b> Tomorrow, de Tony de Marco e Monica Rizzolli, projeto liderado pela fundição brasileira Just in Type (fontsource.org/fonts/tomorrow/about); Fraunces, da Undercase Type; Newsreader, da Production Type; IBM Plex Mono, da IBM. Todas sob a SIL Open Font License.</p>
+      <p><b>Nome</b> Cordel homenageia a literatura de cordel, reconhecida pelo Iphan como Patrimônio Cultural Imaterial Brasileiro em 19 de setembro de 2018 (agenciabrasil.ebc.com.br/geral/noticia/2018-09/literatura-de-cordel-e-reconhecida-como-patrimonio-cultural-do-brasil). Ei-Ai é a sigla AI, de <i>artificial intelligence</i>, transliterada para o português do Brasil do jeito que se pronuncia.</p>
+    </div>
+  </div>
+</section>
+
+<!--cordel-navegacao--><link rel="stylesheet" href="/assets/navegacao.css"><a class="topo-botao oculto" href="#" aria-label="Voltar ao topo" title="Voltar ao topo" style="--topo-cor:#E23E6B;--topo-texto:#FBF7EE"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20V5M5 11.5 12 4.5l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></a><noscript><style>.topo-botao.oculto{opacity:1;visibility:visible;transform:none;pointer-events:auto}</style></noscript><script src="/assets/navegacao.js" defer></script><!--/cordel-navegacao-->
+</body>
+</html>

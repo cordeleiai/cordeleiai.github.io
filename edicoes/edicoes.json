@@ -1,5 +1,22 @@
 [
   {
+    "numero": 26,
+    "data": "2026-12-31",
+    "tipo": "diária",
+    "cor": "pitanga",
+    "chamada": "Segurança",
+    "titulo": "A janela quebrada",
+    "linha_fina": "Depois que um modelo entrega uma resposta insegura, o pedido seguinte encontra menos resistência, e voltar à conversa amena não repõe o que caiu.",
+    "chamadas": [
+      "Agentes escrevem código que passa no teste e perde a garantia",
+      "Trinta perguntas de um token revelam o modelo trocado por baixo",
+      "Esquecer numa volta do laço não é esquecer nas outras",
+      "Para ler na rede: olhar um token adiante, o exame audiovisual e o tokenizador sem corpus"
+    ],
+    "destaque": "Depois da primeira resposta insegura, o pedido seguinte encontra menos resistência",
+    "pdf": "Cordel-Ei-Ai-n026-2026-12-31.pdf"
+  },
+  {
     "numero": 25,
     "data": "2026-12-30",
     "tipo": "diária",
