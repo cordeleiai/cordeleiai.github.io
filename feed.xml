@@ -5,9 +5,16 @@
   <link href="https://cordeleiai.github.io/"/>
   <link rel="self" href="https://cordeleiai.github.io/feed.xml"/>
   <id>https://cordeleiai.github.io/</id>
-  <updated>2026-12-31T10:32:09Z</updated>
+  <updated>2027-01-01T15:24:10Z</updated>
   <author><name>Bruno Menezes</name><uri>https://brunoleomenezes.github.io/</uri></author>
   <icon>https://cordeleiai.github.io/marca/favicon-32.png</icon>
+  <entry>
+    <title>Folheto nº 27: O estrago que vira ganho</title>
+    <link href="https://cordeleiai.github.io/edicoes/2027-01-01/"/>
+    <id>https://cordeleiai.github.io/edicoes/2027-01-01/</id>
+    <updated>2027-01-01T09:00:00Z</updated>
+    <summary>Quando o arranjo do teste derruba o modelo antes de o treino começar, parte do progresso anunciado é só o conserto do próprio estrago, e a conta separada mostra quanto sobra.</summary>
+  </entry>
   <entry>
     <title>Folheto nº 26: A janela quebrada</title>
     <link href="https://cordeleiai.github.io/edicoes/2026-12-31/"/>

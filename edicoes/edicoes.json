@@ -1,5 +1,22 @@
 [
   {
+    "numero": 27,
+    "data": "2027-01-01",
+    "tipo": "diária",
+    "cor": "acai",
+    "chamada": "Metodologia",
+    "titulo": "O estrago que vira ganho",
+    "linha_fina": "Quando o arranjo do teste derruba o modelo antes de o treino começar, parte do progresso anunciado é só o conserto do próprio estrago, e a conta separada mostra quanto sobra.",
+    "chamadas": [
+      "A conclusão vem antes da pergunta, que apenas escolhe qual responde",
+      "Oito construtores de ambiente erram nos mesmos lugares",
+      "A cabeça de linguagem reaproveitada entre turnos da conversa",
+      "Para ler na rede: escrita de estado, agentes de navegador e codificação preditiva"
+    ],
+    "destaque": "O molde de conversa quebra o modelo base, e o reforço fica com o crédito de consertá-lo",
+    "pdf": "Cordel-Ei-Ai-n027-2027-01-01.pdf"
+  },
+  {
     "numero": 26,
     "data": "2026-12-31",
     "tipo": "diária",
