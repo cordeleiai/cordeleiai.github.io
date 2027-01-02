@@ -1,5 +1,22 @@
 [
   {
+    "numero": 28,
+    "data": "2027-01-02",
+    "tipo": "fim de semana",
+    "cor": "jenipapo",
+    "chamada": "Recompensa",
+    "titulo": "Descobrir o critério",
+    "linha_fina": "Quando a tarefa nova não traz avaliador, o agente passa a inferir, de pouca interação, aquilo pelo qual será julgado, e só então se ajusta.",
+    "chamadas": [
+      "A NVIDIA publica um modelo em laço que se destila em profundidade",
+      "Apagados dois terços dos especialistas, o braço real acerta o mesmo",
+      "Taxas de recuo iguais, pesos para a sugestão quase dez vezes distintos",
+      "Para ler na rede: pausas de agente, modelos de mundo e contexto entre agentes"
+    ],
+    "destaque": "Sem avaliador para a tarefa nova, o agente infere o critério de acerto e se ajusta contra ele",
+    "pdf": "Cordel-Ei-Ai-n028-2027-01-02.pdf"
+  },
+  {
     "numero": 27,
     "data": "2027-01-01",
     "tipo": "diária",
